@@ -244,11 +244,13 @@
  },
  "time": {
   "pipeline_last_run": {
-   "total_seconds": 1.0,
+   "total_seconds": 22.6,
    "seconds_by_kind": {
-    "det": 0.8,
+    "det": 1.1,
     "gate": 0.1,
-    "ai": 0
+    "ai": 0,
+    "formal": 21.2,
+    "view": 0
    },
    "refresh_ai": false,
    "note": "from the last completed `python -m atlas run` (this scoring step runs inside that run, so it reads the run BEFORE it)"

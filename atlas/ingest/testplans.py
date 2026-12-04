@@ -109,7 +109,7 @@ def parse_testplans(top_path=DEFAULT_TESTPLAN):
                 "id": tp_id, "type": "testpoint", "name": tp["name"],
                 "desc": clean(tp.get("desc", "")), "stage": tp.get("stage"),
                 "tests_raw": list(tp.get("tests", [])), "tests": resolved,
-                "scope": "ip" if f["path"].is_relative_to(IP_DIR) else "shared",
+                "scope": "ip" if f["path"].resolve().is_relative_to(IP_DIR.resolve()) else "shared",
                 "source_file": src, "line": find_line(lines, tp["name"]),
             })
             for feat in tp.get("features", []):
