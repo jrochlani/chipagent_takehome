@@ -14,3 +14,4 @@ __pycache__/
 formal/**/*_prove/
 formal/**/*_cover/
 formal/smoke/smoke/
+formal/rv_timer/*/harness/
