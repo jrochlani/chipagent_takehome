@@ -239,3 +239,50 @@ Each edge carries the file and line it came from.
   field (`regwen`) is not in the hjson (see step C).
 - We parse syntax, not a full elaboration, so parameters such as `N_HARTS` are not
   evaluated and library modules are not entered.
+
+## Step G: Build and export the graph
+
+**What was built:** `atlas/graph/store.py` runs the four parsers from steps C-F and
+combines them into one NetworkX graph; `atlas/graph/schema.py` writes down what node
+and edge types are allowed. The result is saved to `results/rv_timer/graph.json`.
+Run it with `python -m atlas.graph.store`.
+
+**Why:** until now each parser printed its own list. A graph lets later steps ask
+"follow this rule to the testpoint, the test, the sequence code and the RTL signal"
+as one walk, and it is the single file the rest of the tool (and a reviewer) reads.
+
+**What is in it:** 154 nodes and 187 edges, every edge `source="parsed"`.
+- Nodes: 8 feature, 10 register, 11 field, 23 testpoint, 19 test, 8 sequence,
+  5 module, 70 signal.
+- Edges: 11 has_field, 31 planned_by, 20 runs_sequence, 49 has_signal,
+  4 instantiates, 19 connects, 32 drives, 21 maps_to.
+- The totals equal the sum of what steps C-F reported, so nothing was lost or
+  double counted.
+
+**How the merge works:** steps D and E both describe each test. The merged `test` node
+says `planned` (a testpoint lists it, from D) and `exists` (the sim config defines it,
+from E). Today all 19 are both. Every other node comes from exactly one parser; if two
+parsers ever produced the same id, the build stops with an error.
+
+**The schema is a checker, not just documentation.** Every node type has required
+attributes. Every edge type has allowed endpoint types and an allowed `source`. The build
+fails on a dangling edge, a wrong-typed edge, or an edge whose source is not allowed.
+We tried all three on purpose and each was caught. The schema also already declares
+the two future AI edge types (`checked_by`, `realized_by`) as `source="ai"` only. A
+parsed edge can never be labelled as an AI one, or the other way round.
+
+**Same input, same file:** two builds give byte-identical `graph.json`, and loading the
+file gives back exactly the graph that was saved. There are no timestamps in it.
+
+**The most important result is what is NOT connected.** The graph falls into separate
+pieces:
+- One big piece of 96 nodes: registers, fields, modules and signals. This is the
+  design side, and it is well connected.
+- Several pieces made of testpoints, tests and sequences. This is the verification side.
+- 8 feature nodes that are completely alone.
+
+There is not a single edge between the design side and the verification side, and no
+feature is tied to anything. Today nobody has written down "this requirement is checked by
+this testpoint, and implemented by this signal". Steps I and J propose those links (as
+`ai` edges), and steps K and L check them. The empty space between the pieces is exactly
+the gap this tool exists to fill.

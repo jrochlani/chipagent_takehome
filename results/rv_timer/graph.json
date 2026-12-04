@@ -1,0 +1,3592 @@
+{
+ "meta": {
+  "schema_version": 1,
+  "ip": "rv_timer",
+  "node_counts": {
+   "feature": 8,
+   "field": 11,
+   "module": 5,
+   "register": 10,
+   "sequence": 8,
+   "signal": 70,
+   "test": 19,
+   "testpoint": 23
+  },
+  "edge_counts": {
+   "connects": 19,
+   "drives": 32,
+   "has_field": 11,
+   "has_signal": 49,
+   "instantiates": 4,
+   "maps_to": 21,
+   "planned_by": 31,
+   "runs_sequence": 20
+  }
+ },
+ "nodes": [
+  {
+   "id": "feature:RV_TIMER.BUS.INTEGRITY",
+   "type": "feature",
+   "kind": "countermeasure",
+   "name": "RV_TIMER.BUS.INTEGRITY",
+   "desc": "End-to-end bus integrity scheme.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 131
+  },
+  {
+   "id": "feature:RV_TIMER.COMPARE",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.COMPARE",
+   "desc": "The timer has a 64-bit compare register that triggers an interrupt when it matches the counter.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 123
+  },
+  {
+   "id": "feature:RV_TIMER.CONFIG",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.CONFIG",
+   "desc": "Configures the tick period.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 113
+  },
+  {
+   "id": "feature:RV_TIMER.COUNTER",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.COUNTER",
+   "desc": "The timer has a 64-bit counter that wraps.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 118
+  },
+  {
+   "id": "feature:RV_TIMER.DISABLE",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.DISABLE",
+   "desc": "Disable timer with CTRL CSR.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 103
+  },
+  {
+   "id": "feature:RV_TIMER.ENABLE",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.ENABLE",
+   "desc": "Enable timer with CTRL CSR.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 98
+  },
+  {
+   "id": "feature:RV_TIMER.INTERRUPT",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.INTERRUPT",
+   "desc": "The timer triggers interrupts when the counter register matches the compare register.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 108
+  },
+  {
+   "id": "feature:RV_TIMER.RISCV_CSRS_INTEGRATION",
+   "type": "feature",
+   "kind": "feature",
+   "name": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+   "desc": "The RV_TIMER block is integrated with the RISC-V CSRs `mtime` and `mtimecmp`.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 93
+  },
+  {
+   "id": "field:ALERT_TEST.fatal_fault",
+   "type": "field",
+   "name": "fatal_fault",
+   "register": "ALERT_TEST",
+   "msb": 0,
+   "lsb": 0,
+   "swaccess": "wo",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Write 1 to trigger one alert event of this kind.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": null
+  },
+  {
+   "id": "field:CFG0.prescale",
+   "type": "field",
+   "name": "prescale",
+   "register": "CFG0",
+   "msb": 11,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Prescaler to generate tick",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 200
+  },
+  {
+   "id": "field:CFG0.step",
+   "type": "field",
+   "name": "step",
+   "register": "CFG0",
+   "msb": 23,
+   "lsb": 16,
+   "swaccess": "rw",
+   "resval": "0x1",
+   "resval_effective": "0x1",
+   "desc": "Incremental value for each tick",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 201
+  },
+  {
+   "id": "field:COMPARE_LOWER0_0.v",
+   "type": "field",
+   "name": "v",
+   "register": "COMPARE_LOWER0_0",
+   "msb": 31,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": "0xffffffff",
+   "resval_effective": "0xffffffff",
+   "desc": "Timer compare value [31:0]",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 226
+  },
+  {
+   "id": "field:COMPARE_UPPER0_0.v",
+   "type": "field",
+   "name": "v",
+   "register": "COMPARE_UPPER0_0",
+   "msb": 31,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": "0xffffffff",
+   "resval_effective": "0xffffffff",
+   "desc": "Timer compare value [63:32]",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 235
+  },
+  {
+   "id": "field:CTRL.active",
+   "type": "field",
+   "name": "active",
+   "register": "CTRL",
+   "msb": 0,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "If 1, timer operates",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 145
+  },
+  {
+   "id": "field:INTR_ENABLE0.IE",
+   "type": "field",
+   "name": "IE",
+   "register": "INTR_ENABLE0",
+   "msb": 0,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Interrupt Enable for timer",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 161
+  },
+  {
+   "id": "field:INTR_STATE0.IS",
+   "type": "field",
+   "name": "IS",
+   "register": "INTR_STATE0",
+   "msb": 0,
+   "lsb": 0,
+   "swaccess": "rw1c",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Interrupt status for timer",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 173
+  },
+  {
+   "id": "field:INTR_TEST0.T",
+   "type": "field",
+   "name": "T",
+   "register": "INTR_TEST0",
+   "msb": 0,
+   "lsb": 0,
+   "swaccess": "wo",
+   "resval": null,
+   "resval_effective": "x",
+   "desc": "Interrupt test for timer",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 189
+  },
+  {
+   "id": "field:TIMER_V_LOWER0.v",
+   "type": "field",
+   "name": "v",
+   "register": "TIMER_V_LOWER0",
+   "msb": 31,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Timer value [31:0]",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 209
+  },
+  {
+   "id": "field:TIMER_V_UPPER0.v",
+   "type": "field",
+   "name": "v",
+   "register": "TIMER_V_UPPER0",
+   "msb": 31,
+   "lsb": 0,
+   "swaccess": "rw",
+   "resval": null,
+   "resval_effective": "0x0",
+   "desc": "Timer value [63:32]",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 217
+  },
+  {
+   "id": "module:prim_alert_sender",
+   "type": "module",
+   "name": "prim_alert_sender",
+   "external": true,
+   "params": [],
+   "source_file": null,
+   "line": null
+  },
+  {
+   "id": "module:prim_intr_hw",
+   "type": "module",
+   "name": "prim_intr_hw",
+   "external": true,
+   "params": [],
+   "source_file": null,
+   "line": null
+  },
+  {
+   "id": "module:rv_timer",
+   "type": "module",
+   "name": "rv_timer",
+   "external": false,
+   "params": [
+    "AlertAsyncOn",
+    "AlertSkewCycles",
+    "EnableRacl",
+    "RaclErrorRsp",
+    "RaclPolicySelVec"
+   ],
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 9
+  },
+  {
+   "id": "module:rv_timer_reg_top",
+   "type": "module",
+   "name": "rv_timer_reg_top",
+   "external": false,
+   "params": [
+    "EnableRacl",
+    "RaclErrorRsp",
+    "RaclPolicySelVec"
+   ],
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 9
+  },
+  {
+   "id": "module:timer_core",
+   "type": "module",
+   "name": "timer_core",
+   "external": false,
+   "params": [
+    "N"
+   ],
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 7
+  },
+  {
+   "id": "register:ALERT_TEST",
+   "type": "register",
+   "name": "ALERT_TEST",
+   "desc": "Alert Test Register",
+   "offset": 0,
+   "swaccess": "wo",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": null,
+   "implicit": "added by reggen from alert_list"
+  },
+  {
+   "id": "register:CFG0",
+   "type": "register",
+   "name": "CFG0",
+   "desc": "Configuration for Hart 0",
+   "offset": 268,
+   "swaccess": "rw",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 195,
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "register:COMPARE_LOWER0_0",
+   "type": "register",
+   "name": "COMPARE_LOWER0_0",
+   "desc": "Timer value Lower",
+   "offset": 280,
+   "swaccess": "rw",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 220,
+   "hwext": null,
+   "hwqe": "true"
+  },
+  {
+   "id": "register:COMPARE_UPPER0_0",
+   "type": "register",
+   "name": "COMPARE_UPPER0_0",
+   "desc": "Timer value Upper",
+   "offset": 284,
+   "swaccess": "rw",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 229,
+   "hwext": null,
+   "hwqe": "true"
+  },
+  {
+   "id": "register:CTRL",
+   "type": "register",
+   "name": "CTRL",
+   "desc": "Control register",
+   "offset": 4,
+   "swaccess": "rw",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 138,
+   "multireg_count": "N_HARTS",
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "register:INTR_ENABLE0",
+   "type": "register",
+   "name": "INTR_ENABLE0",
+   "desc": "Interrupt Enable",
+   "offset": 256,
+   "swaccess": "rw",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 154,
+   "multireg_count": "N_TIMERS",
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "register:INTR_STATE0",
+   "type": "register",
+   "name": "INTR_STATE0",
+   "desc": "Interrupt Status",
+   "offset": 260,
+   "swaccess": "rw1c",
+   "hwaccess": "hrw",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 166,
+   "multireg_count": "N_TIMERS",
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "register:INTR_TEST0",
+   "type": "register",
+   "name": "INTR_TEST0",
+   "desc": "Interrupt test register",
+   "offset": 264,
+   "swaccess": "wo",
+   "hwaccess": "hro",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 180,
+   "multireg_count": "N_TIMERS",
+   "hwext": "true",
+   "hwqe": "true"
+  },
+  {
+   "id": "register:TIMER_V_LOWER0",
+   "type": "register",
+   "name": "TIMER_V_LOWER0",
+   "desc": "Timer value Lower",
+   "offset": 272,
+   "swaccess": "rw",
+   "hwaccess": "hrw",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 204,
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "register:TIMER_V_UPPER0",
+   "type": "register",
+   "name": "TIMER_V_UPPER0",
+   "desc": "Timer value Upper",
+   "offset": 276,
+   "swaccess": "rw",
+   "hwaccess": "hrw",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 212,
+   "hwext": null,
+   "hwqe": null
+  },
+  {
+   "id": "sequence:rv_timer_cfg_update_on_fly_vseq",
+   "type": "sequence",
+   "name": "rv_timer_cfg_update_on_fly_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_cfg_update_on_fly_vseq.sv",
+   "line": 10,
+   "extends": "rv_timer_random_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_common_vseq",
+   "type": "sequence",
+   "name": "rv_timer_common_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_common_vseq.sv",
+   "line": 5,
+   "extends": "rv_timer_base_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_disabled_vseq",
+   "type": "sequence",
+   "name": "rv_timer_disabled_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_disabled_vseq.sv",
+   "line": 8,
+   "extends": "rv_timer_random_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_max_vseq",
+   "type": "sequence",
+   "name": "rv_timer_max_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_max_vseq.sv",
+   "line": 5,
+   "extends": "rv_timer_random_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_min_vseq",
+   "type": "sequence",
+   "name": "rv_timer_min_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_min_vseq.sv",
+   "line": 5,
+   "extends": "rv_timer_random_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_random_reset_vseq",
+   "type": "sequence",
+   "name": "rv_timer_random_reset_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_reset_vseq.sv",
+   "line": 7,
+   "extends": "rv_timer_random_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_random_vseq",
+   "type": "sequence",
+   "name": "rv_timer_random_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+   "line": 5,
+   "extends": "rv_timer_base_vseq"
+  },
+  {
+   "id": "sequence:rv_timer_stress_all_vseq",
+   "type": "sequence",
+   "name": "rv_timer_stress_all_vseq",
+   "exists": true,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_stress_all_vseq.sv",
+   "line": 8,
+   "extends": "rv_timer_base_vseq"
+  },
+  {
+   "id": "signal:rv_timer.active",
+   "type": "signal",
+   "name": "active",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 37
+  },
+  {
+   "id": "signal:rv_timer.alert_rx_i",
+   "type": "signal",
+   "name": "alert_rx_i",
+   "module": "rv_timer",
+   "kind": "input",
+   "data_type": "prim_alert_pkg::alert_rx_t [NumAlerts-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 24
+  },
+  {
+   "id": "signal:rv_timer.alert_test",
+   "type": "signal",
+   "name": "alert_test",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [NumAlerts-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 125
+  },
+  {
+   "id": "signal:rv_timer.alert_tx_o",
+   "type": "signal",
+   "name": "alert_tx_o",
+   "module": "rv_timer",
+   "kind": "output",
+   "data_type": "prim_alert_pkg::alert_tx_t [NumAlerts-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 25
+  },
+  {
+   "id": "signal:rv_timer.alerts",
+   "type": "signal",
+   "name": "alerts",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [NumAlerts-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 125
+  },
+  {
+   "id": "signal:rv_timer.clk_i",
+   "type": "signal",
+   "name": "clk_i",
+   "module": "rv_timer",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 18
+  },
+  {
+   "id": "signal:rv_timer.hw2reg",
+   "type": "signal",
+   "name": "hw2reg",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "rv_timer_hw2reg_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 35
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.intr_state0.d",
+   "type": "signal",
+   "name": "hw2reg.intr_state0.d",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.intr_state0.de",
+   "type": "signal",
+   "name": "hw2reg.intr_state0.de",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.timer_v_lower0.d",
+   "type": "signal",
+   "name": "hw2reg.timer_v_lower0.d",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.timer_v_lower0.de",
+   "type": "signal",
+   "name": "hw2reg.timer_v_lower0.de",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.timer_v_upper0.d",
+   "type": "signal",
+   "name": "hw2reg.timer_v_upper0.d",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.hw2reg.timer_v_upper0.de",
+   "type": "signal",
+   "name": "hw2reg.timer_v_upper0.de",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.intr_out",
+   "type": "signal",
+   "name": "intr_out",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 57
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_en",
+   "type": "signal",
+   "name": "intr_timer_en",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 50
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_expired_hart0_timer0_o",
+   "type": "signal",
+   "name": "intr_timer_expired_hart0_timer0_o",
+   "module": "rv_timer",
+   "kind": "output",
+   "data_type": "logic",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 31
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_set",
+   "type": "signal",
+   "name": "intr_timer_set",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 49
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_state_d",
+   "type": "signal",
+   "name": "intr_timer_state_d",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 55
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_state_de",
+   "type": "signal",
+   "name": "intr_timer_state_de",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 54
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_state_q",
+   "type": "signal",
+   "name": "intr_timer_state_q",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 53
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_test_q",
+   "type": "signal",
+   "name": "intr_timer_test_q",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS*N_TIMERS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 51
+  },
+  {
+   "id": "signal:rv_timer.intr_timer_test_qe",
+   "type": "signal",
+   "name": "intr_timer_test_qe",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 52
+  },
+  {
+   "id": "signal:rv_timer.mtime",
+   "type": "signal",
+   "name": "mtime",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [63:0]",
+   "dims": "[N_HARTS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 45
+  },
+  {
+   "id": "signal:rv_timer.mtime_d",
+   "type": "signal",
+   "name": "mtime_d",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [63:0]",
+   "dims": "[N_HARTS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 44
+  },
+  {
+   "id": "signal:rv_timer.mtimecmp",
+   "type": "signal",
+   "name": "mtimecmp",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [63:0]",
+   "dims": "[N_HARTS][N_TIMERS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 46
+  },
+  {
+   "id": "signal:rv_timer.mtimecmp_update",
+   "type": "signal",
+   "name": "mtimecmp_update",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic",
+   "dims": "[N_HARTS][N_TIMERS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 47
+  },
+  {
+   "id": "signal:rv_timer.prescaler",
+   "type": "signal",
+   "name": "prescaler",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [11:0]",
+   "dims": "[N_HARTS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 39
+  },
+  {
+   "id": "signal:rv_timer.racl_error_o",
+   "type": "signal",
+   "name": "racl_error_o",
+   "module": "rv_timer",
+   "kind": "output",
+   "data_type": "top_racl_pkg::racl_error_log_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 29
+  },
+  {
+   "id": "signal:rv_timer.racl_policies_i",
+   "type": "signal",
+   "name": "racl_policies_i",
+   "module": "rv_timer",
+   "kind": "input",
+   "data_type": "top_racl_pkg::racl_policy_vec_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 28
+  },
+  {
+   "id": "signal:rv_timer.reg2hw",
+   "type": "signal",
+   "name": "reg2hw",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "rv_timer_reg2hw_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 34
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.alert_test.q",
+   "type": "signal",
+   "name": "reg2hw.alert_test.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.alert_test.qe",
+   "type": "signal",
+   "name": "reg2hw.alert_test.qe",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.cfg0.prescale.q",
+   "type": "signal",
+   "name": "reg2hw.cfg0.prescale.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.cfg0.step.q",
+   "type": "signal",
+   "name": "reg2hw.cfg0.step.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.compare_lower0_0.q",
+   "type": "signal",
+   "name": "reg2hw.compare_lower0_0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.compare_lower0_0.qe",
+   "type": "signal",
+   "name": "reg2hw.compare_lower0_0.qe",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.compare_upper0_0.q",
+   "type": "signal",
+   "name": "reg2hw.compare_upper0_0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.compare_upper0_0.qe",
+   "type": "signal",
+   "name": "reg2hw.compare_upper0_0.qe",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.ctrl.q",
+   "type": "signal",
+   "name": "reg2hw.ctrl.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.intr_enable0.q",
+   "type": "signal",
+   "name": "reg2hw.intr_enable0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.intr_state0.q",
+   "type": "signal",
+   "name": "reg2hw.intr_state0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.intr_test0.q",
+   "type": "signal",
+   "name": "reg2hw.intr_test0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.intr_test0.qe",
+   "type": "signal",
+   "name": "reg2hw.intr_test0.qe",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.timer_v_lower0.q",
+   "type": "signal",
+   "name": "reg2hw.timer_v_lower0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.reg2hw.timer_v_upper0.q",
+   "type": "signal",
+   "name": "reg2hw.timer_v_upper0.q",
+   "module": "rv_timer",
+   "kind": "struct_member",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv",
+   "line": null
+  },
+  {
+   "id": "signal:rv_timer.rst_ni",
+   "type": "signal",
+   "name": "rst_ni",
+   "module": "rv_timer",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 19
+  },
+  {
+   "id": "signal:rv_timer.step",
+   "type": "signal",
+   "name": "step",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [7:0]",
+   "dims": "[N_HARTS]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 40
+  },
+  {
+   "id": "signal:rv_timer.tick",
+   "type": "signal",
+   "name": "tick",
+   "module": "rv_timer",
+   "kind": "internal",
+   "data_type": "logic [N_HARTS-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 42
+  },
+  {
+   "id": "signal:rv_timer.tl_i",
+   "type": "signal",
+   "name": "tl_i",
+   "module": "rv_timer",
+   "kind": "input",
+   "data_type": "tlul_pkg::tl_h2d_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 21
+  },
+  {
+   "id": "signal:rv_timer.tl_o",
+   "type": "signal",
+   "name": "tl_o",
+   "module": "rv_timer",
+   "kind": "output",
+   "data_type": "tlul_pkg::tl_d2h_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 22
+  },
+  {
+   "id": "signal:rv_timer_reg_top.clk_i",
+   "type": "signal",
+   "name": "clk_i",
+   "module": "rv_timer_reg_top",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 16
+  },
+  {
+   "id": "signal:rv_timer_reg_top.hw2reg",
+   "type": "signal",
+   "name": "hw2reg",
+   "module": "rv_timer_reg_top",
+   "kind": "input",
+   "data_type": "rv_timer_reg_pkg::rv_timer_hw2reg_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 22
+  },
+  {
+   "id": "signal:rv_timer_reg_top.intg_err_o",
+   "type": "signal",
+   "name": "intg_err_o",
+   "module": "rv_timer_reg_top",
+   "kind": "output",
+   "data_type": "logic",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 29
+  },
+  {
+   "id": "signal:rv_timer_reg_top.racl_error_o",
+   "type": "signal",
+   "name": "racl_error_o",
+   "module": "rv_timer_reg_top",
+   "kind": "output",
+   "data_type": "top_racl_pkg::racl_error_log_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 26
+  },
+  {
+   "id": "signal:rv_timer_reg_top.racl_policies_i",
+   "type": "signal",
+   "name": "racl_policies_i",
+   "module": "rv_timer_reg_top",
+   "kind": "input",
+   "data_type": "top_racl_pkg::racl_policy_vec_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 25
+  },
+  {
+   "id": "signal:rv_timer_reg_top.reg2hw",
+   "type": "signal",
+   "name": "reg2hw",
+   "module": "rv_timer_reg_top",
+   "kind": "output",
+   "data_type": "rv_timer_reg_pkg::rv_timer_reg2hw_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 21
+  },
+  {
+   "id": "signal:rv_timer_reg_top.rst_ni",
+   "type": "signal",
+   "name": "rst_ni",
+   "module": "rv_timer_reg_top",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 17
+  },
+  {
+   "id": "signal:rv_timer_reg_top.tl_i",
+   "type": "signal",
+   "name": "tl_i",
+   "module": "rv_timer_reg_top",
+   "kind": "input",
+   "data_type": "tlul_pkg::tl_h2d_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 18
+  },
+  {
+   "id": "signal:rv_timer_reg_top.tl_o",
+   "type": "signal",
+   "name": "tl_o",
+   "module": "rv_timer_reg_top",
+   "kind": "output",
+   "data_type": "tlul_pkg::tl_d2h_t",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 19
+  },
+  {
+   "id": "signal:timer_core.active",
+   "type": "signal",
+   "name": "active",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 13
+  },
+  {
+   "id": "signal:timer_core.clk_i",
+   "type": "signal",
+   "name": "clk_i",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 10
+  },
+  {
+   "id": "signal:timer_core.intr",
+   "type": "signal",
+   "name": "intr",
+   "module": "timer_core",
+   "kind": "output",
+   "data_type": "logic [N-1:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 22
+  },
+  {
+   "id": "signal:timer_core.mtime",
+   "type": "signal",
+   "name": "mtime",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "[63:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 19
+  },
+  {
+   "id": "signal:timer_core.mtime_d",
+   "type": "signal",
+   "name": "mtime_d",
+   "module": "timer_core",
+   "kind": "output",
+   "data_type": "logic [63:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 18
+  },
+  {
+   "id": "signal:timer_core.mtimecmp",
+   "type": "signal",
+   "name": "mtimecmp",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "[63:0]",
+   "dims": "[N]",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 20
+  },
+  {
+   "id": "signal:timer_core.prescaler",
+   "type": "signal",
+   "name": "prescaler",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "[11:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 14
+  },
+  {
+   "id": "signal:timer_core.rst_ni",
+   "type": "signal",
+   "name": "rst_ni",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 11
+  },
+  {
+   "id": "signal:timer_core.step",
+   "type": "signal",
+   "name": "step",
+   "module": "timer_core",
+   "kind": "input",
+   "data_type": "[ 7:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 15
+  },
+  {
+   "id": "signal:timer_core.tick",
+   "type": "signal",
+   "name": "tick",
+   "module": "timer_core",
+   "kind": "output",
+   "data_type": "logic",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 17
+  },
+  {
+   "id": "signal:timer_core.tick_count",
+   "type": "signal",
+   "name": "tick_count",
+   "module": "timer_core",
+   "kind": "internal",
+   "data_type": "logic [11:0]",
+   "dims": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 25
+  },
+  {
+   "id": "test:rv_timer_alert_test",
+   "type": "test",
+   "name": "rv_timer_alert_test",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_alert_test",
+    "+en_scb=0"
+   ],
+   "reseed": 10,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/alert_test.hjson",
+   "line": 13,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_cfg_update_on_fly",
+   "type": "test",
+   "name": "rv_timer_cfg_update_on_fly",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_cfg_update_on_fly_vseq",
+   "run_opts": [
+    "+zero_delays=1",
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": 10,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 88,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_csr_aliasing",
+   "type": "test",
+   "name": "rv_timer_csr_aliasing",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+csr_aliasing"
+   ],
+   "reseed": 1,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 45,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_csr_bit_bash",
+   "type": "test",
+   "name": "rv_timer_csr_bit_bash",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+csr_bit_bash"
+   ],
+   "reseed": 1,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 37,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_csr_hw_reset",
+   "type": "test",
+   "name": "rv_timer_csr_hw_reset",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+csr_hw_reset"
+   ],
+   "reseed": 1,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 21,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_csr_mem_rw_with_rand_reset",
+   "type": "test",
+   "name": "rv_timer_csr_mem_rw_with_rand_reset",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_csr_mem_rw_with_rand_reset",
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": 5,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 61,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_csr_rw",
+   "type": "test",
+   "name": "rv_timer_csr_rw",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+csr_rw"
+   ],
+   "reseed": 5,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 29,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_disabled",
+   "type": "test",
+   "name": "rv_timer_disabled",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_disabled_vseq",
+   "run_opts": [
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": null,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 82,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_intr_test",
+   "type": "test",
+   "name": "rv_timer_intr_test",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_intr_test"
+   ],
+   "reseed": 10,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/intr_test.hjson",
+   "line": 13,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_max",
+   "type": "test",
+   "name": "rv_timer_max",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_max_vseq",
+   "run_opts": [
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": 10,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 75,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_min",
+   "type": "test",
+   "name": "rv_timer_min",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_min_vseq",
+   "run_opts": [
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": 10,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 68,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_random",
+   "type": "test",
+   "name": "rv_timer_random",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_random_vseq",
+   "run_opts": [
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": null,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 62,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_random_reset",
+   "type": "test",
+   "name": "rv_timer_random_reset",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_random_reset_vseq",
+   "run_opts": [],
+   "reseed": null,
+   "source_file": "opentitan/hw/ip/rv_timer/dv/rv_timer_sim_cfg.hjson",
+   "line": 96,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_same_csr_outstanding",
+   "type": "test",
+   "name": "rv_timer_same_csr_outstanding",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_same_csr_outstanding"
+   ],
+   "reseed": 5,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/csr_tests.hjson",
+   "line": 53,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_sec_cm",
+   "type": "test",
+   "name": "rv_timer_sec_cm",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_sec_cm_fi",
+    "+en_scb=0"
+   ],
+   "reseed": 5,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/sec_cm_tests.hjson",
+   "line": 7,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_stress_all",
+   "type": "test",
+   "name": "rv_timer_stress_all",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_stress_all_vseq",
+   "run_opts": [
+    "+test_timeout_ns=10000000000"
+   ],
+   "reseed": null,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/stress_all_test.hjson",
+   "line": 11,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_stress_all_with_rand_reset",
+   "type": "test",
+   "name": "rv_timer_stress_all_with_rand_reset",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_stress_all_with_rand_reset",
+    "+test_timeout_ns=10000000000",
+    "+stress_seq={name}_stress_all_vseq"
+   ],
+   "reseed": null,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/stress_tests.hjson",
+   "line": 10,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_tl_errors",
+   "type": "test",
+   "name": "rv_timer_tl_errors",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_tl_errors"
+   ],
+   "reseed": 25,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/tl_access_tests.hjson",
+   "line": 13,
+   "planned": true
+  },
+  {
+   "id": "test:rv_timer_tl_intg_err",
+   "type": "test",
+   "name": "rv_timer_tl_intg_err",
+   "exists": true,
+   "unresolved_placeholder": false,
+   "uvm_test_seq": "rv_timer_common_vseq",
+   "run_opts": [
+    "+run_tl_intg_err",
+    "+en_scb=0"
+   ],
+   "reseed": 25,
+   "source_file": "opentitan/hw/dv/tools/dvsim/tests/tl_access_tests.hjson",
+   "line": 20,
+   "planned": true
+  },
+  {
+   "id": "testpoint:alert_test",
+   "type": "testpoint",
+   "name": "alert_test",
+   "desc": "Verify common `alert_test` CSR that allows SW to mock-inject alert requests. - Enable a random set of alert requests by writing random value to alert_test CSR. - Check each `alert_tx.alert_p` pin to verify that only the requested alerts are triggered. - During alert_handshakes, write `alert_test` CSR again to verify that: If `alert_test` writes to current ongoing alert handshake, the `alert_test` request will be ignored. If `alert_test` writes to current idle alert handshake, a new alert_handshake should be triggered. - Wait for the alert handshakes to finish and verify `alert_tx.alert_p` pins all sets back to 0. - Repeat the above steps a bunch of times.",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}{intf}_alert_test"
+   ],
+   "tests": [
+    "rv_timer_alert_test"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/alert_test_testplan.hjson",
+   "line": 7
+  },
+  {
+   "id": "testpoint:cfg_update_on_fly",
+   "type": "testpoint",
+   "name": "cfg_update_on_fly",
+   "desc": "This test will verify update timer configuration on running timer. - Program timer.Active to zero - Program random values in interrupt enable, prescaler, step, mtime and mtime cmp - After some clocks update timer config values - Check for interrupt as per new config set",
+   "stage": "V2",
+   "tests_raw": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 43
+  },
+  {
+   "id": "testpoint:csr_aliasing",
+   "type": "testpoint",
+   "name": "csr_aliasing",
+   "desc": "Verify no aliasing within the CSR address space. - Loop through each CSR to write it with a random value - Shuffle and read ALL CSRs back. - All CSRs except for the one that was written in this iteration should read back the previous value. - The CSR that was written in this iteration is checked for correctness while adhering to its access policies. - It is mandatory to run this test for all available interfaces the CSRs are accessible from. - Shuffle the list of CSRs first to remove the effect of ordering.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_aliasing"
+   ],
+   "tests": [
+    "rv_timer_csr_aliasing"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 53
+  },
+  {
+   "id": "testpoint:csr_bit_bash",
+   "type": "testpoint",
+   "name": "csr_bit_bash",
+   "desc": "Verify no aliasing within individual bits of a CSR. - Walk a 1 through each CSR by flipping 1 bit at a time. - Read the CSR back and check for correctness while adhering to its access policies. - This verify that writing a specific bit within the CSR did not affect any of the other bits. - It is mandatory to run this test for all available interfaces the CSRs are accessible from. - Shuffle the list of CSRs first to remove the effect of ordering.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_bit_bash"
+   ],
+   "tests": [
+    "rv_timer_csr_bit_bash"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 37
+  },
+  {
+   "id": "testpoint:csr_hw_reset",
+   "type": "testpoint",
+   "name": "csr_hw_reset",
+   "desc": "Verify the reset values as indicated in the RAL specification. - Write all CSRs with a random value. - Apply reset to the DUT as well as the RAL model. - Read each CSR and compare it against the reset value. it is mandatory to replicate this test for each reset that affects all or a subset of the CSRs. - It is mandatory to run this test for all available interfaces the CSRs are accessible from. - Shuffle the list of CSRs first to remove the effect of ordering.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_hw_reset"
+   ],
+   "tests": [
+    "rv_timer_csr_hw_reset"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 7
+  },
+  {
+   "id": "testpoint:csr_mem_rw_with_rand_reset",
+   "type": "testpoint",
+   "name": "csr_mem_rw_with_rand_reset",
+   "desc": "Verify random reset during CSR/memory access. - Run csr_rw sequence to randomly access CSRs - If memory exists, run mem_partial_access in parallel with csr_rw - Randomly issue reset and then use hw_reset sequence to check all CSRs are reset to default value - It is mandatory to run this test for all available interfaces the CSRs are accessible from.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_mem_rw_with_rand_reset"
+   ],
+   "tests": [
+    "rv_timer_csr_mem_rw_with_rand_reset"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 70
+  },
+  {
+   "id": "testpoint:csr_rw",
+   "type": "testpoint",
+   "name": "csr_rw",
+   "desc": "Verify accessibility of CSRs as indicated in the RAL specification. - Loop through each CSR to write it with a random value. - Read the CSR back and check for correctness while adhering to its access policies. - It is mandatory to run this test for all available interfaces the CSRs are accessible from. - Shuffle the list of CSRs first to remove the effect of ordering.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_rw"
+   ],
+   "tests": [
+    "rv_timer_csr_rw"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 23
+  },
+  {
+   "id": "testpoint:disabled",
+   "type": "testpoint",
+   "name": "disabled",
+   "desc": "This test to verify no activity in mTime, Interrupt Status, Interrupt signal, When all timers are deactivated (ctrl.active = 0). - Program 1 in interrupt enable and 0 in control register and random value for rest of the registers - Scoreboard check for no activity and no interrupt whatever is setting",
+   "stage": "V2",
+   "tests_raw": [
+    "rv_timer_disabled"
+   ],
+   "tests": [
+    "rv_timer_disabled"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 33
+  },
+  {
+   "id": "testpoint:intr_test",
+   "type": "testpoint",
+   "name": "intr_test",
+   "desc": "Verify common intr_test CSRs that allows SW to mock-inject interrupts. - Enable a random set of interrupts by writing random value(s) to intr_enable CSR(s). - Randomly \"turn on\" interrupts by writing random value(s) to intr_test CSR(s). - Read all intr_state CSR(s) back to verify that it reflects the same value as what was written to the corresponding intr_test CSR. - Check the cfg.intr_vif pins to verify that only the interrupts that were enabled and turned on are set. - Clear a random set of interrupts by writing a randomly value to intr_state CSR(s). - Repeat the above steps a bunch of times.",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}{intf}_intr_test"
+   ],
+   "tests": [
+    "rv_timer_intr_test"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/intr_test_testplan.hjson",
+   "line": 7
+  },
+  {
+   "id": "testpoint:max_value",
+   "type": "testpoint",
+   "name": "max_value",
+   "desc": "This test configures the prescaler, step and mtimecm to the maximum value. The counter is randomised to be up to 5 units lower than the timecmp. By doing this, some seeds trigger an interrupt directly on configuration if timecmp=mtime. While others force mtime to increase. This test helps close functional coverage by hitting the maximum values for step, prescaler, mtime and mtimecmp",
+   "stage": "V3",
+   "tests_raw": [
+    "rv_timer_max"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 74
+  },
+  {
+   "id": "testpoint:min_value",
+   "type": "testpoint",
+   "name": "min_value",
+   "desc": "This test configures the prescaler and mtime to 0. The step is randomised between 0 and 1 to allow the counter to increase sometimes. The register timecmp is randomised to be set up to 5, so some seeds trigger an interrupt directly on configuration if timecmp=0. While others force mtime to increase. This test helps close functional coverage by hitting the minimum values for step, prescaler, mtime and mtimecmp",
+   "stage": "V3",
+   "tests_raw": [
+    "rv_timer_min"
+   ],
+   "tests": [
+    "rv_timer_min"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 64
+  },
+  {
+   "id": "testpoint:no_interrupt_test",
+   "type": "testpoint",
+   "name": "no_interrupt_test",
+   "desc": "This test will update timer value and compare value just before timer is going to expire (multiple times) and verify no interrupt is asserted - Program timer.Active to zero - Program random values in interrupt enable, prescaler, step, mtime and mtime cmp - Update timer config values just before timer is about to expire - Check for no interrupt set",
+   "stage": "V2",
+   "tests_raw": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 53
+  },
+  {
+   "id": "testpoint:random",
+   "type": "testpoint",
+   "name": "random",
+   "desc": "RV_TIMER random test performs following steps for number of iterations - Program zero to CTRL.active* Register(deactivate timer) - Program random legal values in CFG*, TIMER_V_*, COMPARE_*, INTR_ENABLE* - Program one to CTRL.active* (activate timer) - Wait for number of cycles to have mTime>= mTimeCmp - Check Interrupt state register and Interrupt signal (scoreboard logic)",
+   "stage": "V1",
+   "tests_raw": [
+    "rv_timer_random"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 14
+  },
+  {
+   "id": "testpoint:random_reset",
+   "type": "testpoint",
+   "name": "random_reset",
+   "desc": "This test is to exercise on the fly reset(timer is active) - Assert reset randomly in the middle of random test steps - Scoreboard check for all register go back to reset value",
+   "stage": "V2",
+   "tests_raw": [
+    "rv_timer_random_reset"
+   ],
+   "tests": [
+    "rv_timer_random_reset"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 25
+  },
+  {
+   "id": "testpoint:regwen_csr_and_corresponding_lockable_csr",
+   "type": "testpoint",
+   "name": "regwen_csr_and_corresponding_lockable_csr",
+   "desc": "Verify regwen CSR and its corresponding lockable CSRs. - Randomly access all CSRs - Test when regwen CSR is set, its corresponding lockable CSRs become read-only registers Note: - If regwen CSR is HW read-only, this feature can be fully tested by common CSR tests - csr_rw and csr_aliasing. - If regwen CSR is HW updated, a separate test should be created to test it. This is only applicable if the block contains regwen and locakable CSRs.",
+   "stage": "V1",
+   "tests_raw": [
+    "{name}{intf}_csr_rw",
+    "{name}{intf}_csr_aliasing"
+   ],
+   "tests": [
+    "rv_timer_csr_rw",
+    "rv_timer_csr_aliasing"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/csr_testplan.hjson",
+   "line": 84
+  },
+  {
+   "id": "testpoint:sec_cm_bus_integrity",
+   "type": "testpoint",
+   "name": "sec_cm_bus_integrity",
+   "desc": "Verify the countermeasure(s) BUS.INTEGRITY.",
+   "stage": "V2S",
+   "tests_raw": [
+    "rv_timer_tl_intg_err"
+   ],
+   "tests": [
+    "rv_timer_tl_intg_err"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_sec_cm_testplan.hjson",
+   "line": 27
+  },
+  {
+   "id": "testpoint:stress",
+   "type": "testpoint",
+   "name": "stress",
+   "desc": "Do combinations of multiple of above scenarios to get multiple interrupts asserted at the same time. Scoreboard should be robust enough to deal with all scenarios.",
+   "stage": "V2",
+   "tests_raw": [
+    "rv_timer_stress_all"
+   ],
+   "tests": [
+    "rv_timer_stress_all"
+   ],
+   "scope": "ip",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "line": 84
+  },
+  {
+   "id": "testpoint:stress_all_with_rand_reset",
+   "type": "testpoint",
+   "name": "stress_all_with_rand_reset",
+   "desc": "This test runs 3 parallel threads - stress_all, tl_errors and random reset. After reset is asserted, the test will read and check all valid CSR registers.",
+   "stage": "V3",
+   "tests_raw": [
+    "{name}_stress_all_with_rand_reset"
+   ],
+   "tests": [
+    "rv_timer_stress_all_with_rand_reset"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/stress_all_with_reset_testplan.hjson",
+   "line": 7
+  },
+  {
+   "id": "testpoint:tl_d_illegal_access",
+   "type": "testpoint",
+   "name": "tl_d_illegal_access",
+   "desc": "Drive unsupported requests via TL interface and verify correctness of response / behavior. Below error cases are tested bases on the [TLUL spec](/hw/ip/tlul/README.md#explicit-error-cases) - TL-UL protocol error cases - invalid opcode - some mask bits not set when opcode is `PutFullData` - mask does not match the transfer size, e.g. `a_address = 0x00`, `a_size = 0`, `a_mask = 'b0010` - mask and address misaligned, e.g. `a_address = 0x01`, `a_mask = 'b0001` - address and size aren't aligned, e.g. `a_address = 0x01`, `a_size != 0` - size is greater than 2 - OpenTitan defined error cases - access unmapped address, expect `d_error = 1` - write a CSR with unaligned address, e.g. `a_address[1:0] != 0` - write a CSR less than its width, e.g. when CSR is 2 bytes wide, only write 1 byte - write a memory with `a_mask != '1` when it doesn't support partial accesses - read a WO (write-only) memory - write a RO (read-only) memory - write with `instr_type = True`",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}_tl_errors"
+   ],
+   "tests": [
+    "rv_timer_tl_errors"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/tl_device_access_types_wo_intg_testplan.hjson",
+   "line": 13
+  },
+  {
+   "id": "testpoint:tl_d_oob_addr_access",
+   "type": "testpoint",
+   "name": "tl_d_oob_addr_access",
+   "desc": "Access out of bounds address and verify correctness of response / behavior",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}_tl_errors"
+   ],
+   "tests": [
+    "rv_timer_tl_errors"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/tl_device_access_types_wo_intg_testplan.hjson",
+   "line": 7
+  },
+  {
+   "id": "testpoint:tl_d_outstanding_access",
+   "type": "testpoint",
+   "name": "tl_d_outstanding_access",
+   "desc": "Drive back-to-back requests without waiting for response to ensure there is one transaction outstanding within the TL device. Also, verify one outstanding when back- to-back accesses are made to the same address.",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}_csr_hw_reset",
+    "{name}_csr_rw",
+    "{name}_csr_aliasing",
+    "{name}_same_csr_outstanding"
+   ],
+   "tests": [
+    "rv_timer_csr_hw_reset",
+    "rv_timer_csr_rw",
+    "rv_timer_csr_aliasing",
+    "rv_timer_same_csr_outstanding"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/tl_device_access_types_wo_intg_testplan.hjson",
+   "line": 37
+  },
+  {
+   "id": "testpoint:tl_d_partial_access",
+   "type": "testpoint",
+   "name": "tl_d_partial_access",
+   "desc": "Access CSR with one or more bytes of data. For read, expect to return all word value of the CSR. For write, enabling bytes should cover all CSR valid fields.",
+   "stage": "V2",
+   "tests_raw": [
+    "{name}_csr_hw_reset",
+    "{name}_csr_rw",
+    "{name}_csr_aliasing",
+    "{name}_same_csr_outstanding"
+   ],
+   "tests": [
+    "rv_timer_csr_hw_reset",
+    "rv_timer_csr_rw",
+    "rv_timer_csr_aliasing",
+    "rv_timer_same_csr_outstanding"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/tl_device_access_types_wo_intg_testplan.hjson",
+   "line": 48
+  },
+  {
+   "id": "testpoint:tl_intg_err",
+   "type": "testpoint",
+   "name": "tl_intg_err",
+   "desc": "Verify that the data integrity check violation generates an alert. - Randomly inject errors on the control, data, or the ECC bits during CSR accesses. Verify that triggers the correct fatal alert. - Inject a fault at the onehot check in `u_reg.u_prim_reg_we_check` and verify the corresponding fatal alert occurs",
+   "stage": "V2S",
+   "tests_raw": [
+    "{name}_tl_intg_err",
+    "{name}_sec_cm"
+   ],
+   "tests": [
+    "rv_timer_tl_intg_err",
+    "rv_timer_sec_cm"
+   ],
+   "scope": "shared",
+   "source_file": "opentitan/hw/dv/tools/dvsim/testplans/tl_device_access_types_testplan.hjson",
+   "line": 8
+  }
+ ],
+ "edges": [
+  {
+   "src": "field:CFG0.prescale",
+   "dst": "signal:rv_timer.reg2hw.cfg0.prescale.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 354,
+   "via": "reg_top instance u_cfg0_prescale port .q"
+  },
+  {
+   "src": "field:CFG0.step",
+   "dst": "signal:rv_timer.reg2hw.cfg0.step.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 382,
+   "via": "reg_top instance u_cfg0_step port .q"
+  },
+  {
+   "src": "field:COMPARE_LOWER0_0.v",
+   "dst": "signal:rv_timer.reg2hw.compare_lower0_0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 480,
+   "via": "reg_top instance u_compare_lower0_0 port .q"
+  },
+  {
+   "src": "field:COMPARE_LOWER0_0.v",
+   "dst": "signal:rv_timer.reg2hw.compare_lower0_0.qe",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "qe",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 486,
+   "via": "reg_top: assign reg2hw.compare_lower0_0.qe = compare_lower0_0_qe"
+  },
+  {
+   "src": "field:COMPARE_UPPER0_0.v",
+   "dst": "signal:rv_timer.reg2hw.compare_upper0_0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 521,
+   "via": "reg_top instance u_compare_upper0_0 port .q"
+  },
+  {
+   "src": "field:COMPARE_UPPER0_0.v",
+   "dst": "signal:rv_timer.reg2hw.compare_upper0_0.qe",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "qe",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 527,
+   "via": "reg_top: assign reg2hw.compare_upper0_0.qe = compare_upper0_0_qe"
+  },
+  {
+   "src": "field:CTRL.active",
+   "dst": "signal:rv_timer.reg2hw.ctrl.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 243,
+   "via": "reg_top instance u_ctrl port .q"
+  },
+  {
+   "src": "field:INTR_ENABLE0.IE",
+   "dst": "signal:rv_timer.reg2hw.intr_enable0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 273,
+   "via": "reg_top instance u_intr_enable0 port .q"
+  },
+  {
+   "src": "field:INTR_STATE0.IS",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.de",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "de",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 298,
+   "via": "reg_top instance u_intr_state0 port .de"
+  },
+  {
+   "src": "field:INTR_STATE0.IS",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.d",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "d",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 299,
+   "via": "reg_top instance u_intr_state0 port .d"
+  },
+  {
+   "src": "field:INTR_STATE0.IS",
+   "dst": "signal:rv_timer.reg2hw.intr_state0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 303,
+   "via": "reg_top instance u_intr_state0 port .q"
+  },
+  {
+   "src": "field:INTR_TEST0.T",
+   "dst": "signal:rv_timer.reg2hw.intr_test0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 325,
+   "via": "reg_top instance u_intr_test0 port .q"
+  },
+  {
+   "src": "field:INTR_TEST0.T",
+   "dst": "signal:rv_timer.reg2hw.intr_test0.qe",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "qe",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 329,
+   "via": "reg_top: assign reg2hw.intr_test0[0].qe = intr_test0_qe"
+  },
+  {
+   "src": "field:TIMER_V_LOWER0.v",
+   "dst": "signal:rv_timer.hw2reg.timer_v_lower0.de",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "de",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 406,
+   "via": "reg_top instance u_timer_v_lower0 port .de"
+  },
+  {
+   "src": "field:TIMER_V_LOWER0.v",
+   "dst": "signal:rv_timer.hw2reg.timer_v_lower0.d",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "d",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 407,
+   "via": "reg_top instance u_timer_v_lower0 port .d"
+  },
+  {
+   "src": "field:TIMER_V_LOWER0.v",
+   "dst": "signal:rv_timer.reg2hw.timer_v_lower0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 411,
+   "via": "reg_top instance u_timer_v_lower0 port .q"
+  },
+  {
+   "src": "field:TIMER_V_UPPER0.v",
+   "dst": "signal:rv_timer.hw2reg.timer_v_upper0.de",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "de",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 435,
+   "via": "reg_top instance u_timer_v_upper0 port .de"
+  },
+  {
+   "src": "field:TIMER_V_UPPER0.v",
+   "dst": "signal:rv_timer.hw2reg.timer_v_upper0.d",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "d",
+   "direction": "hw_to_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 436,
+   "via": "reg_top instance u_timer_v_upper0 port .d"
+  },
+  {
+   "src": "field:TIMER_V_UPPER0.v",
+   "dst": "signal:rv_timer.reg2hw.timer_v_upper0.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "field",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 440,
+   "via": "reg_top instance u_timer_v_upper0 port .q"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.clk_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.rst_ni",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.tl_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.tl_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.alert_rx_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.alert_tx_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.racl_policies_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.racl_error_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_expired_hart0_timer0_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.reg2hw",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.hw2reg",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.active",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.prescaler",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.step",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.tick",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.mtime_d",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.mtime",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.mtimecmp",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.mtimecmp_update",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_set",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_en",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_test_q",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_test_qe",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_state_q",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_state_de",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_timer_state_d",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.intr_out",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.alert_test",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "signal:rv_timer.alerts",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "module:prim_intr_hw",
+   "type": "instantiates",
+   "source": "parsed",
+   "instance": "u_intr_hw",
+   "scope": "gen_harts",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 89,
+   "connections": [
+    {
+     "port": "clk_i",
+     "expr": "clk_i",
+     "line": 90
+    },
+    {
+     "port": "rst_ni",
+     "expr": "rst_ni",
+     "line": 91
+    },
+    {
+     "port": "event_intr_i",
+     "expr": "intr_timer_set",
+     "line": 92
+    },
+    {
+     "port": "reg2hw_intr_enable_q_i",
+     "expr": "intr_timer_en[h*N_TIMERS+:N_TIMERS]",
+     "line": 94
+    },
+    {
+     "port": "reg2hw_intr_test_q_i",
+     "expr": "intr_timer_test_q[h*N_TIMERS+:N_TIMERS]",
+     "line": 95
+    },
+    {
+     "port": "reg2hw_intr_test_qe_i",
+     "expr": "intr_timer_test_qe[h]",
+     "line": 96
+    },
+    {
+     "port": "reg2hw_intr_state_q_i",
+     "expr": "intr_timer_state_q[h*N_TIMERS+:N_TIMERS]",
+     "line": 97
+    },
+    {
+     "port": "hw2reg_intr_state_de_o",
+     "expr": "intr_timer_state_de",
+     "line": 98
+    },
+    {
+     "port": "hw2reg_intr_state_d_o",
+     "expr": "intr_timer_state_d[h*N_TIMERS+:N_TIMERS]",
+     "line": 99
+    },
+    {
+     "port": "intr_o",
+     "expr": "intr_out[h*N_TIMERS+:N_TIMERS]",
+     "line": 101
+    }
+   ]
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "module:timer_core",
+   "type": "instantiates",
+   "source": "parsed",
+   "instance": "u_core",
+   "scope": "gen_harts",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 106,
+   "connections": [
+    {
+     "port": "clk_i",
+     "expr": "clk_i",
+     "line": 107
+    },
+    {
+     "port": "rst_ni",
+     "expr": "rst_ni",
+     "line": 108
+    },
+    {
+     "port": "active",
+     "expr": "active[h]",
+     "line": 110
+    },
+    {
+     "port": "prescaler",
+     "expr": "prescaler[h]",
+     "line": 111
+    },
+    {
+     "port": "step",
+     "expr": "step[h]",
+     "line": 112
+    },
+    {
+     "port": "tick",
+     "expr": "tick[h]",
+     "line": 114
+    },
+    {
+     "port": "mtime_d",
+     "expr": "mtime_d[h]",
+     "line": 116
+    },
+    {
+     "port": "mtime",
+     "expr": "mtime[h]",
+     "line": 117
+    },
+    {
+     "port": "mtimecmp",
+     "expr": "mtimecmp[h]",
+     "line": 118
+    },
+    {
+     "port": "intr",
+     "expr": "intr_timer_set[h*N_TIMERS+:N_TIMERS]",
+     "line": 120
+    }
+   ]
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "module:rv_timer_reg_top",
+   "type": "instantiates",
+   "source": "parsed",
+   "instance": "u_reg",
+   "scope": "",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 130,
+   "connections": [
+    {
+     "port": "clk_i",
+     "expr": "clk_i",
+     "line": 131
+    },
+    {
+     "port": "rst_ni",
+     "expr": "rst_ni",
+     "line": 132
+    },
+    {
+     "port": "tl_i",
+     "expr": "tl_i",
+     "line": 134
+    },
+    {
+     "port": "tl_o",
+     "expr": "tl_o",
+     "line": 135
+    },
+    {
+     "port": "reg2hw",
+     "expr": "reg2hw",
+     "line": 137
+    },
+    {
+     "port": "hw2reg",
+     "expr": "hw2reg",
+     "line": 138
+    },
+    {
+     "port": "racl_policies_i",
+     "expr": "racl_policies_i",
+     "line": 140
+    },
+    {
+     "port": "racl_error_o",
+     "expr": "racl_error_o",
+     "line": 141
+    },
+    {
+     "port": "intg_err_o",
+     "expr": "alerts[0]",
+     "line": 144
+    }
+   ]
+  },
+  {
+   "src": "module:rv_timer",
+   "dst": "module:prim_alert_sender",
+   "type": "instantiates",
+   "source": "parsed",
+   "instance": "u_prim_alert_sender",
+   "scope": "gen_alert_tx",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 158,
+   "connections": [
+    {
+     "port": "clk_i",
+     "expr": "clk_i",
+     "line": 159
+    },
+    {
+     "port": "rst_ni",
+     "expr": "rst_ni",
+     "line": 160
+    },
+    {
+     "port": "alert_test_i",
+     "expr": "alert_test[i]",
+     "line": 161
+    },
+    {
+     "port": "alert_req_i",
+     "expr": "alerts[0]",
+     "line": 162
+    },
+    {
+     "port": "alert_ack_o",
+     "expr": "",
+     "line": 163
+    },
+    {
+     "port": "alert_state_o",
+     "expr": "",
+     "line": 164
+    },
+    {
+     "port": "alert_rx_i",
+     "expr": "alert_rx_i[i]",
+     "line": 165
+    },
+    {
+     "port": "alert_tx_o",
+     "expr": "alert_tx_o[i]",
+     "line": 166
+    }
+   ]
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.clk_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.rst_ni",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.tl_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.tl_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.reg2hw",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.hw2reg",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.racl_policies_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.racl_error_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:rv_timer_reg_top",
+   "dst": "signal:rv_timer_reg_top.intg_err_o",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.clk_i",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.rst_ni",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.active",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.prescaler",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.step",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.tick",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.mtime_d",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.mtime",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.mtimecmp",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.intr",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "module:timer_core",
+   "dst": "signal:timer_core.tick_count",
+   "type": "has_signal",
+   "source": "parsed"
+  },
+  {
+   "src": "register:ALERT_TEST",
+   "dst": "field:ALERT_TEST.fatal_fault",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:ALERT_TEST",
+   "dst": "signal:rv_timer.reg2hw.alert_test.q",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "register",
+   "member": "q",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 186,
+   "via": "reg_top instance u_alert_test_fatal_fault port .q"
+  },
+  {
+   "src": "register:ALERT_TEST",
+   "dst": "signal:rv_timer.reg2hw.alert_test.qe",
+   "type": "maps_to",
+   "source": "parsed",
+   "level": "register",
+   "member": "qe",
+   "direction": "reg_to_hw",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv",
+   "line": 190,
+   "via": "reg_top: assign reg2hw.alert_test.qe = alert_test_qe"
+  },
+  {
+   "src": "register:CFG0",
+   "dst": "field:CFG0.prescale",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:CFG0",
+   "dst": "field:CFG0.step",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:COMPARE_LOWER0_0",
+   "dst": "field:COMPARE_LOWER0_0.v",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:COMPARE_UPPER0_0",
+   "dst": "field:COMPARE_UPPER0_0.v",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:CTRL",
+   "dst": "field:CTRL.active",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:INTR_ENABLE0",
+   "dst": "field:INTR_ENABLE0.IE",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:INTR_STATE0",
+   "dst": "field:INTR_STATE0.IS",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:INTR_TEST0",
+   "dst": "field:INTR_TEST0.T",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:TIMER_V_LOWER0",
+   "dst": "field:TIMER_V_LOWER0.v",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "register:TIMER_V_UPPER0",
+   "dst": "field:TIMER_V_UPPER0.v",
+   "type": "has_field",
+   "source": "parsed"
+  },
+  {
+   "src": "signal:rv_timer.active",
+   "dst": "signal:timer_core.active",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 110
+  },
+  {
+   "src": "signal:rv_timer.clk_i",
+   "dst": "signal:timer_core.clk_i",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 107
+  },
+  {
+   "src": "signal:rv_timer.clk_i",
+   "dst": "signal:rv_timer_reg_top.clk_i",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 131
+  },
+  {
+   "src": "signal:rv_timer.hw2reg",
+   "dst": "signal:rv_timer_reg_top.hw2reg",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 138
+  },
+  {
+   "src": "signal:rv_timer.intr_out",
+   "dst": "signal:rv_timer.intr_timer_expired_hart0_timer0_o",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 77,
+   "text": "assign intr_timer_expired_hart0_timer0_o = intr_out[0]"
+  },
+  {
+   "src": "signal:rv_timer.intr_timer_state_d",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 83,
+   "text": "assign hw2reg.intr_state0[0].d = intr_timer_state_d & ~mtimecmp_update[0][0]"
+  },
+  {
+   "src": "signal:rv_timer.intr_timer_state_de",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.de",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 82,
+   "text": "assign hw2reg.intr_state0[0].de = intr_timer_state_de | mtimecmp_update[0][0]"
+  },
+  {
+   "src": "signal:rv_timer.mtime",
+   "dst": "signal:timer_core.mtime",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 117
+  },
+  {
+   "src": "signal:rv_timer.mtime_d",
+   "dst": "signal:rv_timer.hw2reg.timer_v_upper0.d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 71,
+   "text": "assign hw2reg.timer_v_upper0.d = mtime_d[0][63:32]"
+  },
+  {
+   "src": "signal:rv_timer.mtime_d",
+   "dst": "signal:rv_timer.hw2reg.timer_v_lower0.d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 72,
+   "text": "assign hw2reg.timer_v_lower0.d = mtime_d[0][31: 0]"
+  },
+  {
+   "src": "signal:rv_timer.mtimecmp",
+   "dst": "signal:timer_core.mtimecmp",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 118
+  },
+  {
+   "src": "signal:rv_timer.mtimecmp_update",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.de",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 82,
+   "text": "assign hw2reg.intr_state0[0].de = intr_timer_state_de | mtimecmp_update[0][0]"
+  },
+  {
+   "src": "signal:rv_timer.mtimecmp_update",
+   "dst": "signal:rv_timer.hw2reg.intr_state0.d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 83,
+   "text": "assign hw2reg.intr_state0[0].d = intr_timer_state_d & ~mtimecmp_update[0][0]"
+  },
+  {
+   "src": "signal:rv_timer.prescaler",
+   "dst": "signal:timer_core.prescaler",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 111
+  },
+  {
+   "src": "signal:rv_timer.racl_policies_i",
+   "dst": "signal:rv_timer_reg_top.racl_policies_i",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 140
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.alert_test.q",
+   "dst": "signal:rv_timer.alert_test",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 148,
+   "text": "assign alert_test = { reg2hw.alert_test.q & reg2hw.alert_test.qe }"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.alert_test.qe",
+   "dst": "signal:rv_timer.alert_test",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 148,
+   "text": "assign alert_test = { reg2hw.alert_test.q & reg2hw.alert_test.qe }"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.cfg0.prescale.q",
+   "dst": "signal:rv_timer.prescaler",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 66,
+   "text": "assign prescaler = '{reg2hw.cfg0.prescale.q}"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.cfg0.step.q",
+   "dst": "signal:rv_timer.step",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 67,
+   "text": "assign step = '{reg2hw.cfg0.step.q}"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.compare_lower0_0.q",
+   "dst": "signal:rv_timer.mtimecmp",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 74,
+   "text": "assign mtimecmp = '{'{{reg2hw.compare_upper0_0.q,reg2hw.compare_lower0_0.q}}}"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.compare_lower0_0.qe",
+   "dst": "signal:rv_timer.mtimecmp_update",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 75,
+   "text": "assign mtimecmp_update[0][0] = reg2hw.compare_upper0_0.qe | reg2hw.compare_lower0_0.qe"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.compare_upper0_0.q",
+   "dst": "signal:rv_timer.mtimecmp",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 74,
+   "text": "assign mtimecmp = '{'{{reg2hw.compare_upper0_0.q,reg2hw.compare_lower0_0.q}}}"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.compare_upper0_0.qe",
+   "dst": "signal:rv_timer.mtimecmp_update",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 75,
+   "text": "assign mtimecmp_update[0][0] = reg2hw.compare_upper0_0.qe | reg2hw.compare_lower0_0.qe"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.ctrl.q",
+   "dst": "signal:rv_timer.active",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 65,
+   "text": "assign active[0] = reg2hw.ctrl[0].q"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.intr_enable0.q",
+   "dst": "signal:rv_timer.intr_timer_en",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 78,
+   "text": "assign intr_timer_en = reg2hw.intr_enable0[0].q"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.intr_state0.q",
+   "dst": "signal:rv_timer.intr_timer_state_q",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 79,
+   "text": "assign intr_timer_state_q = reg2hw.intr_state0[0].q"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.intr_test0.q",
+   "dst": "signal:rv_timer.intr_timer_test_q",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 80,
+   "text": "assign intr_timer_test_q = reg2hw.intr_test0[0].q"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.intr_test0.qe",
+   "dst": "signal:rv_timer.intr_timer_test_qe",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 81,
+   "text": "assign intr_timer_test_qe = reg2hw.intr_test0[0].qe"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.timer_v_lower0.q",
+   "dst": "signal:rv_timer.mtime",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 73,
+   "text": "assign mtime[0] = {reg2hw.timer_v_upper0.q, reg2hw.timer_v_lower0.q}"
+  },
+  {
+   "src": "signal:rv_timer.reg2hw.timer_v_upper0.q",
+   "dst": "signal:rv_timer.mtime",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 73,
+   "text": "assign mtime[0] = {reg2hw.timer_v_upper0.q, reg2hw.timer_v_lower0.q}"
+  },
+  {
+   "src": "signal:rv_timer.rst_ni",
+   "dst": "signal:timer_core.rst_ni",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 108
+  },
+  {
+   "src": "signal:rv_timer.rst_ni",
+   "dst": "signal:rv_timer_reg_top.rst_ni",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 132
+  },
+  {
+   "src": "signal:rv_timer.step",
+   "dst": "signal:timer_core.step",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 112
+  },
+  {
+   "src": "signal:rv_timer.tick",
+   "dst": "signal:rv_timer.hw2reg.timer_v_upper0.de",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 69,
+   "text": "assign hw2reg.timer_v_upper0.de = tick[0]"
+  },
+  {
+   "src": "signal:rv_timer.tick",
+   "dst": "signal:rv_timer.hw2reg.timer_v_lower0.de",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 70,
+   "text": "assign hw2reg.timer_v_lower0.de = tick[0]"
+  },
+  {
+   "src": "signal:rv_timer.tl_i",
+   "dst": "signal:rv_timer_reg_top.tl_i",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 134
+  },
+  {
+   "src": "signal:rv_timer_reg_top.intg_err_o",
+   "dst": "signal:rv_timer.alerts",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 144
+  },
+  {
+   "src": "signal:rv_timer_reg_top.racl_error_o",
+   "dst": "signal:rv_timer.racl_error_o",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 141
+  },
+  {
+   "src": "signal:rv_timer_reg_top.reg2hw",
+   "dst": "signal:rv_timer.reg2hw",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 137
+  },
+  {
+   "src": "signal:rv_timer_reg_top.tl_o",
+   "dst": "signal:rv_timer.tl_o",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_reg",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 135
+  },
+  {
+   "src": "signal:timer_core.active",
+   "dst": "signal:timer_core.tick",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 39,
+   "text": "assign tick = active & (tick_count >= prescaler)"
+  },
+  {
+   "src": "signal:timer_core.active",
+   "dst": "signal:timer_core.intr",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 45,
+   "text": "assign intr[t] = active & (mtime >= mtimecmp[t])"
+  },
+  {
+   "src": "signal:timer_core.intr",
+   "dst": "signal:rv_timer.intr_timer_set",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 120
+  },
+  {
+   "src": "signal:timer_core.mtime",
+   "dst": "signal:timer_core.mtime_d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 41,
+   "text": "assign mtime_d = mtime + 64'(step)"
+  },
+  {
+   "src": "signal:timer_core.mtime",
+   "dst": "signal:timer_core.intr",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 45,
+   "text": "assign intr[t] = active & (mtime >= mtimecmp[t])"
+  },
+  {
+   "src": "signal:timer_core.mtime_d",
+   "dst": "signal:rv_timer.mtime_d",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 116
+  },
+  {
+   "src": "signal:timer_core.mtimecmp",
+   "dst": "signal:timer_core.intr",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 45,
+   "text": "assign intr[t] = active & (mtime >= mtimecmp[t])"
+  },
+  {
+   "src": "signal:timer_core.prescaler",
+   "dst": "signal:timer_core.tick",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 39,
+   "text": "assign tick = active & (tick_count >= prescaler)"
+  },
+  {
+   "src": "signal:timer_core.step",
+   "dst": "signal:timer_core.mtime_d",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 41,
+   "text": "assign mtime_d = mtime + 64'(step)"
+  },
+  {
+   "src": "signal:timer_core.tick",
+   "dst": "signal:rv_timer.tick",
+   "type": "connects",
+   "source": "parsed",
+   "instance": "u_core",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "line": 114
+  },
+  {
+   "src": "signal:timer_core.tick_count",
+   "dst": "signal:timer_core.tick",
+   "type": "drives",
+   "source": "parsed",
+   "source_file": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "line": 39,
+   "text": "assign tick = active & (tick_count >= prescaler)"
+  },
+  {
+   "src": "test:rv_timer_alert_test",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_cfg_update_on_fly",
+   "dst": "sequence:rv_timer_cfg_update_on_fly_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_csr_aliasing",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_csr_bit_bash",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_csr_hw_reset",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_csr_mem_rw_with_rand_reset",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_csr_rw",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_disabled",
+   "dst": "sequence:rv_timer_disabled_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_intr_test",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_max",
+   "dst": "sequence:rv_timer_max_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_min",
+   "dst": "sequence:rv_timer_min_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_random",
+   "dst": "sequence:rv_timer_random_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_random_reset",
+   "dst": "sequence:rv_timer_random_reset_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_same_csr_outstanding",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_mode:csr_tests_mode"
+  },
+  {
+   "src": "test:rv_timer_sec_cm",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_stress_all",
+   "dst": "sequence:rv_timer_stress_all_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_stress_all_with_rand_reset",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_stress_all_with_rand_reset",
+   "dst": "sequence:rv_timer_stress_all_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "run_opts:+stress_seq"
+  },
+  {
+   "src": "test:rv_timer_tl_errors",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "test:rv_timer_tl_intg_err",
+   "dst": "sequence:rv_timer_common_vseq",
+   "type": "runs_sequence",
+   "source": "parsed",
+   "via": "uvm_test_seq"
+  },
+  {
+   "src": "testpoint:alert_test",
+   "dst": "test:rv_timer_alert_test",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:cfg_update_on_fly",
+   "dst": "test:rv_timer_cfg_update_on_fly",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:csr_aliasing",
+   "dst": "test:rv_timer_csr_aliasing",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:csr_bit_bash",
+   "dst": "test:rv_timer_csr_bit_bash",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:csr_hw_reset",
+   "dst": "test:rv_timer_csr_hw_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:csr_mem_rw_with_rand_reset",
+   "dst": "test:rv_timer_csr_mem_rw_with_rand_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:csr_rw",
+   "dst": "test:rv_timer_csr_rw",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:disabled",
+   "dst": "test:rv_timer_disabled",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:intr_test",
+   "dst": "test:rv_timer_intr_test",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:max_value",
+   "dst": "test:rv_timer_max",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:min_value",
+   "dst": "test:rv_timer_min",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:no_interrupt_test",
+   "dst": "test:rv_timer_cfg_update_on_fly",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:random",
+   "dst": "test:rv_timer_random",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:random_reset",
+   "dst": "test:rv_timer_random_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:regwen_csr_and_corresponding_lockable_csr",
+   "dst": "test:rv_timer_csr_rw",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:regwen_csr_and_corresponding_lockable_csr",
+   "dst": "test:rv_timer_csr_aliasing",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:sec_cm_bus_integrity",
+   "dst": "test:rv_timer_tl_intg_err",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:stress",
+   "dst": "test:rv_timer_stress_all",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:stress_all_with_rand_reset",
+   "dst": "test:rv_timer_stress_all_with_rand_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_illegal_access",
+   "dst": "test:rv_timer_tl_errors",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_oob_addr_access",
+   "dst": "test:rv_timer_tl_errors",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_outstanding_access",
+   "dst": "test:rv_timer_csr_hw_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_outstanding_access",
+   "dst": "test:rv_timer_csr_rw",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_outstanding_access",
+   "dst": "test:rv_timer_csr_aliasing",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_outstanding_access",
+   "dst": "test:rv_timer_same_csr_outstanding",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_partial_access",
+   "dst": "test:rv_timer_csr_hw_reset",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_partial_access",
+   "dst": "test:rv_timer_csr_rw",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_partial_access",
+   "dst": "test:rv_timer_csr_aliasing",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_d_partial_access",
+   "dst": "test:rv_timer_same_csr_outstanding",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_intg_err",
+   "dst": "test:rv_timer_tl_intg_err",
+   "type": "planned_by",
+   "source": "parsed"
+  },
+  {
+   "src": "testpoint:tl_intg_err",
+   "dst": "test:rv_timer_sec_cm",
+   "type": "planned_by",
+   "source": "parsed"
+  }
+ ]
+}
