@@ -286,3 +286,40 @@ feature is tied to anything. Today nobody has written down "this requirement is 
 this testpoint, and implemented by this signal". Steps I and J propose those links (as
 `ai` edges), and steps K and L check them. The empty space between the pieces is exactly
 the gap this tool exists to fill.
+
+## Step H: Hand labels (template; the labeling is Janvi's job)
+
+**What was built:** `eval/make_labels.py` writes a blank `eval/labels.csv`, and
+`eval/README.md` explains how to fill it in. **No AI is involved and no answer is
+filled in.** The AI is not allowed to label, because this file is the answer key the AI
+linker is scored against in step Q.
+
+**Why it must be done by hand, first:** precision and recall (step Q) only mean
+something if the answer key was made independently. If the labels were made after
+looking at the AI's links, they would be pulled toward what the AI said, and the score
+would flatter it. So the key is made before any AI output exists.
+
+**What a row is:** one requirement (an `RV_TIMER.*` feature) and one candidate, with a
+blank `is_correct_link` for a yes/no. There are two kinds. `checked_by`: is this
+testpoint meant to verify the requirement? `realized_by`: is this RTL signal part of
+how the hardware implements it? The plan says one row per (requirement, testpoint, signal),
+but a testpoint can be right while a signal is wrong, so each row holds one candidate
+and step J's two link types are scored separately.
+
+**How candidates were chosen, so the labels are not biased toward the AI:** by plain word overlap
+between the requirement text and each testpoint or signal name, taking the top 3 testpoints
+and top 2 signals per requirement. This surfaces look-alikes on purpose, the kind of
+candidate an AI is most likely to get wrong. Ties go to `timer_core` signals first, then
+alphabetical. Zero-overlap candidates are skipped, never padded in. Rows are listed
+alphabetically so the order does not hint at a ranking.
+
+**Result:** 36 blank rows (23 testpoint, 13 signal) over the 8 features, close to the plan's
+target of about 40.
+
+**Known weakness (and the fix):** word overlap misses true links whose names share no word
+with the requirement. For example `timer_core.active` has no overlap with "enable". So
+the template is not the full answer key: Janvi adds a row for every real link she finds
+that is missing. Without that, the AI's recall could not be measured fairly.
+
+**Safety:** the generator refuses to overwrite an existing `labels.csv` (it may hold
+hand-made labels). `--check` reports progress and any value that is not yes/no/blank.
