@@ -1,0 +1,1160 @@
+{
+ "meta": {
+  "rules": 46,
+  "gaps": 25,
+  "by_kind": {
+   "no_testpoint": 23,
+   "unevidenced": 0,
+   "unobserved": 2
+  },
+  "rules_with_any_gap": 24,
+  "rules_not_judged_for_observation": 7,
+  "rules_observed_by_any_assertion": 0,
+  "assertion_hits_total": 0,
+  "files_searched": [
+   "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+   "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+   "opentitan/hw/ip/rv_timer/dv/sva/rv_timer_bind.sv",
+   "opentitan/hw/ip/rv_timer/fpv/tb/rv_timer_bind_fpv.sv",
+   "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_core_assert_fpv.sv",
+   "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_interrupts_assert_fpv.sv"
+  ],
+  "evidence_unchecked_links": 10
+ },
+ "gaps": [
+  {
+   "rule_id": "R06",
+   "rule_text": "The timer counter is 64 bits wide.",
+   "quote": "The timer has a 64-bit counter",
+   "source": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson:120",
+   "kind_of_rule": "register",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "rv_timer.hw2reg.timer_v_upper0.d",
+     "rv_timer.mtime",
+     "timer_core.mtime_d"
+    ],
+    "checker_hits_for_those_registers": 16,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 82,
+      "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G01"
+  },
+  {
+   "rule_id": "R07",
+   "rule_text": "The timer counter wraps around when it overflows.",
+   "quote": "The timer has a 64-bit counter that wraps.",
+   "source": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson:120",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "timer_core.mtime_d"
+    ],
+    "checker_hits_for_those_registers": 16,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 82,
+      "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G02"
+  },
+  {
+   "rule_id": "R08",
+   "rule_text": "The timer compare register is 64 bits wide.",
+   "quote": "The timer has a 64-bit compare register",
+   "source": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson:125",
+   "kind_of_rule": "register",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0"
+    ],
+    "realized_by": [
+     "rv_timer.mtimecmp",
+     "timer_core.mtimecmp"
+    ],
+    "checker_hits_for_those_registers": 2,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 102,
+      "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 123,
+      "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G03"
+  },
+  {
+   "rule_id": "R13",
+   "rule_text": "The implementation connects only one timer for one hart, even though the number of timers and harts is configurable.",
+   "quote": "the implementation currently only connects up one timer for one hart.",
+   "source": "opentitan/hw/ip/rv_timer/README.md:26",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0"
+    ],
+    "realized_by": [
+     "rv_timer.intr_timer_expired_hart0_timer0_o",
+     "rv_timer.mtimecmp"
+    ],
+    "checker_hits_for_those_registers": 2,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 102,
+      "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 123,
+      "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G04"
+  },
+  {
+   "rule_id": "R16",
+   "rule_text": "The timer does not support low-power modes and assumes its clock is never turned off or changed while it is running.",
+   "quote": "the timer doesn't consider low-power modes and assumes the clock is neither turned off nor changed during runtime.",
+   "source": "opentitan/hw/ip/rv_timer/README.md:35",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G05"
+  },
+  {
+   "rule_id": "R22",
+   "rule_text": "With a 48MHz clock a prescaler value of 47, and with a 200MHz clock a prescaler value of 199, results in one tick every 1us.",
+   "quote": "a prescaler value of **47** for 48MHz and **199** for 200MHz will generate a 1us tick.",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:24",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G06"
+  },
+  {
+   "rule_id": "R23",
+   "rule_text": "This version of the timer operates from a single fixed clock.",
+   "quote": "In this version, the timer only supports a single fixed clock",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:26",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G07"
+  },
+  {
+   "rule_id": "R24",
+   "rule_text": "Each hart has its own tick generator and counter, so the number of prescalers, steps and mtime registers equals the number of harts.",
+   "quote": "Each hart has a set of tick generator and counter.",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:32",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "ctrl",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "rv_timer.mtime_d",
+     "rv_timer.prescaler",
+     "rv_timer.tick"
+    ],
+    "checker_hits_for_those_registers": 26,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 27,
+      "snippet": "cp_prescale: coverpoint prescale {"
+     }
+    ]
+   },
+   "gap_id": "G08"
+  },
+  {
+   "rule_id": "R25",
+   "rule_text": "Each hart may have multiple sets of mtimecmp registers, comparator logic and expire interrupt signals.",
+   "quote": "Each hart can have multiple sets of `mtimecmp`, comparator logic, and expire interrupt signals.",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:35",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "ctrl",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "rv_timer.mtimecmp",
+     "timer_core.intr"
+    ],
+    "checker_hits_for_those_registers": 9,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 73,
+      "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 76,
+      "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 88,
+      "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G09"
+  },
+  {
+   "rule_id": "R26",
+   "rule_text": "This version of the timer IP is configured with exactly one hart and one timer per hart.",
+   "quote": "This version of the IP is fixed to have one Hart and one Timer per Hart.",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:36",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [
+     "rv_timer.intr_timer_expired_hart0_timer0_o"
+    ],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G10"
+  },
+  {
+   "rule_id": "R31",
+   "rule_text": "Software must configure the prescaler and step fields before activating the timer.",
+   "quote": "Software is expected to configure `prescaler` and `step` before activating the timer.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:5",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G11"
+  },
+  {
+   "rule_id": "R32",
+   "rule_text": "To change the prescaler or step fields, software must first de-activate the timer.",
+   "quote": "If software wants to change these fields, it should de-activate the timer and then proceed.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:7",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G12"
+  },
+  {
+   "rule_id": "R33",
+   "rule_text": "The timer value registers and the compare registers are each 64 bits wide.",
+   "quote": "The timer IP has 64-bit timer value registers and 64-bit compare registers.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:12",
+   "kind_of_rule": "register",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "rv_timer.mtime",
+     "rv_timer.mtimecmp"
+    ],
+    "checker_hits_for_those_registers": 7,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 88,
+      "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 91,
+      "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 95,
+      "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G13"
+  },
+  {
+   "rule_id": "R34",
+   "rule_text": "The timer register interface uses a 32-bit data width, so a 64-bit value cannot be accessed in a single request.",
+   "quote": "register interface, however, is set to 32-bit data width.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:13",
+   "kind_of_rule": "register",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "rv_timer.hw2reg.timer_v_lower0.d",
+     "rv_timer.hw2reg.timer_v_upper0.d"
+    ],
+    "checker_hits_for_those_registers": 16,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 82,
+      "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G14"
+  },
+  {
+   "rule_id": "R35",
+   "rule_text": "The timer provides no latching or blocking mechanism to keep the 64-bit timer value consistent across two separate 32-bit reads.",
+   "quote": "The IP doesn't have a latching or blocking mechanism to avoid this issue.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:17",
+   "kind_of_rule": "register",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G15"
+  },
+  {
+   "rule_id": "R36",
+   "rule_text": "After software modifies mtime, it must write mtimecmp afterwards to clear any pending interrupt condition.",
+   "quote": "If the value of `mtime` is modified in this manner then `mtimecmp` shall be written after `mtime` in order to clear any pending interrupt condition.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:67",
+   "kind_of_rule": "interrupt",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0"
+    ],
+    "realized_by": [
+     "rv_timer.mtimecmp_update"
+    ],
+    "checker_hits_for_those_registers": 2,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 102,
+      "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 123,
+      "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G16"
+  },
+  {
+   "rule_id": "R37",
+   "rule_text": "The comparison between mtime and mtimecmp is unsigned.",
+   "quote": "because an unsigned comparison is done between `mtime` and `mtimecmp`",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:73",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "ctrl",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "timer_core.intr",
+     "timer_core.mtime",
+     "timer_core.mtimecmp"
+    ],
+    "checker_hits_for_those_registers": 9,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 73,
+      "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 76,
+      "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 88,
+      "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G17"
+  },
+  {
+   "rule_id": "R39",
+   "rule_text": "On reaching the end of the 64-bit range, mtime wraps to zero and continues to increment.",
+   "quote": "`mtime` value could wrap to zero (and continue to increment)",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:80",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "timer_core.mtime_d"
+    ],
+    "checker_hits_for_those_registers": 16,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 82,
+      "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G18"
+  },
+  {
+   "rule_id": "R40",
+   "rule_text": "With a step value above 1, a single tick can carry mtime from below mtimecmp past the end of the 64-bit range, skipping the comparison value so that no interrupt is raised.",
+   "quote": "one tick can also carry `mtime` from below `mtimecmp` past the end of the range, so `mtime` skips the comparison value and the interrupt is not raised.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:82",
+   "kind_of_rule": "interrupt",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "cfg0",
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "ctrl",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "timer_core.intr",
+     "timer_core.mtime_d"
+    ],
+    "checker_hits_for_those_registers": 20,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 22,
+      "snippet": "cp_step: coverpoint step {"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+      "line": 24,
+      "snippet": "bins step[16] = {[1:max_step-1]};"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 73,
+      "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G19"
+  },
+  {
+   "rule_id": "R41",
+   "rule_text": "If mtimecmp is set to a value smaller than the current mtime, an interrupt is signaled immediately.",
+   "quote": "it would make `mtime` greater than `mtimecmp` and immediately signal an interrupt.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:88",
+   "kind_of_rule": "interrupt",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "ctrl",
+     "timer_v_lower0",
+     "timer_v_upper0"
+    ],
+    "realized_by": [
+     "timer_core.intr"
+    ],
+    "checker_hits_for_those_registers": 9,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 73,
+      "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 76,
+      "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 88,
+      "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G20"
+  },
+  {
+   "rule_id": "R42",
+   "rule_text": "For any nonzero step, the last value of mtime before it wraps is always at least 0xFFFF_FFFF_FFFF_FFFF - step + 1, so a mtimecmp set to that value is always reached.",
+   "quote": "Setting `mtimecmp` to `0xFFFF_FFFF_FFFF_FFFF - step + 1` works for any nonzero `step`, since the last value of `mtime` before it wraps is always at least that large.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:96",
+   "kind_of_rule": "functional",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [],
+    "realized_by": [],
+    "checker_hits_for_those_registers": 0,
+    "checker_hit_samples": []
+   },
+   "gap_id": "G21"
+  },
+  {
+   "rule_id": "R45",
+   "rule_text": "Updating the memory-mapped mtimecmp registers clears the timer interrupt.",
+   "quote": "requires the interrupt to be cleared by updating `mtimecmp` memory-mapped CSRs.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:105",
+   "kind_of_rule": "interrupt",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0",
+     "intr_state0"
+    ],
+    "realized_by": [
+     "rv_timer.hw2reg.intr_state0.d",
+     "rv_timer.mtimecmp_update"
+    ],
+    "checker_hits_for_those_registers": 5,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 50,
+      "snippet": "if (!uvm_re_match(\"intr_state*\", csr_name)) begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 52,
+      "snippet": "if (csr_name == $sformatf(\"intr_state%0d\", i)) begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 102,
+      "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G22"
+  },
+  {
+   "rule_id": "R46",
+   "rule_text": "A write to either COMPARE_LOWER0_0 or COMPARE_UPPER0_0 can clear the timer interrupt source.",
+   "quote": "In this case both [`COMPARE_LOWER0_0`](../../spi_device/data/spi_device.hjson#compare_lower0_0) and [`COMPARE_UPPER0_0`](../../spi_device/data/spi_device.hjson#compare_upper0_0) can clear the interrupt source.",
+   "source": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md:106",
+   "kind_of_rule": "interrupt",
+   "gap_kind": "no_testpoint",
+   "missing": "no testpoint was linked to this rule (the AI found none whose text covers it)",
+   "searched": {
+    "testpoints_considered": "all testpoints in the testplans (step J, AI); none passed the quote check",
+    "registers_behind_rule": [
+     "compare_lower0_0",
+     "compare_upper0_0"
+    ],
+    "realized_by": [
+     "rv_timer.mtimecmp_update",
+     "rv_timer.reg2hw.compare_lower0_0.qe",
+     "rv_timer.reg2hw.compare_upper0_0.qe"
+    ],
+    "checker_hits_for_those_registers": 2,
+    "checker_hit_samples": [
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 102,
+      "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin"
+     },
+     {
+      "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+      "line": 123,
+      "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin"
+     }
+    ]
+   },
+   "gap_id": "G23"
+  },
+  {
+   "rule_id": "R09",
+   "rule_text": "The block implements an end-to-end bus integrity scheme as a security countermeasure.",
+   "quote": "End-to-end bus integrity scheme.",
+   "source": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson:132",
+   "kind_of_rule": "security",
+   "gap_kind": "unobserved",
+   "missing": "no scoreboard line, covergroup line or assertion names this rule's registers or signals",
+   "searched": {
+    "registers_behind_rule": [],
+    "realized_by": [
+     "rv_timer.alert_tx_o",
+     "rv_timer.alerts",
+     "rv_timer.tl_i"
+    ],
+    "files": [
+     "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "opentitan/hw/ip/rv_timer/dv/sva/rv_timer_bind.sv",
+     "opentitan/hw/ip/rv_timer/fpv/tb/rv_timer_bind_fpv.sv",
+     "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_core_assert_fpv.sv",
+     "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_interrupts_assert_fpv.sv"
+    ],
+    "hits": 0
+   },
+   "gap_id": "G24"
+  },
+  {
+   "rule_id": "R26",
+   "rule_text": "This version of the timer IP is configured with exactly one hart and one timer per hart.",
+   "quote": "This version of the IP is fixed to have one Hart and one Timer per Hart.",
+   "source": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md:36",
+   "kind_of_rule": "functional",
+   "gap_kind": "unobserved",
+   "missing": "no scoreboard line, covergroup line or assertion names this rule's registers or signals",
+   "searched": {
+    "registers_behind_rule": [],
+    "realized_by": [
+     "rv_timer.intr_timer_expired_hart0_timer0_o"
+    ],
+    "files": [
+     "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "opentitan/hw/ip/rv_timer/dv/sva/rv_timer_bind.sv",
+     "opentitan/hw/ip/rv_timer/fpv/tb/rv_timer_bind_fpv.sv",
+     "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_core_assert_fpv.sv",
+     "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_interrupts_assert_fpv.sv"
+    ],
+    "hits": 0
+   },
+   "gap_id": "G25"
+  }
+ ],
+ "per_rule": {
+  "R01": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 7,
+   "observed_by_assertion": 0
+  },
+  "R02": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  },
+  "R03": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "disabled": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  },
+  "R04": {
+   "testpoints": 3,
+   "signals": 3,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "no_interrupt_test": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R05": {
+   "testpoints": 1,
+   "signals": 3,
+   "labels": {
+    "cfg_update_on_fly": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 13,
+   "observed_by_assertion": 0
+  },
+  "R06": {
+   "testpoints": 0,
+   "signals": 3,
+   "observed_by_scoreboard_or_cov": 16,
+   "observed_by_assertion": 0
+  },
+  "R07": {
+   "testpoints": 0,
+   "signals": 1,
+   "observed_by_scoreboard_or_cov": 16,
+   "observed_by_assertion": 0
+  },
+  "R08": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  },
+  "R09": {
+   "testpoints": 2,
+   "signals": 3,
+   "labels": {
+    "sec_cm_bus_integrity": "unchecked",
+    "tl_intg_err": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 0,
+   "observed_by_assertion": 0
+  },
+  "R10": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "max_value": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 16,
+   "observed_by_assertion": 0
+  },
+  "R11": {
+   "testpoints": 1,
+   "signals": 3,
+   "labels": {
+    "max_value": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 11,
+   "observed_by_assertion": 0
+  },
+  "R12": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "max_value": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 11,
+   "observed_by_assertion": 0
+  },
+  "R13": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  },
+  "R14": {
+   "testpoints": 2,
+   "signals": 5,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 26,
+   "observed_by_assertion": 0
+  },
+  "R15": {
+   "testpoints": 5,
+   "signals": 3,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "max_value": "evidenced",
+    "min_value": "evidenced",
+    "no_interrupt_test": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R16": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R17": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "csr_rw": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 7,
+   "observed_by_assertion": 0
+  },
+  "R18": {
+   "testpoints": 2,
+   "signals": 5,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 13,
+   "observed_by_assertion": 0
+  },
+  "R19": {
+   "testpoints": 2,
+   "signals": 7,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 26,
+   "observed_by_assertion": 0
+  },
+  "R20": {
+   "testpoints": 2,
+   "signals": 4,
+   "labels": {
+    "max_value": "evidenced",
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 7,
+   "observed_by_assertion": 0
+  },
+  "R21": {
+   "testpoints": 4,
+   "signals": 4,
+   "labels": {
+    "cfg_update_on_fly": "evidenced",
+    "no_interrupt_test": "evidenced",
+    "random": "evidenced",
+    "stress": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R22": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R23": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R24": {
+   "testpoints": 0,
+   "signals": 3,
+   "observed_by_scoreboard_or_cov": 26,
+   "observed_by_assertion": 0
+  },
+  "R25": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R26": {
+   "testpoints": 0,
+   "signals": 1,
+   "observed_by_scoreboard_or_cov": 0,
+   "observed_by_assertion": 0
+  },
+  "R27": {
+   "testpoints": 1,
+   "signals": 3,
+   "labels": {
+    "intr_test": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 5,
+   "observed_by_assertion": 0
+  },
+  "R28": {
+   "testpoints": 2,
+   "signals": 2,
+   "labels": {
+    "csr_bit_bash": "unchecked",
+    "csr_rw": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 11,
+   "observed_by_assertion": 0
+  },
+  "R29": {
+   "testpoints": 2,
+   "signals": 2,
+   "labels": {
+    "csr_bit_bash": "unchecked",
+    "csr_rw": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 11,
+   "observed_by_assertion": 0
+  },
+  "R30": {
+   "testpoints": 2,
+   "signals": 1,
+   "labels": {
+    "csr_hw_reset": "unchecked",
+    "random_reset": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 11,
+   "observed_by_assertion": 0
+  },
+  "R31": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R32": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R33": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 7,
+   "observed_by_assertion": 0
+  },
+  "R34": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 16,
+   "observed_by_assertion": 0
+  },
+  "R35": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R36": {
+   "testpoints": 0,
+   "signals": 1,
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  },
+  "R37": {
+   "testpoints": 0,
+   "signals": 3,
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R38": {
+   "testpoints": 1,
+   "signals": 3,
+   "labels": {
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 12,
+   "observed_by_assertion": 0
+  },
+  "R39": {
+   "testpoints": 0,
+   "signals": 1,
+   "observed_by_scoreboard_or_cov": 16,
+   "observed_by_assertion": 0
+  },
+  "R40": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 20,
+   "observed_by_assertion": 0
+  },
+  "R41": {
+   "testpoints": 0,
+   "signals": 1,
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R42": {
+   "testpoints": 0,
+   "signals": 0,
+   "observed": "not judged: the AI gave this rule no realized_by signal"
+  },
+  "R43": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "random": "evidenced"
+   },
+   "observed_by_scoreboard_or_cov": 9,
+   "observed_by_assertion": 0
+  },
+  "R44": {
+   "testpoints": 1,
+   "signals": 2,
+   "labels": {
+    "intr_test": "unchecked"
+   },
+   "observed_by_scoreboard_or_cov": 3,
+   "observed_by_assertion": 0
+  },
+  "R45": {
+   "testpoints": 0,
+   "signals": 2,
+   "observed_by_scoreboard_or_cov": 5,
+   "observed_by_assertion": 0
+  },
+  "R46": {
+   "testpoints": 0,
+   "signals": 3,
+   "observed_by_scoreboard_or_cov": 2,
+   "observed_by_assertion": 0
+  }
+ }
+}

@@ -487,3 +487,33 @@ not a comment.
   would move the search. Matching is by name, so a register reached only through a variable would be missed.
 - The 8 shared CSR and interrupt tests (`csr_rw`, `csr_bit_bash`, `csr_hw_reset`, `intr_test`) cannot be
   judged from rv_timer's own files. They are reported as `unchecked`, not guessed.
+
+## Step L: the gap hunter (no AI)
+
+**What it does, in plain words.** It reads the rules (I), the AI links (J) and the evidence labels (K) and writes
+a list of *candidate* holes to `results/rv_timer/gaps.md` (to read) and `gaps.json` (for step M). Each gap shows
+the rule quote and its source line, what is missing, and what was searched. Three kinds:
+1. **No testpoint:** no testpoint was linked to the rule.
+2. **Unevidenced:** every testpoint linked to the rule has test code that never names the rule's registers.
+3. **Unobserved:** the rule has an RTL signal, but no scoreboard line, covergroup line or assertion names its
+   registers or signals.
+
+**Result:** 46 rules produce 25 candidate gaps on 24 rules: **23 no-testpoint, 0 unevidenced, 2 unobserved**.
+No rule is observed by a formal assertion (0 hits in `sva/` and `fpv/`).
+
+**How I checked it:** I recomputed the three sets straight from `links.json` and `evidence.json` without using
+the hunter's code. The 23 no-testpoint rules are exactly "all rules minus those with a `checked_by` link". The
+unevidenced list is empty because step K labeled nothing `unevidenced`. The 7 rules the hunter says it cannot
+judge are exactly the rules with no `realized_by`.
+
+**What the result honestly means:**
+- Every gap is a **candidate**. Many no-testpoint rules are limitations or software advice (one hart only, no
+  low-power modes), which you may call false alarms in step M.
+- **Kind 2 is empty because K's filter is weak here**, not because everything is verified (see Step K).
+- **Kind 3 is coarse.** A rule counts as observed if any scoreboard or covergroup line names one of its
+  registers, so the scoreboard's `ctrl*` or `cfg*` handlers cover many rules. Only 2 rules are flagged, and one
+  of them (R09, bus integrity) is probably a false alarm: `rv_timer_bind.sv` attaches the shared `tlul_assert`
+  checker to `tl_i`, but inside a port connection, not an assert statement, so my strict check does not count it.
+- **7 rules have no RTL signal from the AI**, so kind 3 is not judged for them. A missing label is not a pass.
+- The sense in which "no formal assertion observes any rule" is the real finding: all current checking is in the UVM
+  scoreboard and coverage.
