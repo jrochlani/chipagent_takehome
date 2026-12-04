@@ -1,0 +1,98 @@
+[
+ {
+  "gap_id": "G20",
+  "rule_id": "R41",
+  "target": "timer_core",
+  "depth": 16,
+  "verdict": "proven",
+  "attempts": [
+   {
+    "attempt": 1,
+    "guard": "active && (mtimecmp0 < mtime)",
+    "check": "intr0_q",
+    "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+    "assumptions": [],
+    "prove": "base_fail",
+    "cover": "reached",
+    "outcome": "base_fail",
+    "artifacts": "results/rv_timer/proofs/_selftest/wrong_property/attempt1",
+    "ai_logs": [
+     "017_sva_retry_selftest_wrong_property_G20_1.json"
+    ],
+    "diagnosis": {
+     "diagnosis": "property_wrong",
+     "explanation": "In timer_core, intr[t] is purely combinational (line 45: assign intr[t] = active & (mtime >= mtimecmp[t])), so 'immediately' means intr0 in the same cycle as the guard. The property instead checks intr0_q, the previous cycle's value. Because mtime and mtimecmp0 are free inputs, that one-cycle offset is not justified. The trace shows the mismatch: with active=1, mtime=0x8000000000000000 and mtimecmp0=0, the guard holds and intr0=1, but intr0_q=0 because it reflects the prior cycle, so the assertion fires even though the RTL signals the interrupt immediately. The fix is to check the current-cycle intr0 under the same guard; this is no weaker, since it is exactly what the rule says.",
+     "rtl_line": 45
+    }
+   },
+   {
+    "attempt": 2,
+    "guard": "active && (mtimecmp0 < mtime)",
+    "check": "intr0",
+    "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+    "assumptions": [],
+    "prove": "pass",
+    "cover": "reached",
+    "outcome": "proven",
+    "artifacts": "results/rv_timer/proofs/_selftest/wrong_property/attempt2",
+    "revised_after": {
+     "diagnosis": "property_wrong",
+     "changed": [
+      "check"
+     ]
+    }
+   }
+  ],
+  "final_property": {
+   "guard": "active && (mtimecmp0 < mtime)",
+   "check": "intr0",
+   "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+   "assumptions": []
+  },
+  "review_flags": [
+   "property was revised by the AI after a failed run: review the final text"
+  ],
+  "case": "wrong_property",
+  "seeded": "check replaced by the previous-cycle signal intr0_q"
+ },
+ {
+  "gap_id": "G20",
+  "rule_id": "R41",
+  "target": "timer_core",
+  "depth": 16,
+  "verdict": "refuted_with_counterexample",
+  "attempts": [
+   {
+    "attempt": 1,
+    "guard": "active && (mtimecmp0 < mtime)",
+    "check": "intr0 == 1'b1",
+    "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+    "assumptions": [],
+    "prove": "base_fail",
+    "cover": "reached",
+    "outcome": "base_fail",
+    "artifacts": "results/rv_timer/proofs/_selftest/seeded_rtl_bug/attempt1",
+    "ai_logs": [
+     "021_sva_retry_selftest_seeded_rtl_bug_G20_1.json"
+    ],
+    "diagnosis": {
+     "diagnosis": "rtl_wrong",
+     "explanation": "In steps 0-1 of the counterexample, active=1, mtime=0x8000000000000000 and mtimecmp0=0x0000000080000000. So mtimecmp0 < mtime as 64-bit values, which satisfies the guard and matches the rule's 'mtime greater than mtimecmp' case, yet intr0=0. The cause is RTL line 45, which compares only the low 32 bits (mtime[31:0]=0x00000000 >= mtimecmp[31:0]=0x80000000 is false) instead of the full 64-bit mtime/mtimecmp that the register map assembles on rv_timer.sv lines 73-74. This also contradicts the RTL's own comment on line 43 ('interrupt is generated if mtime is greater than or equal to mtimecmp'). The property is a direct same-cycle statement of the rule, which is correct because intr is combinational. Note for the reviewer: the log reports the failure at step 3, but the rows printed at steps 2-4 have rst_ni=0, so the trace rows appear offset from the step numbering; the violating values are those in the active rows.",
+     "rtl_line": 45
+    },
+    "stopped": "AI judged the RTL wrong after a base-case counterexample"
+   }
+  ],
+  "final_property": {
+   "guard": "active && (mtimecmp0 < mtime)",
+   "check": "intr0 == 1'b1",
+   "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+   "assumptions": []
+  },
+  "review_flags": [
+   "AI blames the RTL: needs your review before calling it a finding"
+  ],
+  "case": "seeded_rtl_bug",
+  "seeded": "RTL bug: interrupt compare looks at the low 32 bits only"
+ }
+]

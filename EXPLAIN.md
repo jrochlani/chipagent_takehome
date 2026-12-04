@@ -565,3 +565,48 @@ true property proved and covered in the template; a deliberately false one faile
 - Several properties are close to the RTL line they quote (`timer_core` is tiny). G17 and G20 were chosen to
   pick operand cases where a signed or truncated compare would differ, and the AI's own `does_not_cover` notes say
   what is left unchecked (for example, that `rv_timer` really loads `mtime_d` into the register on a tick).
+
+## Step O: formal runs with SymbiYosys
+
+**What it does, in plain words.** Each of the 7 drafted properties is run two ways in SymbiYosys:
+- `prove`: **k-induction** at depth 16 (`timer_core`) or 12 (`rv_timer`). The base case checks every trace of that
+  many cycles starting from reset. The induction step then shows the property cannot be broken from any state
+  that satisfies it. When both pass, the property holds for ALL time, not just 16 cycles.
+- `cover`: finds a trace that actually reaches the guard, so the proof is not empty.
+
+A gap is **proven** only if both succeed. A failed base case is **refuted_with_counterexample**. A passing proof
+whose cover is unreachable is **vacuous**. Anything else is **gave_up**. Code decides these from sby's own log lines.
+The retry loop (max 3 retries) gives the AI the log and a table of the counterexample and makes it say whether the
+property, the harness or the RTL is wrong. A revised property must pass the same expression checks as in step N.
+
+**Result: 7 proven, 0 refuted, 0 vacuous, 0 gave up. No property needed a retry** (`results/rv_timer/proofs.md`).
+Every attempt's harness, logs and VCDs are in `results/rv_timer/proofs/<gap>/attempt1/`. I re-read the saved raw
+logs without my classifier: each shows base case pass, induction pass, `DONE (PASS)` and a reached cover.
+**No counterexample was found, so there is no RTL-bug finding.** The honest headline is that 7 behaviors the
+testplan did not clearly check now have machine-checked proofs.
+
+**Because nothing failed, I tested the pieces separately:**
+- **Mutation check.** Each property was run on hand-made bugs in a *copy* of the RTL (`opentitan/` untouched).
+  It caught what it is about: signed, low-32-bit or next-value compare (G17, G20); saturating or zero-wrapping adder
+  (G02, G18); a dropped clear or a dropped clear-enable (G22, G23); a lower-only compare update (G23).
+  16 of 36 property/bug pairs failed (a property is only expected to catch bugs it is about).
+  **Holes this showed:** nobody catches `mtime > mtimecmp` instead of `>=` (no property covers the equality case);
+  **G22 misses the lower-only-update bug**, because its guard uses the already-merged `mtimecmp_update` signal, while G23 uses the two raw strobes
+  and does catch it; G19 is only caught by the signed-compare bug.
+- **Retry loop self-test**, on two seeded failures (not findings). (1) A property with the wrong timing: the AI
+  said `property_wrong`, fixed it, and it proved on attempt 2 (the same property as the original, not a weakened one).
+  (2) A correct property run against a seeded RTL bug: the AI said `rtl_wrong` after one counterexample and did not
+  weaken the property. **My first version of this test was flawed:** I showed the AI the real RTL instead of the
+  mutated one, so it (correctly) refused to blame the RTL and said "harness problem" three times. I fixed the test to
+  show the RTL that actually ran. That was my bug, not the AI's.
+
+**What "proven" does and does not mean:**
+- It holds for the property text in `assertions.md`, with **no assumptions** in any of the 7. **Those are still
+  AI-drafted properties that you have not reviewed.** A proof of the wrong sentence is still a proof of the wrong
+  sentence, so please read `assertions.md`.
+- On `timer_core`, `mtime` and `mtimecmp` are free inputs. G02, G18 and G20 therefore prove the adder and the
+  compare logic, **not** that `rv_timer` loads `mtime_d` into the TIMER_V registers on a tick. G19 is the
+  conditional form: it assumes nothing, but its guard only covers cases where `mtime` follows `mtime_d`.
+- G22 and G23 run on the real `rv_timer` (78 files, unedited, `top_earlgrey` packages) with a free TL-UL bus. They check the register
+  state one cycle after a compare write, **not** the `intr_o` pin, which lags by a flop in `prim_intr_hw`.
+- The two wrap gaps (G02, G18) are almost the same property; they are not independent evidence.

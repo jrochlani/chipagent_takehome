@@ -1,0 +1,61 @@
+SBY 20:58:22 [harness_prove] Removing directory '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove'.
+SBY 20:58:22 [harness_prove] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/m/timer_core.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove/src/timer_core.sv'.
+SBY 20:58:22 [harness_prove] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove/src/harness.sv'.
+SBY 20:58:22 [harness_prove] engine_0: smtbmc
+SBY 20:58:22 [harness_prove] base: starting process "cd harness_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:58:22 [harness_prove] base: finished (returncode=0)
+SBY 20:58:22 [harness_prove] prep: starting process "cd harness_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:58:22 [harness_prove] prep: finished (returncode=0)
+SBY 20:58:22 [harness_prove] smt2: starting process "cd harness_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:58:22 [harness_prove] smt2: finished (returncode=0)
+SBY 20:58:22 [harness_prove] engine_0.basecase: starting process "cd harness_prove; yosys-smtbmc --presat --unroll --noprogress -t 16  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:58:22 [harness_prove] engine_0.induction: starting process "cd harness_prove; yosys-smtbmc --presat --unroll -i --noprogress -t 16  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 16..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 15..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 14..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 13..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Assert failed in atlas_harness: P_G20
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 7..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 6..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY 20:58:22 [harness_prove] engine_0.basecase: ##   0:00:00  Status: failed
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Temporal induction failed!
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Assert failed in atlas_harness: P_G20
+SBY 20:58:22 [harness_prove] engine_0.induction: ##   0:00:00  Writing trace to VCD file: engine_0/trace_induct.vcd
+SBY 20:58:22 [harness_prove] engine_0.basecase: finished (returncode=1)
+SBY 20:58:22 [harness_prove] engine_0.basecase: Status returned by engine for basecase: FAIL
+SBY 20:58:22 [harness_prove] engine_0.induction: terminating process
+SBY 20:58:22 [harness_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:58:22 [harness_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:58:22 [harness_prove] summary: engine_0 (smtbmc) returned FAIL for basecase
+SBY 20:58:22 [harness_prove] summary: counterexample trace [basecase]: harness_prove/engine_0/trace.vcd
+SBY 20:58:22 [harness_prove] summary:   failed assertion atlas_harness.P_G20 at harness.sv:41.66-41.96 step 3
+SBY 20:58:22 [harness_prove] summary: counterexample trace [induction]: harness_prove/engine_0/trace_induct.vcd
+SBY 20:58:22 [harness_prove] summary:   failed assertion atlas_harness.P_G20 at harness.sv:41.66-41.96
+SBY 20:58:22 [harness_prove] DONE (FAIL, rc=2)
+SBY 20:58:22 The following tasks failed: ['prove']

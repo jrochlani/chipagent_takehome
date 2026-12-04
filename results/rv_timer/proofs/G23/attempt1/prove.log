@@ -1,0 +1,138 @@
+SBY 20:58:44 [harness_prove] Removing directory '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_alert_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_mubi_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_subreg_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_subreg_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_util_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_util_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/top_earlgrey/rtl/top_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/top_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/rv_timer_reg_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/top_racl_pkg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_alert_sender.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_alert_sender.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_cdc_rand_delay.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_cdc_rand_delay.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_diff_decode.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_diff_decode.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_intr_hw.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_intr_hw.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_onehot_check.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_onehot_check.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_onehot_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_onehot_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_reg_we_check.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_reg_we_check.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_sec_anchor_buf.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_sec_anchor_buf.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_sec_anchor_flop.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_sec_anchor_flop.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_137_128_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_137_128_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_137_128_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_137_128_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_22_16_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_22_16_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_22_16_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_22_16_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_28_22_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_28_22_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_28_22_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_28_22_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_39_32_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_39_32_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_39_32_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_39_32_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_64_57_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_64_57_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_64_57_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_64_57_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_72_64_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_72_64_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_72_64_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_72_64_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_137_128_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_137_128_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_137_128_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_137_128_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_22_16_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_22_16_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_22_16_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_39_32_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_39_32_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_39_32_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_39_32_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_72_64_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_72_64_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_72_64_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_72_64_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_76_68_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_76_68_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_hamming_76_68_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_hamming_76_68_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_137_128_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_137_128_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_137_128_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_137_128_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_22_16_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_22_16_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_22_16_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_22_16_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_28_22_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_28_22_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_28_22_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_28_22_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_39_32_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_39_32_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_64_57_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_64_57_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_72_64_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_72_64_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_72_64_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_72_64_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_137_128_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_137_128_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_137_128_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_137_128_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_22_16_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_22_16_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_22_16_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_22_16_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_39_32_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_39_32_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_39_32_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_39_32_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_72_64_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_72_64_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_72_64_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_72_64_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_76_68_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_76_68_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_76_68_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_secded_inv_hamming_76_68_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_subreg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_subreg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_subreg_arb.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_subreg_arb.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_subreg_ext.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_subreg_ext.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim_generic/rtl/prim_buf.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_buf.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim_generic/rtl/prim_flop.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_flop.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim_generic/rtl/prim_flop_2sync.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_flop_2sync.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim_generic/rtl/prim_xnor2.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_xnor2.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/rv_timer/rtl/rv_timer.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/rv_timer.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/rv_timer_reg_top.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/rv_timer/rtl/timer_core.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/timer_core.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_adapter_reg.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_adapter_reg.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_cmd_intg_chk.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_data_integ_dec.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_data_integ_dec.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_data_integ_enc.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_data_integ_enc.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_err.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_err.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/tlul/rtl/tlul_rsp_intg_gen.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/tlul_rsp_intg_gen.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_assert.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_assert.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_assert_dummy_macros.svh' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_assert_dummy_macros.svh'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_assert_sec_cm.svh' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_assert_sec_cm.svh'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_assert_standard_macros.svh' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_assert_standard_macros.svh'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_assert_yosys_macros.svh' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_assert_yosys_macros.svh'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/../../../opentitan/hw/ip/prim/rtl/prim_flop_macros.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/prim_flop_macros.sv'.
+SBY 20:58:44 [harness_prove] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G23/harness_prove/src/harness.sv'.
+SBY 20:58:44 [harness_prove] engine_0: smtbmc
+SBY 20:58:44 [harness_prove] base: starting process "cd harness_prove/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 20:58:44 [harness_prove] base: finished (returncode=0)
+SBY 20:58:44 [harness_prove] prep: starting process "cd harness_prove/model; yosys -ql design_prep.log design_prep.ys"
+SBY 20:58:44 [harness_prove] prep: finished (returncode=0)
+SBY 20:58:44 [harness_prove] smt2: starting process "cd harness_prove/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 20:58:44 [harness_prove] smt2: finished (returncode=0)
+SBY 20:58:44 [harness_prove] engine_0.basecase: starting process "cd harness_prove; yosys-smtbmc --presat --unroll --noprogress -t 12  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 20:58:44 [harness_prove] engine_0.induction: starting process "cd harness_prove; yosys-smtbmc --presat --unroll -i --noprogress -t 12  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Solver: yices
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Solver: yices
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 12..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 11..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 20:58:44 [harness_prove] engine_0.induction: ##   0:00:00  Status: passed
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 20:58:44 [harness_prove] engine_0.induction: finished (returncode=0)
+SBY 20:58:44 [harness_prove] engine_0.induction: Status returned by engine for induction: pass
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 20:58:44 [harness_prove] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 20:58:44 [harness_prove] engine_0.basecase: finished (returncode=0)
+SBY 20:58:44 [harness_prove] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 20:58:44 [harness_prove] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:58:44 [harness_prove] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 20:58:44 [harness_prove] summary: engine_0 (smtbmc) returned pass for basecase
+SBY 20:58:44 [harness_prove] summary: engine_0 (smtbmc) returned pass for induction
+SBY 20:58:44 [harness_prove] summary: engine_0 did not produce any traces
+SBY 20:58:44 [harness_prove] summary: successful proof by k-induction.
+SBY 20:58:44 [harness_prove] DONE (PASS, rc=0)

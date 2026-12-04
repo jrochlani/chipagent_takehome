@@ -95,4 +95,10 @@ prep -top atlas_harness
 ../../../opentitan/hw/ip/tlul/rtl/tlul_data_integ_enc.sv
 ../../../opentitan/hw/ip/tlul/rtl/tlul_err.sv
 ../../../opentitan/hw/ip/tlul/rtl/tlul_rsp_intg_gen.sv
+../../../opentitan/hw/ip/prim/rtl/prim_assert.sv
+../../../opentitan/hw/ip/prim/rtl/prim_assert_dummy_macros.svh
+../../../opentitan/hw/ip/prim/rtl/prim_assert_sec_cm.svh
+../../../opentitan/hw/ip/prim/rtl/prim_assert_standard_macros.svh
+../../../opentitan/hw/ip/prim/rtl/prim_assert_yosys_macros.svh
+../../../opentitan/hw/ip/prim/rtl/prim_flop_macros.sv
 harness.sv

@@ -173,14 +173,28 @@ def render_sby(target, depth, files, sby_dir):
     [files] lists the RTL by path relative to the .sby file; sby copies them flat into src/, so reads use base names.
     """
     files = [Path(f) for f in files]
-    if len({f.name for f in files}) != len(files):
+    headers = include_headers(files)
+    if len({f.name for f in files + headers}) != len(files) + len(headers):
         raise ValueError("duplicate file names in the closure; sby flattens paths")
-    rels = [os.path.relpath(f, sby_dir) for f in files]
+    rels = [os.path.relpath(f, sby_dir) for f in files + headers]
     reads = " ".join(f.name for f in files) + " harness.sv"
     return (f"[tasks]\nprove\ncover\n\n[options]\nprove: mode prove\nprove: depth {depth}\n"
             f"cover: mode cover\ncover: depth {depth}\n\n[engines]\nsmtbmc\n\n[script]\nplugin -i slang\n"
             f"read_slang --top atlas_harness {reads}\nprep -top atlas_harness\n\n[files]\n"
             + "\n".join(rels) + "\nharness.sv\n")
+
+
+def include_headers(sources):
+    """Files pulled in by `include "x" (followed recursively), found under prim/rtl. They are copied, not read directly."""
+    inc_dir = OPENTITAN / "hw" / "ip" / "prim" / "rtl"
+    found, queue = [], [Path(f) for f in sources]
+    while queue:
+        f = queue.pop()
+        for name in re.findall(r'`include\s+"([^"]+)"', f.read_text()):
+            h = inc_dir / name
+            if h.exists() and h not in found and h not in sources:
+                found.append(h); queue.append(h)
+    return sorted(found)
 
 
 def rtl_files_for(target):
