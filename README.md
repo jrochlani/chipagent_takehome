@@ -72,7 +72,7 @@ pip install -r requirements.txt
 python -m atlas run --ip rv_timer
 ```
 
-I tested this in a fresh `git clone` of this repo (with `opentitan/` and `tools/` linked in): it ran all stages in about 23 seconds and reproduced the committed results. That run reuses the saved AI outputs; a `--refresh-ai` run was not tested.
+I tested this in a fresh `git clone` of this repo (with `opentitan/` and `tools/` linked in): it ran all stages in about 46 seconds (about 20 of them are the simulation, which compiles a second simulator as a cross-check) and reproduced the committed results, including the lint, simulation and change-impact outputs; only timings and SymbiYosys log timestamps differ. That run reuses the saved AI outputs; a `--refresh-ai` run was not tested.
 
 That runs steps C to S plus the extra checks (lint, the directed simulation, and the change-impact demo and self-test), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
 `graph.html` and `run_summary.json`. Options: `--dry-run` (list the stages), `--skip-view`, `--refresh-ai`.
