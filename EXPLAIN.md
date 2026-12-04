@@ -148,3 +148,45 @@ printed as `UNRESOLVED`, and an unknown `{weird}` placeholder is flagged.
 shared plans) are not nodes yet. Import paths follow the two conventions seen in
 these files; OpenTitan's own dvsim tool is not in the repo, so I could not read its
 exact rules.
+
+## Step E: Parse the existing tests
+
+**What was built:** `atlas/ingest/sim_cfg.py` reads `dv/rv_timer_sim_cfg.hjson` and
+every file it imports, and answers two questions with no AI: *which tests really
+exist?* and *which UVM sequence class (the stimulus code) does each one run?*
+
+**Why:** step D gave us the tests the plans *promise*. This step gives us the tests
+that are *actually defined*. A testpoint that points at a test nobody wrote would be
+the cheapest kind of gap, so we check it first. It also gives step K its path
+from a test to the code it runs: testpoint -> test -> sequence file.
+
+**What it produces (run `python -m atlas.ingest.sim_cfg`):**
+- 14 config files read (the sim cfg, 6 shared test lists, `common_sim_cfg` and its
+  5 imports). The imports nest: `stress_tests` imports `stress_all_test`.
+- 19 `test` nodes (same ids as step D, so the graphs merge in step G) and 8
+  `sequence` nodes. Each sequence points at its file and line, and records what it
+  extends (for example `rv_timer_min_vseq` extends `rv_timer_random_vseq`).
+- 20 `runs_sequence` edges, each noting *how* we know: the test names it, an enabled
+  run mode supplies it (the shared CSR tests), the cfg default, or a command-line
+  option (`+stress_seq=`).
+
+**Result: the plans and the real tests agree.** All 19 tests the testplans promise
+exist, none are missing, and none are defined without being planned. So names alone
+reveal no gaps. A gap, if any, is deeper: a test that exists but never touches the
+behavior it is supposed to check. That is what the evidence checker in step K is for.
+
+**Two observations along the way:**
+1. `rv_timer_stress_all` is not in rv_timer's own test list; it arrives through two
+   levels of imports. Reading only the top file would have wrongly called it missing.
+2. The sim cfg points at a `rv_timer_vplan.hjson` that does not exist. It is not used
+   by our flow, so it only gets reported.
+
+**How we know it is right:** the 19 test count matches a manual count of the files
+(6 + 6 + 1 + 1 + 2 + 1 + 1 + 1). The class line numbers match the source. We also
+checked that the "test does not exist" flag can fire: dropping a real test and adding
+an invented one were both caught.
+
+**Known limits:** shared sequences from OpenTitan's common DV library (for example
+`cip_base_vseq`, which `rv_timer_base_vseq` builds on) are not followed. We only
+look for classes under rv_timer's own `dv/` folder. Nothing is simulated; UVM tests
+need a commercial simulator, so this step says a test is *defined*, not that it passes.
