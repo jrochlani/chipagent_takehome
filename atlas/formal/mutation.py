@@ -81,11 +81,12 @@ def run_mutation(assertions):
 
 
 def main(argv):
-    assertions = json.loads((REPO_ROOT / "results/rv_timer/assertions.json").read_text())["assertions"]
+    from atlas.formal.props import load_properties
+    assertions = load_properties()
     res = run_mutation(assertions)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"mutants": [{"name": m[0], "target": m[1], "file": m[2], "bug": m[4]} for m in MUTANTS],
-                               "results": res}, indent=1) + "\n")
+                               "properties": {a["gap_id"]: a.get("source", "ai") for a in assertions}, "results": res}, indent=1) + "\n")
     print(f"\n{sum(r['killed'] for r in res)} of {len(res)} property/mutant runs killed; {sum(r['outcome'] == 'not_conclusive' for r in res)} not conclusive. Saved {rel(OUT)}")
 
 

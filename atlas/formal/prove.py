@@ -190,6 +190,8 @@ def run_loop(a, rule, work_dir, art_dir, purpose_prefix="sva_retry", rtl_text=No
         flags.append("property was revised by the AI after a failed run: review the final text")
     if cur["assumptions"]:
         flags.append(f"{len(cur['assumptions'])} assumption(s): the proof holds only under them")
+    if a.get("source", "ai") != "ai":
+        flags.append(f"{a['source'].replace('_', ' ')} (not AI output)")
     if last.get("stopped"):
         flags.append("AI blames the RTL: needs your review before calling it a finding")
     return {"gap_id": a["gap_id"], "rule_id": a["rule_id"], "target": a["target"], "depth": a["depth"], "verdict": verdict,
@@ -204,10 +206,10 @@ def rules_by_id():
 
 
 def run_all():
-    doc = json.loads(ASSERTIONS.read_text())
+    from atlas.formal.props import load_properties
     rules = rules_by_id()
     out = []
-    for a in doc["assertions"]:
+    for a in load_properties():
         print(f"  {a['gap_id']} ({a['target']}, depth {a['depth']})")
         gap_art = PROOFS / a["gap_id"]
         shutil.rmtree(gap_art, ignore_errors=True)

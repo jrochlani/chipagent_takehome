@@ -1,0 +1,29 @@
+{
+  "note": "Hand-written at Janvi's request to close holes the mutation check found. Not AI output. Loaded by atlas/formal/props.py; the AI's results/rv_timer/assertions.json is left unchanged.",
+  "revisions": [
+    {
+      "gap_id": "G22",
+      "why": "The AI's guard used the merged signal mtimecmp_update, so a bug in how that signal is built (only COMPARE_LOWER0_0 counted) was invisible. The guard now also fires on the raw write strobes, and the check also requires the merged signal to equal 'either half was written'.",
+      "guard": "mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q",
+      "check": "!intr_state_q && (mtimecmp_update_q == (cmp_lower_qe_q || cmp_upper_qe_q))",
+      "cover_when": "intr_set_q && active_q",
+      "assumptions": []
+    }
+  ],
+  "additions": [
+    {
+      "gap_id": "X01",
+      "rule_id": "R21",
+      "target": "timer_core",
+      "why_target": "The compare is a single combinational line in timer_core.sv, so it can be checked there with mtime and mtimecmp0 as free inputs.",
+      "rtl_file": "timer_core.sv",
+      "rtl_quote": "assign intr[t] = active & (mtime >= mtimecmp[t]);",
+      "guard": "active && (mtime == mtimecmp0)",
+      "check": "intr0",
+      "cover_when": "mtime != 64'h0",
+      "assumptions": [],
+      "covers": "When the timer is active and mtime equals mtimecmp exactly, the interrupt is high: the comparison is >=, not >.",
+      "does_not_cover": "Only the equality case; the greater-than case is G20 and the unsigned ordering is G17. Inactive gating is not checked."
+    }
+  ]
+}

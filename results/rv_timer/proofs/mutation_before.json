@@ -1,0 +1,384 @@
+{
+ "mutants": [
+  {
+   "name": "signed_compare",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers"
+  },
+  {
+   "name": "low32_compare",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "interrupt compare looks at the low 32 bits only"
+  },
+  {
+   "name": "strict_compare",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "interrupt needs mtime > mtimecmp instead of >="
+  },
+  {
+   "name": "compare_next_value",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime"
+  },
+  {
+   "name": "saturating_add",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "counter sticks at all-ones instead of wrapping"
+  },
+  {
+   "name": "wrap_to_zero",
+   "target": "timer_core",
+   "file": "timer_core.sv",
+   "bug": "counter wraps to exactly zero, losing the remainder"
+  },
+  {
+   "name": "update_lower_only",
+   "target": "rv_timer",
+   "file": "rv_timer.sv",
+   "bug": "only a write to COMPARE_LOWER0_0 counts as updating mtimecmp"
+  },
+  {
+   "name": "clear_value_dropped",
+   "target": "rv_timer",
+   "file": "rv_timer.sv",
+   "bug": "a compare write no longer forces the interrupt state to 0"
+  },
+  {
+   "name": "clear_enable_dropped",
+   "target": "rv_timer",
+   "file": "rv_timer.sv",
+   "bug": "a compare write no longer enables a hardware write to the interrupt state"
+  }
+ ],
+ "results": [
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "G02",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "G17",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "G18",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "G19",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "G20",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "G02",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "G17",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "G18",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "G19",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "G20",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "G02",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "G17",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "G18",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "G19",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "G20",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "G02",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "G17",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "G18",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "G19",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "G20",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "G02",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "G17",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "G18",
+   "prove": "base_fail",
+   "cover": "unreached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "G19",
+   "prove": "pass",
+   "cover": "unreached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "G20",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "G02",
+   "prove": "base_fail",
+   "cover": "unreached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "G17",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "G18",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "G19",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "G20",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "update_lower_only",
+   "bug": "only a write to COMPARE_LOWER0_0 counts as updating mtimecmp",
+   "gap_id": "G22",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "update_lower_only",
+   "bug": "only a write to COMPARE_LOWER0_0 counts as updating mtimecmp",
+   "gap_id": "G23",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "clear_value_dropped",
+   "bug": "a compare write no longer forces the interrupt state to 0",
+   "gap_id": "G22",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "clear_value_dropped",
+   "bug": "a compare write no longer forces the interrupt state to 0",
+   "gap_id": "G23",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "clear_enable_dropped",
+   "bug": "a compare write no longer enables a hardware write to the interrupt state",
+   "gap_id": "G22",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "clear_enable_dropped",
+   "bug": "a compare write no longer enables a hardware write to the interrupt state",
+   "gap_id": "G23",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  }
+ ]
+}

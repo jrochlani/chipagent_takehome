@@ -53,7 +53,7 @@ module atlas_harness (
   end
   always @(posedge clk_i) begin
     if (first) assume (!rst_ni);     // start in reset
-    if (rst_ni && past_valid && (mtimecmp_update_q)) P_G22: assert (intr_state_q == 1'b0);
-    C_G22: cover (rst_ni && past_valid && (mtimecmp_update_q) && (intr_set_q && active_q));
+    if (rst_ni && past_valid && (mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q)) P_G22: assert (!intr_state_q && (mtimecmp_update_q == (cmp_lower_qe_q || cmp_upper_qe_q)));
+    C_G22: cover (rst_ni && past_valid && (mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q) && (intr_set_q && active_q));
   end
 endmodule

@@ -610,3 +610,40 @@ testplan did not clearly check now have machine-checked proofs.
 - G22 and G23 run on the real `rv_timer` (78 files, unedited, `top_earlgrey` packages) with a free TL-UL bus. They check the register
   state one cycle after a compare write, **not** the `intr_o` pin, which lags by a flop in `prim_intr_hw`.
 - The two wrap gaps (G02, G18) are almost the same property; they are not independent evidence.
+
+### Update to step O: closing the holes the mutation check found
+
+**What was missing.** Two holes: nobody caught `>` in place of `>=` (`strict_compare`), and G22 missed the
+"lower-only update" bug (`update_lower_only`) that G23 caught.
+
+**What I changed (hand-written, not AI output, kept apart from the AI's drafts):**
+- **New property X01** (rule R21): when the timer is active and `mtime == mtimecmp` exactly, the interrupt must be
+  high. Equal values are the only case where `>` and `>=` differ, so this is the discriminating test.
+- **G22 strengthened.** Its AI-drafted guard used the already-merged signal `mtimecmp_update`, so a bug in how that
+  signal is built was invisible. The guard now also fires on the two raw write strobes, and the check also demands
+  `mtimecmp_update == (lower strobe || upper strobe)`.
+These live in `formal/rv_timer/manual_properties.json` (the AI's `assertions.json` is unchanged; the original G22 is
+kept as `ai_original`). `results/rv_timer/manual_properties.md` shows the before and after text. Both pass the same
+expression checks as the AI's drafts. They have **no assumptions**, and you should review them.
+
+**Proof on the real RTL still holds:** 8 of 8 proven (the 7 from before plus X01), each with a reachable cover.
+
+**Mutation matrix, before and after** (`results/rv_timer/mutation_compare.md`):
+- Bugs caught by at least one property: **8 of 9 before, 9 of 9 after.**
+- `strict_compare`: none before, **X01 now**. `update_lower_only`: G23 only before, **G22 and G23 now**.
+- Property/bug runs that failed: 16 of 36 before, 19 of 42 after. 7 pairs changed, all involving X01 or G22;
+  every other result is identical.
+
+**Pairs that still survive, in simple words.** No bug is uncaught any more. The surviving pairs are a property
+meeting a bug it was never about, and the properties are meant to work as a team:
+- *Adder properties (G02, G18) never see compare bugs, and compare properties (G17, G20, X01) never see adder bugs.*
+  Different lines of the RTL.
+- *X01 survives the signed and low-32-bit compare bugs.* Two equal numbers compare the same signed or unsigned, so
+  equality cannot expose them. G17 and G20 catch those.
+- *G17, G20 survive `strict_compare`.* They only look at cases where the numbers differ, which is exactly why X01 exists.
+- *G19 survives most compare and adder bugs.* G19 is conditional: "if the counter skips past the compare value, no
+  interrupt fires". It is only caught by the signed compare. For `saturating_add` its cover is unreachable, because
+  that bug removes the skip entirely and the property goes quiet. G02 and G18 are what catch that bug, so G19 should
+  not be read as protection against it.
+
+**Still true:** these are mutants I chose, so "9 of 9" means "the bugs I thought of", not "every possible bug".

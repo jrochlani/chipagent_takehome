@@ -3,7 +3,7 @@
   "tool": "SymbiYosys (smtbmc, k-induction + cover)",
   "max_retries": 3,
   "verdicts": {
-   "proven": 7,
+   "proven": 8,
    "refuted_with_counterexample": 0,
    "vacuous": 0,
    "gave_up": 0
@@ -155,8 +155,8 @@
    "attempts": [
     {
      "attempt": 1,
-     "guard": "mtimecmp_update_q",
-     "check": "intr_state_q == 1'b0",
+     "guard": "mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q",
+     "check": "!intr_state_q && (mtimecmp_update_q == (cmp_lower_qe_q || cmp_upper_qe_q))",
      "cover_when": "intr_set_q && active_q",
      "assumptions": [],
      "prove": "pass",
@@ -166,12 +166,14 @@
     }
    ],
    "final_property": {
-    "guard": "mtimecmp_update_q",
-    "check": "intr_state_q == 1'b0",
+    "guard": "mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q",
+    "check": "!intr_state_q && (mtimecmp_update_q == (cmp_lower_qe_q || cmp_upper_qe_q))",
     "cover_when": "intr_set_q && active_q",
     "assumptions": []
    },
-   "review_flags": []
+   "review_flags": [
+    "hand revised (not AI output)"
+   ]
   },
   {
    "gap_id": "G23",
@@ -199,6 +201,35 @@
     "assumptions": []
    },
    "review_flags": []
+  },
+  {
+   "gap_id": "X01",
+   "rule_id": "R21",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "active && (mtime == mtimecmp0)",
+     "check": "intr0",
+     "cover_when": "mtime != 64'h0",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/X01/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "active && (mtime == mtimecmp0)",
+    "check": "intr0",
+    "cover_when": "mtime != 64'h0",
+    "assumptions": []
+   },
+   "review_flags": [
+    "hand written (not AI output)"
+   ]
   }
  ]
 }

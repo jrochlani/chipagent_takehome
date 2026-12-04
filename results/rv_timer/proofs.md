@@ -10,10 +10,11 @@ Tool: SymbiYosys with the smtbmc engine. `prove` = k-induction (base case from r
 | G18 | R39 | timer_core | 16 | **proven** | 1 | none |
 | G19 | R40 | timer_core | 16 | **proven** | 1 | none |
 | G20 | R41 | timer_core | 16 | **proven** | 1 | none |
-| G22 | R45 | rv_timer | 12 | **proven** | 1 | none |
+| G22 | R45 | rv_timer | 12 | **proven** | 1 | hand revised (not AI output) |
 | G23 | R46 | rv_timer | 12 | **proven** | 1 | none |
+| X01 | R21 | timer_core | 16 | **proven** | 1 | hand written (not AI output) |
 
-Verdict counts: proven 7, refuted_with_counterexample 0, vacuous 0, gave_up 0
+Verdict counts: proven 8, refuted_with_counterexample 0, vacuous 0, gave_up 0
 
 **No property needed the retry loop**: every one proved and covered on its first run. The loop is tested separately on seeded failures (see below).
 
@@ -54,8 +55,8 @@ Verdict counts: proven 7, refuted_with_counterexample 0, vacuous 0, gave_up 0
 
 ## G22 (R45): proven
 
-- guard: `mtimecmp_update_q`
-- check: `intr_state_q == 1'b0`
+- guard: `mtimecmp_update_q || cmp_lower_qe_q || cmp_upper_qe_q`
+- check: `!intr_state_q && (mtimecmp_update_q == (cmp_lower_qe_q || cmp_upper_qe_q))`
 - assumptions: none
 - attempt 1: prove pass, cover reached (proven); logs and traces in `results/rv_timer/proofs/G22/attempt1`
 
@@ -65,6 +66,13 @@ Verdict counts: proven 7, refuted_with_counterexample 0, vacuous 0, gave_up 0
 - check: `intr_state_q == 1'b0`
 - assumptions: none
 - attempt 1: prove pass, cover reached (proven); logs and traces in `results/rv_timer/proofs/G23/attempt1`
+
+## X01 (R21): proven
+
+- guard: `active && (mtime == mtimecmp0)`
+- check: `intr0`
+- assumptions: none
+- attempt 1: prove pass, cover reached (proven); logs and traces in `results/rv_timer/proofs/X01/attempt1`
 
 ## Do the properties catch a broken design? (mutation check)
 
@@ -76,7 +84,8 @@ A property is only expected to catch bugs it is about. `survived` on a related b
 - **G18**: signed_compare survived; low32_compare survived; strict_compare survived; compare_next_value survived; saturating_add KILLED; wrap_to_zero KILLED
 - **G19**: signed_compare KILLED; low32_compare survived; strict_compare survived; compare_next_value survived; saturating_add survived (cover unreachable on this mutant); wrap_to_zero survived
 - **G20**: signed_compare KILLED; low32_compare KILLED; strict_compare survived; compare_next_value KILLED; saturating_add survived; wrap_to_zero survived
-- **G22**: update_lower_only survived; clear_value_dropped KILLED; clear_enable_dropped KILLED
+- **G22**: update_lower_only KILLED; clear_value_dropped KILLED; clear_enable_dropped KILLED
 - **G23**: update_lower_only KILLED; clear_value_dropped KILLED; clear_enable_dropped KILLED
+- **X01**: signed_compare survived; low32_compare survived; strict_compare KILLED; compare_next_value KILLED; saturating_add survived; wrap_to_zero survived
 
 Bugs tried: `signed_compare` = interrupt compare treats mtime and mtimecmp as signed numbers; `low32_compare` = interrupt compare looks at the low 32 bits only; `strict_compare` = interrupt needs mtime > mtimecmp instead of >=; `compare_next_value` = interrupt compares the NEXT counter value (mtime_d) instead of mtime; `saturating_add` = counter sticks at all-ones instead of wrapping; `wrap_to_zero` = counter wraps to exactly zero, losing the remainder; `update_lower_only` = only a write to COMPARE_LOWER0_0 counts as updating mtimecmp; `clear_value_dropped` = a compare write no longer forces the interrupt state to 0; `clear_enable_dropped` = a compare write no longer enables a hardware write to the interrupt state

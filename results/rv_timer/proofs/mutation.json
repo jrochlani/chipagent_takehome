@@ -55,6 +55,16 @@
    "bug": "a compare write no longer enables a hardware write to the interrupt state"
   }
  ],
+ "properties": {
+  "G02": "ai",
+  "G17": "ai",
+  "G18": "ai",
+  "G19": "ai",
+  "G20": "ai",
+  "G22": "hand_revised",
+  "G23": "ai",
+  "X01": "hand_written"
+ },
  "results": [
   {
    "mutant": "signed_compare",
@@ -102,6 +112,15 @@
    "outcome": "killed"
   },
   {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "gap_id": "X01",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
    "mutant": "low32_compare",
    "bug": "interrupt compare looks at the low 32 bits only",
    "gap_id": "G02",
@@ -147,6 +166,15 @@
    "outcome": "killed"
   },
   {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "gap_id": "X01",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
    "mutant": "strict_compare",
    "bug": "interrupt needs mtime > mtimecmp instead of >=",
    "gap_id": "G02",
@@ -190,6 +218,15 @@
    "cover": "reached",
    "killed": false,
    "outcome": "survived"
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "gap_id": "X01",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
   },
   {
    "mutant": "compare_next_value",
@@ -231,6 +268,15 @@
    "mutant": "compare_next_value",
    "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
    "gap_id": "G20",
+   "prove": "base_fail",
+   "cover": "reached",
+   "killed": true,
+   "outcome": "killed"
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "gap_id": "X01",
    "prove": "base_fail",
    "cover": "reached",
    "killed": true,
@@ -282,6 +328,15 @@
    "outcome": "survived"
   },
   {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "gap_id": "X01",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
    "mutant": "wrap_to_zero",
    "bug": "counter wraps to exactly zero, losing the remainder",
    "gap_id": "G02",
@@ -321,6 +376,15 @@
    "mutant": "wrap_to_zero",
    "bug": "counter wraps to exactly zero, losing the remainder",
    "gap_id": "G20",
+   "prove": "pass",
+   "cover": "reached",
+   "killed": false,
+   "outcome": "survived"
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "gap_id": "X01",
    "prove": "pass",
    "cover": "reached",
    "killed": false,
@@ -330,10 +394,10 @@
    "mutant": "update_lower_only",
    "bug": "only a write to COMPARE_LOWER0_0 counts as updating mtimecmp",
    "gap_id": "G22",
-   "prove": "pass",
+   "prove": "base_fail",
    "cover": "reached",
-   "killed": false,
-   "outcome": "survived"
+   "killed": true,
+   "outcome": "killed"
   },
   {
    "mutant": "update_lower_only",

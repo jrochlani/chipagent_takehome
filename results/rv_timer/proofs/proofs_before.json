@@ -1,0 +1,204 @@
+{
+ "meta": {
+  "tool": "SymbiYosys (smtbmc, k-induction + cover)",
+  "max_retries": 3,
+  "verdicts": {
+   "proven": 7,
+   "refuted_with_counterexample": 0,
+   "vacuous": 0,
+   "gave_up": 0
+  },
+  "needed_retry": []
+ },
+ "results": [
+  {
+   "gap_id": "G02",
+   "rule_id": "R07",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "mtime > (64'hFFFF_FFFF_FFFF_FFFF - {56'h0, step})",
+     "check": "(mtime_d < {56'h0, step}) && (mtime_d < mtime) && ((mtime_d - mtime) == {56'h0, step})",
+     "cover_when": "(mtime_d != 64'h0) && (step == 8'hFF)",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G02/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "mtime > (64'hFFFF_FFFF_FFFF_FFFF - {56'h0, step})",
+    "check": "(mtime_d < {56'h0, step}) && (mtime_d < mtime) && ((mtime_d - mtime) == {56'h0, step})",
+    "cover_when": "(mtime_d != 64'h0) && (step == 8'hFF)",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G17",
+   "rule_id": "R37",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "active && (mtime[63] != mtimecmp0[63])",
+     "check": "intr0 == mtime[63]",
+     "cover_when": "mtime[63] == 1'b1",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G17/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "active && (mtime[63] != mtimecmp0[63])",
+    "check": "intr0 == mtime[63]",
+    "cover_when": "mtime[63] == 1'b1",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G18",
+   "rule_id": "R39",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "({56'd0, step} > ~mtime)",
+     "check": "(mtime_d == ({56'd0, step} - ~mtime - 64'd1)) && (mtime_d < {56'd0, step}) && (mtime_d < mtime)",
+     "cover_when": "(mtime == 64'hFFFF_FFFF_FFFF_FFFF) && (step == 8'd1) && (mtime_d == 64'd0)",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G18/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "({56'd0, step} > ~mtime)",
+    "check": "(mtime_d == ({56'd0, step} - ~mtime - 64'd1)) && (mtime_d < {56'd0, step}) && (mtime_d < mtime)",
+    "cover_when": "(mtime == 64'hFFFF_FFFF_FFFF_FFFF) && (step == 8'd1) && (mtime_d == 64'd0)",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G19",
+   "rule_id": "R40",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "active && active_q && tick_q && (mtime_q < mtimecmp0_q) && (mtime_d_q < mtime_q) && (mtime == mtime_d_q) && (mtimecmp0 == mtimecmp0_q)",
+     "check": "!intr0_q && !intr0",
+     "cover_when": "(step_q > 8'd1) && (mtime_q > 64'hFFFF_FFFF_FFFF_FF00) && (mtimecmp0_q == 64'hFFFF_FFFF_FFFF_FFFF)",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G19/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "active && active_q && tick_q && (mtime_q < mtimecmp0_q) && (mtime_d_q < mtime_q) && (mtime == mtime_d_q) && (mtimecmp0 == mtimecmp0_q)",
+    "check": "!intr0_q && !intr0",
+    "cover_when": "(step_q > 8'd1) && (mtime_q > 64'hFFFF_FFFF_FFFF_FF00) && (mtimecmp0_q == 64'hFFFF_FFFF_FFFF_FFFF)",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G20",
+   "rule_id": "R41",
+   "target": "timer_core",
+   "depth": 16,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "active && (mtimecmp0 < mtime)",
+     "check": "intr0 == 1'b1",
+     "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G20/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "active && (mtimecmp0 < mtime)",
+    "check": "intr0 == 1'b1",
+    "cover_when": "(mtimecmp0 != mtimecmp0_q) && mtime[63] && !mtimecmp0[63]",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G22",
+   "rule_id": "R45",
+   "target": "rv_timer",
+   "depth": 12,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "mtimecmp_update_q",
+     "check": "intr_state_q == 1'b0",
+     "cover_when": "intr_set_q && active_q",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G22/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "mtimecmp_update_q",
+    "check": "intr_state_q == 1'b0",
+    "cover_when": "intr_set_q && active_q",
+    "assumptions": []
+   },
+   "review_flags": []
+  },
+  {
+   "gap_id": "G23",
+   "rule_id": "R46",
+   "target": "rv_timer",
+   "depth": 12,
+   "verdict": "proven",
+   "attempts": [
+    {
+     "attempt": 1,
+     "guard": "cmp_lower_qe_q || cmp_upper_qe_q",
+     "check": "intr_state_q == 1'b0",
+     "cover_when": "cmp_upper_qe_q && !cmp_lower_qe_q && intr_state_q_q",
+     "assumptions": [],
+     "prove": "pass",
+     "cover": "reached",
+     "outcome": "proven",
+     "artifacts": "results/rv_timer/proofs/G23/attempt1"
+    }
+   ],
+   "final_property": {
+    "guard": "cmp_lower_qe_q || cmp_upper_qe_q",
+    "check": "intr_state_q == 1'b0",
+    "cover_when": "cmp_upper_qe_q && !cmp_lower_qe_q && intr_state_q_q",
+    "assumptions": []
+   },
+   "review_flags": []
+  }
+ ]
+}
