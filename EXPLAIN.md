@@ -323,3 +323,8 @@ that is missing. Without that, the AI's recall could not be measured fairly.
 
 **Safety:** the generator refuses to overwrite an existing `labels.csv` (it may hold
 hand-made labels). `--check` reports progress and any value that is not yes/no/blank.
+
+**Update: labels filled in by Janvi.** All 36 rows are labeled by hand, before any AI output
+existed: 26 `yes`, 10 `no`, 0 blank (`python -m eval.make_labels --check`). No rows were added,
+so step Q will score the AI's *recall* only on these 36 candidates; any true link the template
+did not list is invisible to the score. That limit has to be stated next to the numbers in the report.
