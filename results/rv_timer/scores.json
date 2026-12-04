@@ -244,13 +244,13 @@
  },
  "time": {
   "pipeline_last_run": {
-   "total_seconds": 44.8,
+   "total_seconds": 48.4,
    "seconds_by_kind": {
-    "det": 3.7,
+    "det": 3.4,
     "gate": 0.1,
     "ai": 0,
-    "formal": 21.2,
-    "sim": 19.6,
+    "formal": 23.7,
+    "sim": 21.0,
     "view": 0
    },
    "refresh_ai": false,
@@ -267,8 +267,8 @@
    "cost_usd": 0.417
   },
   "solver_seconds_last_proof_run_logged": 0,
-  "manual_trace_hours_ESTIMATE": null,
-  "janvi_review_hours_ESTIMATE": null,
-  "estimates_provided": false
+  "manual_trace_hours_ESTIMATE": 8,
+  "janvi_review_hours_ESTIMATE": 0.5,
+  "estimates_provided": true
  }
 }

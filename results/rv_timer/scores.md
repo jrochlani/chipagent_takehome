@@ -41,5 +41,5 @@ Confusion matrix (rows = your label, columns = did the AI propose it):
 - **Measured** AI time in the real run: 16 calls, 402.2 s (about 6.7 min), cost $1.95.
 - Retry-loop self-tests (not part of a run): 5 calls, 69.5 s.
 - **Measured** solver time: every saved sby run logged 0 whole seconds, so each finished in under 1 s.
-- **Measured** one-command run (`python -m atlas run`, AI steps reused from saved outputs): 45 s in total. Deterministic steps 3.7 s, formal (mutation check plus all proofs) 21.2 s. (Read from the previous run's summary; see run_summary.json.)
-- **Manual-trace estimate: NOT PROVIDED. Your review time: NOT PROVIDED.** Fill `eval/time_estimate.json` (hours); until then no time comparison is made, and I will not guess your numbers.
+- **Measured** one-command run (`python -m atlas run`, AI steps reused from saved outputs): 48 s in total. Deterministic steps 3.4 s, formal (mutation check plus all proofs) 23.7 s. (Read from the previous run's summary; see run_summary.json.)
+- **ESTIMATE (yours, not measured):** manual trace of rv_timer by hand ~8 h; your review time ~0.5 h.

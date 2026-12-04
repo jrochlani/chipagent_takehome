@@ -23,10 +23,10 @@ tries to close them with formal proofs. This report covers one IP (`hw/ip/rv_tim
 | Gaps worth formal follow-up | 7/25 (28%) | real or unsure |
 | Closure rate on gaps sent to formal | 7/7 (100%) | proven; 0 refuted, 0 vacuous, 0 gave up |
 | Evidence checker | 30 evidenced, 0 unevidenced, 10 unchecked | a weak filter here (every sequence shares helpers that touch the registers) |
-| One-command run (saved AI outputs reused) | 45 s | measured; of which formal 21 s |
+| One-command run (saved AI outputs reused) | 48 s | measured; of which formal 24 s |
 | AI calls (real run) | 16 calls, 6.7 min, $1.95 | measured |
 
-**Time comparison with a manual trace: not provided.** The manual-trace and review-time estimates are yours to give (`eval/time_estimate.json`); none is assumed here.
+Estimate (yours): manual trace about 8 h; your review about 0.5 h.
 
 ## 3. Confirmed gap list
 

@@ -1,7 +1,7 @@
 {
   "note": "Fill these in yourself (hours, numbers only). They are YOUR estimates, never computed by Atlas. Leave null until you have a number; the report then says 'not provided'.",
-  "manual_trace_hours": null,
-  "manual_trace_basis": "e.g. how long it would take you to trace rv_timer by hand: rules -> testplan -> tests -> RTL, and check each gap",
-  "janvi_review_hours": null,
-  "janvi_review_basis": "time you actually spent on H (labels) and M (gap review) plus reading assertions.md"
+  "manual_trace_hours": 8,
+  "manual_trace_basis": "Janvi's own estimate (not measured) of tracing rv_timer by hand: rules -> testplan -> tests -> RTL, and checking each gap",
+  "janvi_review_hours": 0.5,
+  "janvi_review_basis": "Janvi's time for labels (step H) plus gap review (step M); does not include reading assertions.md"
 }
