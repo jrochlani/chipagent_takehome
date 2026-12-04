@@ -385,3 +385,62 @@ scoring (Q).
   see which document says what.
 - Output is not exactly repeatable: another run can word or pick rules differently. `rules.json` is
   overwritten each run; the logs show what each version was built from.
+
+## Step J: Linker (AI)
+
+**What was built:** `atlas/agents/link_rules.py` plus the prompt `prompts/link_rules.md`. For each of the 46
+rules from step I, the AI proposes two kinds of links, each with a confidence and a quote as evidence:
+- `checked_by`: which verification **testpoint** is meant to check the rule;
+- `realized_by`: which RTL **signal** implements it.
+Output: `results/rv_timer/links.json`. Run: `python -m atlas.agents.link_rules` (4 AI calls, one per source
+document). The verified links are added to the graph as `source="ai"` edges next to the parsed ones.
+
+**Why:** this is the missing bridge the graph showed in step G: no edge between the requirements and either
+the testplan or the RTL. Step J proposes those edges. They are *suggestions*, clearly labelled `ai`, until
+the later steps check them.
+
+**What the AI is shown:** the batch of rules, all 23 testpoints with their descriptions, the two RTL files with
+line numbers, and the list of 61 signal ids it may name. It is told to judge a testpoint by what its description
+says it checks, not how its name sounds, to be selective, and that an empty list is a correct answer.
+
+**How each link is checked in code (nothing is taken on trust):**
+1. The rule, testpoint and signal ids must exist in our graph. An invented id is rejected.
+2. A testpoint quote must appear word for word inside **that testpoint's own** block of the testplan file. A real
+   sentence taken from a different testpoint is rejected.
+3. A signal quote must appear in the RTL file of **that signal's own module** and must contain the signal's name.
+   So `rv_timer.mtime` cannot borrow evidence from `timer_core.sv`, and a quote that does not mention the signal
+   is rejected. This is the "wrong signal with a similar name" failure from the plan.
+4. Confidence must be a number from 0 to 1; duplicates are dropped; line numbers come from the checker.
+Rejected links are kept in `links.json` with the reason. Before spending any AI calls we tested every one of these
+rejections with deliberately bad links (an invented quote, a quote from the wrong testpoint, a wrong-module signal,
+a missing name, a bad confidence, a duplicate); each was caught, and one test caught a mistake in the checker's
+own ordering, which we fixed.
+
+**Result:** 138 links proposed, **138 verified, 0 rejected**: 40 `checked_by` and 98 `realized_by`. A second,
+different check (re-reading the parsed testplan text and the RTL lines) agrees on all 138. The AI answered every rule.
+4 calls, 199 seconds, about $0.96 at list price, model `claude-opus-5-5`; no personal data in any prompt.
+
+**What "verified" means here, and what it does not.** It means the evidence is real and points at the right
+place. It does **not** mean the link is correct: a testpoint can quote a sentence that really is in its
+description and still not check the rule. The honest test of correctness is your hand labels (step Q); the
+test of whether the test code really touches the behavior is the evidence checker (step K).
+
+**What the AI said:**
+- 23 of the 46 rules got **no testpoint**. This is the AI's claim, not yet a confirmed gap. Some are real
+  behavior (counter wraps, unsigned comparison, clearing the interrupt by rewriting `mtimecmp`); others are
+  limitations or software advice (one hart only, no low-power modes, "software must configure X first"), which
+  a reviewer may call false alarms in step M.
+- Confidence runs from 0.35 to 0.95 with a median of 0.70. These are the AI's own numbers, not calibrated
+  probabilities, so we never treat them as such. The lowest ones are mostly "this test only exercises the
+  behavior", exactly the "covered on paper" cases step K is built to test.
+- 9 testpoints were never linked, including the shared bus and CSR ones (`alert_test`, `tl_d_*`).
+- The testpoint `random` was linked to 11 rules and `cfg_update_on_fly` to 7: broad tests soak up many
+  links, a likely source of "sounds related but does not check it" errors.
+
+**Graph now:** 200 nodes (46 new `rule` nodes) and 325 edges (187 parsed + 138 `ai`). The big connected piece now
+spans design and verification (185 nodes), because the rules bridge the two sides. 7 rules have no link
+at all, and the 8 features are still alone: nothing yet connects a feature to the rules derived from it.
+
+**Known limits:** the AI sees only `rv_timer.sv` and `timer_core.sv`, not `reg_top`; the batch is per
+document, so the same rule from two documents may be linked slightly differently; replies vary run to run
+and `links.json` is overwritten on each run (the logs keep the evidence).

@@ -78,21 +78,29 @@ def _normalize(text):
     return "".join(out), index
 
 
-def find_quote(quote, first_line, lines, claimed_line=None):
-    """Line number (in the real file) where `quote` appears in the shown text, or None.
+def quote_hits(quote, first_line, lines):
+    """Every line number (in the real file) where `quote` starts inside the shown text.
 
-    Matching ignores differences in whitespace only. If the quote occurs several times, the
-    occurrence closest to the line the AI claimed is used.
+    Matching ignores differences in whitespace only.
     """
     shown = "\n".join(lines)
     norm, index = _normalize(shown)
     q = " ".join(quote.split())
     if not q:
-        return None
+        return []
     hits, pos = [], norm.find(q)
     while pos >= 0:
         hits.append(first_line + shown.count("\n", 0, index[pos]))
         pos = norm.find(q, pos + 1)
+    return hits
+
+
+def find_quote(quote, first_line, lines, claimed_line=None):
+    """Line number where `quote` appears in the shown text, or None.
+
+    If the quote occurs several times, the occurrence closest to the line the AI claimed is used.
+    """
+    hits = quote_hits(quote, first_line, lines)
     if not hits:
         return None
     if claimed_line is None or not isinstance(claimed_line, int):

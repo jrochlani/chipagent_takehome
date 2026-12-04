@@ -21,6 +21,8 @@ from atlas.ingest.sim_cfg import parse_sim_cfg
 from atlas.ingest.testplans import parse_testplans
 
 DEFAULT_OUT = REPO_ROOT / "results" / "rv_timer" / "graph.json"
+RULES_FILE = REPO_ROOT / "results" / "rv_timer" / "rules.json"
+LINKS_FILE = REPO_ROOT / "results" / "rv_timer" / "links.json"
 SCHEMA_VERSION = 1
 
 
@@ -63,15 +65,47 @@ def collect():
     return nodes, edges
 
 
-def build_graph():
-    """Return the validated NetworkX graph. Raises if anything violates the schema."""
+def ai_layer():
+    """The AI-made part of the graph, from rules.json and links.json: (rule nodes, ai edges).
+
+    Only rules and links that passed their checks are in those files' `rules` / `links` lists, so
+    everything returned here has verified evidence. Every edge is labelled source="ai": a suggestion
+    with a confidence, never a fact.
+    """
+    nodes, edges = {}, []
+    if not (RULES_FILE.exists() and LINKS_FILE.exists()):
+        return nodes, edges
+    for r in json.loads(RULES_FILE.read_text())["rules"]:
+        nodes[f"rule:{r['id']}"] = {"id": f"rule:{r['id']}", "type": "rule", "name": r["id"], "text": r["text"],
+                                    "quote": r["quote"], "source_file": r["source_file"], "line": r["line"],
+                                    "kind": r["kind"]}
+    for l in json.loads(LINKS_FILE.read_text())["links"]:
+        edges.append({"src": f"rule:{l['rule_id']}", "dst": l["target"], "type": l["type"], "source": "ai",
+                      "confidence": l["confidence"], "quote": l["quote"], "evidence_file": l["evidence_file"],
+                      "evidence_line": l["evidence_line"], "why": l["why"], "verified": True})
+    return nodes, edges
+
+
+def build_graph(include_ai=True):
+    """Return the validated NetworkX graph. Raises if anything violates the schema.
+
+    include_ai=False gives the parsed-only graph of step G. By default the verified AI layer
+    (rules.json, links.json) is added when those files exist.
+    """
     nodes, edges = collect()
     problems = validate(nodes, edges)
     if problems:
         raise ValueError("graph violates the schema:\n  " + "\n  ".join(problems[:20]))
     non_parsed = [e for e in edges if e["source"] != "parsed"]
     if non_parsed:
-        raise ValueError(f"step G must only contain parsed edges, found {len(non_parsed)} others")
+        raise ValueError(f"the parsed layer must only contain parsed edges, found {len(non_parsed)} others")
+    if include_ai:
+        ai_nodes, ai_edges = ai_layer()
+        nodes.update(ai_nodes)
+        edges = edges + ai_edges
+        problems = validate(nodes, edges)
+        if problems:
+            raise ValueError("graph violates the schema:\n  " + "\n  ".join(problems[:20]))
 
     g = nx.MultiDiGraph()
     for nid, attrs in sorted(nodes.items(), key=lambda kv: (kv[1]["type"], kv[0])):
@@ -88,7 +122,8 @@ def save_graph(g, path=DEFAULT_OUT):
     doc = {
         "meta": {"schema_version": SCHEMA_VERSION, "ip": "rv_timer",
                  "node_counts": dict(sorted(Counter(d["type"] for _, d in g.nodes(data=True)).items())),
-                 "edge_counts": dict(sorted(Counter(d["type"] for *_, d in g.edges(data=True)).items()))},
+                 "edge_counts": dict(sorted(Counter(d["type"] for *_, d in g.edges(data=True)).items())),
+                 "edge_counts_by_source": dict(sorted(Counter(d["source"] for *_, d in g.edges(data=True)).items()))},
         "nodes": [{"id": n, **d} for n, d in g.nodes(data=True)],
         "edges": [{"src": u, "dst": v, **d} for u, v, d in g.edges(data=True)],
     }
@@ -114,11 +149,12 @@ def summarize(g):
     for t, c in sorted(nc.items()):
         print(f"  {t:10s} {c:>4}")
     print(f"  {'TOTAL':10s} {sum(nc.values()):>4}")
-    print("Edges by type (all source=parsed):")
-    ec = Counter(d["type"] for *_, d in g.edges(data=True))
-    for t, c in sorted(ec.items()):
-        print(f"  {t:14s} {c:>4}")
-    print(f"  {'TOTAL':14s} {sum(ec.values()):>4}")
+    print("Edges by type:")
+    ec = Counter((d["type"], d["source"]) for *_, d in g.edges(data=True))
+    for (t, src), c in sorted(ec.items(), key=lambda kv: (kv[0][1] != "parsed", kv[0])):
+        print(f"  {t:14s} {src:7s} {c:>4}")
+    print(f"  {'TOTAL':14s} {'':7s} {sum(ec.values()):>4}"
+          f"   ({sum(c for (_, s), c in ec.items() if s == 'parsed')} parsed, {sum(c for (_, s), c in ec.items() if s == 'ai')} ai)")
 
     tests = [d for _, d in g.nodes(data=True) if d["type"] == "test"]
     print(f"\nTests: {sum(d['exists'] for d in tests)} exist, {sum(not d['exists'] for d in tests)} do not; "
