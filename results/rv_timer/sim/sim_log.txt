@@ -19,4 +19,4 @@ CHECK case4 one_below_target_does_not_fire PASS
 CHECK case4 fires_exactly_when_mtime_reaches_cmp PASS
 CHECK case4 stays_high_above_cmp PASS
 SUMMARY checks=19 failures=0
-/Users/janvi/chipagents-takehome/sim/rv_timer/tb_timer_core.sv:125: $finish called at 320000 (1ps)
+sim/rv_timer/tb_timer_core.sv:125: $finish called at 320000 (1ps)

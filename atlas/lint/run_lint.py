@@ -39,7 +39,7 @@ def lint(name, top, files):
     cmd = ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "--top-module", top, f"-I{OPENTITAN / 'hw/ip/prim/rtl'}"] + [str(f) for f in files]
     p = subprocess.run(["bash", "-c", f'source "{ENV}" && ' + " ".join(f'"{c}"' for c in cmd)], capture_output=True, text=True, cwd=REPO_ROOT)
     log = p.stdout + p.stderr
-    log = "".join(l for l in log.splitlines(True) if "Walltime" not in l)   # run-to-run timing noise; not a finding
+    log = "".join(l for l in log.splitlines(True) if "Walltime" not in l and "Built from" not in l)   # run-to-run noise (timing, size depends on path length); not findings
     (OUT / f"{name}.log").write_text("$ " + " ".join(cmd).replace(str(REPO_ROOT) + "/", "") + "\n\n" + log.replace(str(REPO_ROOT) + "/", ""))
     by_code, by_origin, by_pair, errors, samples = Counter(), Counter(), Counter(), 0, {}
     for line in log.splitlines():

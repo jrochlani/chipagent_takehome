@@ -203,7 +203,7 @@ def run_all(with_verilator=True):
         real = icarus(RTL, tmp / "real")
         if not real["ok"]:
             raise SystemExit("Icarus failed to build or run the testbench:\n" + real.get("error", real["log"][-600:]))
-        (OUT / "sim_log.txt").write_text(real["log"])
+        (OUT / "sim_log.txt").write_text(real["log"].replace(str(REPO_ROOT) + "/", ""))   # no machine-specific paths in saved files
         # The VCD header holds the run date; drop it so the saved file is identical from run to run.
         (OUT / "tb_timer_core.vcd").write_text(re.sub(r"\$date\n.*?\n\$end\n", "$date\n   (removed for reproducibility)\n$end\n", Path(real["vcd"]).read_text(), flags=re.S))
         rows = sample_rows(OUT / "tb_timer_core.vcd")
