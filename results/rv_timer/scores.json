@@ -243,6 +243,16 @@
   }
  },
  "time": {
+  "pipeline_last_run": {
+   "total_seconds": 1.0,
+   "seconds_by_kind": {
+    "det": 0.8,
+    "gate": 0.1,
+    "ai": 0
+   },
+   "refresh_ai": false,
+   "note": "from the last completed `python -m atlas run` (this scoring step runs inside that run, so it reads the run BEFORE it)"
+  },
   "ai_calls_real_run": {
    "calls": 16,
    "seconds": 402.2,

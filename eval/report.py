@@ -59,6 +59,7 @@ def build():
          f"| Closure rate on gaps sent to formal | {pct(sc['closure']['closure_rate_on_sent_gaps'])} | proven; 0 refuted, 0 vacuous, 0 gave up |",
          f"| Evidence checker | {ev['meta']['labels'].get('evidenced', 0)} evidenced, {ev['meta']['labels'].get('unevidenced', 0)} unevidenced, {ev['meta']['labels'].get('unchecked', 0)} unchecked | "
          "a weak filter here (every sequence shares helpers that touch the registers) |",
+         f"| One-command run (saved AI outputs reused) | {t['pipeline_last_run']['total_seconds']:.0f} s | measured; of which formal {t['pipeline_last_run']['seconds_by_kind'].get('formal', 0):.0f} s |" if t.get("pipeline_last_run") else "| One-command run | not yet run | |",
          f"| AI calls (real run) | {t['ai_calls_real_run']['calls']} calls, {t['ai_calls_real_run']['seconds'] / 60:.1f} min, ${t['ai_calls_real_run']['cost_usd']} | measured |", ""]
     if t["estimates_provided"]:
         o += [f"Estimate (yours): manual trace about {t['manual_trace_hours_ESTIMATE']} h; your review about {t['janvi_review_hours_ESTIMATE']} h.", ""]

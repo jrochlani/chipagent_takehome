@@ -42,11 +42,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 4,
    "n_checker_hits": 7,
@@ -140,11 +140,11 @@
    "terms": [
     "ctrl"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 3,
    "n_checker_hits": 2,
@@ -202,11 +202,11 @@
    "terms": [
     "ctrl"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_disabled"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 4,
    "n_checker_hits": 2,
@@ -277,11 +277,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -396,11 +396,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -515,11 +515,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -631,11 +631,11 @@
     "cfg0",
     "ctrl"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 13,
@@ -777,11 +777,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_max"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 3,
    "n_checker_hits": 16,
@@ -868,11 +868,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_max"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 1,
    "n_checker_hits": 11,
@@ -942,11 +942,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_max"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 1,
    "n_checker_hits": 11,
@@ -1022,11 +1022,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 11,
    "n_checker_hits": 26,
@@ -1142,11 +1142,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 6,
    "n_checker_hits": 26,
@@ -1261,11 +1261,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -1380,11 +1380,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_max"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -1499,11 +1499,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_min"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -1618,11 +1618,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -1737,11 +1737,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -1854,11 +1854,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_rw"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_rw"
    ],
@@ -1925,11 +1925,11 @@
     "cfg0",
     "ctrl"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 13,
@@ -2043,11 +2043,11 @@
     "cfg0",
     "ctrl"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 4,
    "n_checker_hits": 13,
@@ -2149,11 +2149,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 11,
    "n_checker_hits": 26,
@@ -2271,11 +2271,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 6,
    "n_checker_hits": 26,
@@ -2390,11 +2390,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_max"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 4,
    "n_checker_hits": 7,
@@ -2493,11 +2493,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 4,
    "n_checker_hits": 7,
@@ -2597,11 +2597,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -2717,11 +2717,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_cfg_update_on_fly"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 10,
    "n_checker_hits": 9,
@@ -2837,11 +2837,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -2957,11 +2957,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_stress_all"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 17,
    "n_checker_hits": 9,
@@ -3073,11 +3073,11 @@
     "intr_enable0",
     "intr_state0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_intr_test"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_intr_test"
    ],
@@ -3133,11 +3133,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_bit_bash"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_bit_bash"
    ],
@@ -3200,11 +3200,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_rw"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_rw"
    ],
@@ -3267,11 +3267,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_bit_bash"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_bit_bash"
    ],
@@ -3334,11 +3334,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_rw"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_rw"
    ],
@@ -3400,11 +3400,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_csr_hw_reset"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_csr_hw_reset"
    ],
@@ -3466,11 +3466,11 @@
    "terms": [
     "cfg0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random_reset"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 1,
    "n_checker_hits": 11,
@@ -3546,11 +3546,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 9,
    "n_checker_hits": 12,
@@ -3664,11 +3664,11 @@
     "timer_v_lower0",
     "timer_v_upper0"
    ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
    "tests": [
     "rv_timer_random"
    ],
-   "label": "evidenced",
-   "strength": "touched_and_observed",
    "generic_tests": [],
    "n_stimulus_hits": 7,
    "n_checker_hits": 9,
@@ -3778,11 +3778,11 @@
    "terms": [
     "intr_state0"
    ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
    "tests": [
     "rv_timer_intr_test"
    ],
-   "label": "unchecked",
-   "reason": "generic_shared_test",
    "generic_tests": [
     "rv_timer_intr_test"
    ],

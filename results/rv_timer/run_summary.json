@@ -1,0 +1,187 @@
+{
+ "ip": "rv_timer",
+ "refresh_ai": false,
+ "stopped_at": null,
+ "total_seconds": 23.0,
+ "seconds_by_kind": {
+  "det": 0.8,
+  "gate": 0.1,
+  "ai": 0,
+  "formal": 21.7,
+  "view": 0
+ },
+ "stages": [
+  {
+   "step": "C",
+   "name": "registers: parse the hjson",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/C_regs_hjson.log"
+  },
+  {
+   "step": "C",
+   "name": "registers: cross-check against generated RTL package",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/C_regs_crosscheck.log"
+  },
+  {
+   "step": "D",
+   "name": "testplans: parse with imports",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/D_testplans.log"
+  },
+  {
+   "step": "E",
+   "name": "sim config: tests and sequences",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/E_sim_cfg.log"
+  },
+  {
+   "step": "F",
+   "name": "RTL: modules, signals, wiring",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/F_rtl.log"
+  },
+  {
+   "step": "G",
+   "name": "graph: merge, validate, save",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.1,
+   "log": "results/rv_timer/run_logs/G_store.log"
+  },
+  {
+   "step": "H",
+   "name": "your hand labels",
+   "kind": "gate",
+   "status": "ok",
+   "seconds": 0.1,
+   "note": "36 rows: 28 yes, 8 no, 0 still blank"
+  },
+  {
+   "step": "I",
+   "name": "AI: extract rules",
+   "kind": "ai",
+   "status": "reused saved output",
+   "seconds": 0
+  },
+  {
+   "step": "J",
+   "name": "AI: link rules to testpoints and signals",
+   "kind": "ai",
+   "status": "reused saved output",
+   "seconds": 0
+  },
+  {
+   "step": "J",
+   "name": "graph: add the AI layer and save",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.1,
+   "log": "results/rv_timer/run_logs/J_store.log"
+  },
+  {
+   "step": "K",
+   "name": "evidence checker",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.3,
+   "log": "results/rv_timer/run_logs/K_checker.log"
+  },
+  {
+   "step": "L",
+   "name": "gap hunter",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.2,
+   "log": "results/rv_timer/run_logs/L_hunter.log"
+  },
+  {
+   "step": "M",
+   "name": "your gap review",
+   "kind": "gate",
+   "status": "ok",
+   "seconds": 0.0,
+   "note": "OK. 0 real gaps will go to step N."
+  },
+  {
+   "step": "N",
+   "name": "AI: draft properties for your unsure gaps",
+   "kind": "ai",
+   "status": "reused saved output",
+   "seconds": 0
+  },
+  {
+   "step": "N",
+   "name": "formal: write harnesses (AI drafts + hand-written changes)",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.1,
+   "log": "results/rv_timer/run_logs/N_props.log"
+  },
+  {
+   "step": "O",
+   "name": "formal: mutation check on a copy of the RTL",
+   "kind": "formal",
+   "status": "ok",
+   "seconds": 17.6,
+   "log": "results/rv_timer/run_logs/O_mutation.log"
+  },
+  {
+   "step": "O",
+   "name": "formal: prove and cover every property (AI retry loop if needed)",
+   "kind": "formal",
+   "status": "ok",
+   "seconds": 4.1,
+   "log": "results/rv_timer/run_logs/O_prove.log"
+  },
+  {
+   "step": "O",
+   "name": "formal: before/after mutation comparison",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/O_compare.log"
+  },
+  {
+   "step": "P",
+   "name": "AI failure taxonomy",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/P_failures.log"
+  },
+  {
+   "step": "Q",
+   "name": "scoring",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/Q_score.log"
+  },
+  {
+   "step": "R",
+   "name": "results report",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 0.0,
+   "log": "results/rv_timer/run_logs/R_report.log"
+  },
+  {
+   "step": "S",
+   "name": "graph view (HTML)",
+   "kind": "view",
+   "status": "skipped",
+   "seconds": 0
+  }
+ ]
+}

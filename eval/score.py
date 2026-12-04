@@ -85,7 +85,13 @@ def score_time():
     for p in (R / "proofs").glob("G*/attempt*/*.log"):
         solver += sum(int(m) for m in re.findall(r"Elapsed clock time \[H:MM:SS \(secs\)\]: [\d:]+ \((\d+)\)", p.read_text()))
     est = json.loads((REPO_ROOT / "eval/time_estimate.json").read_text())
-    return {"ai_calls_real_run": tot(grp(lambda x: not x.startswith("sva_retry_selftest"))),
+    summ = R / "run_summary.json"
+    pipe = None
+    if summ.exists():
+        d = json.loads(summ.read_text())
+        pipe = {"total_seconds": d["total_seconds"], "seconds_by_kind": d["seconds_by_kind"], "refresh_ai": d["refresh_ai"],
+                "note": "from the last completed `python -m atlas run` (this scoring step runs inside that run, so it reads the run BEFORE it)"}
+    return {"pipeline_last_run": pipe, "ai_calls_real_run": tot(grp(lambda x: not x.startswith("sva_retry_selftest"))),
             "ai_calls_selftest": tot(grp(lambda x: x.startswith("sva_retry_selftest"))),
             "solver_seconds_last_proof_run_logged": solver,
             "manual_trace_hours_ESTIMATE": est["manual_trace_hours"], "janvi_review_hours_ESTIMATE": est["janvi_review_hours"],
@@ -127,7 +133,15 @@ def render(s):
            f"- **Measured** AI time in the real run: {t['ai_calls_real_run']['calls']} calls, {t['ai_calls_real_run']['seconds']} s (about {t['ai_calls_real_run']['seconds'] / 60:.1f} min), cost ${t['ai_calls_real_run']['cost_usd']}.",
            f"- Retry-loop self-tests (not part of a run): {t['ai_calls_selftest']['calls']} calls, {t['ai_calls_selftest']['seconds']} s.",
            "- **Measured** solver time: " + ("every saved sby run logged 0 whole seconds, so each finished in under 1 s." if t["solver_seconds_last_proof_run_logged"] == 0 else f"{t['solver_seconds_last_proof_run_logged']} s in total (sum of whole seconds in the saved sby logs)."),
-           "- Deterministic steps (parsing, graph, evidence, gaps) are timed in the one-command run (step T)."]
+           ]
+    pl = t["pipeline_last_run"]
+    if pl:
+        k = pl["seconds_by_kind"]
+        out.append(f"- **Measured** one-command run (`python -m atlas run`, AI steps {'re-run' if pl['refresh_ai'] else 'reused from saved outputs'}): "
+                   f"{pl['total_seconds']:.0f} s in total. Deterministic steps {k.get('det', 0):.1f} s, formal (mutation check plus all proofs) {k.get('formal', 0):.1f} s. "
+                   "(Read from the previous run's summary; see run_summary.json.)")
+    else:
+        out.append("- One-command run timing: not available yet (run `python -m atlas run --ip rv_timer`).")
     if t["estimates_provided"]:
         out += [f"- **ESTIMATE (yours, not measured):** manual trace of rv_timer by hand ~{t['manual_trace_hours_ESTIMATE']} h; your review time ~{t['janvi_review_hours_ESTIMATE']} h."]
     else:

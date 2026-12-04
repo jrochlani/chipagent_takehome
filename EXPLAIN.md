@@ -731,3 +731,29 @@ bad layout (everything squeezed into a strip, fixed with explicit positions), th
 testpoints), R41 (the proven G20), and R06 (no testpoint, false alarm). **Limit:** I did not test it by hand in an interactive
 browser, only through headless screenshots opened at `#R21`, `#R41` and `#R06`; the 14 testpoints, 13 tests and 35 signals shown are
 only those that some AI link reaches.
+
+## Step T: one-command run
+
+`python -m atlas run --ip rv_timer` runs steps C through S in order. Each stage runs in its own process, is timed, and its
+output is saved under `results/rv_timer/run_logs/`; a summary goes to `run_summary.json`. Options: `--dry-run` (list
+stages), `--skip-view`, `--refresh-ai`. Only `--ip rv_timer` is supported (the parsers read `hw/ip/rv_timer`).
+
+**Three kinds of stage:**
+- **Deterministic** stages always re-run from the source files.
+- **AI stages (I, J, N) reuse their saved outputs by default.** A fresh AI run produces different rules and so different
+  gap numbers (G01, G02...), which would no longer match your review sheet. `--refresh-ai` re-runs them (about 16 calls,
+  about 7 minutes), and you must then redo H and M by hand.
+- **Your steps (H, M) read your CSV files.** If a file is missing, the run writes the blank template and stops; if it is
+  incomplete or no longer matches the gaps, it stops and prints the exact problem. Exit code 2 means "waiting for you";
+  1 means a stage failed; 0 means everything ran.
+
+**What I checked:**
+- The full run finished in **about 22 seconds** with exit code 0 (about 21 s of that is the mutation check and the proofs).
+- It **reproduced the committed results**: `evidence.json` had identical content (only key order differed, left over from
+  my step-K refactor), and the only other changes were timestamps inside the SymbiYosys logs.
+- The gates work: with a blank verdict it stopped at M with the exact problem; with the review sheet deleted it wrote
+  a blank template and stopped with exit code 2. Your sheet was restored byte-for-byte afterward.
+
+**Limits:** the 22 seconds does not include AI time (the AI steps were reused). The measured AI time for those steps is
+in the score report (16 calls, about 6.7 minutes). A `--refresh-ai` run was **not** tested end to end here, because it would
+replace your rules and gap numbers.
