@@ -517,3 +517,11 @@ judge are exactly the rules with no `realized_by`.
 - **7 rules have no RTL signal from the AI**, so kind 3 is not judged for them. A missing label is not a pass.
 - The sense in which "no formal assertion observes any rule" is the real finding: all current checking is in the UVM
   scoreboard and coverage.
+
+## Step M: your gap review (human gate, sheet prepared)
+
+I built only the blank sheet; the verdicts are yours. `eval/gap_review.csv` has one row per candidate gap (25),
+with the rule quote, what is missing, and what was searched. Fill two columns per row:
+`verdict` = `real`, `false_alarm` or `unsure`, and `reason` = one line. Only `real` gaps go on to step N.
+`python -m eval.make_gap_review --check` validates your marks and counts them. The generator refuses to
+overwrite a started sheet (use `--force` to recreate it).
