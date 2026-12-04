@@ -1,0 +1,503 @@
+{
+ "name": "rtl_interrupt_clear_change",
+ "files": [
+  {
+   "path": "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv",
+   "kind": "rtl",
+   "changed_lines": "82",
+   "in_graph": true,
+   "new_file": false,
+   "base_lines_checked": 7,
+   "base_lines_mismatched": 0
+  }
+ ],
+ "rules": {
+  "rule:R38": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to rv_timer.hw2reg.intr_state0.de (rv_timer.sv:82-82) changed",
+    "signal rv_timer.hw2reg.intr_state0.de: drives wiring on changed line 82"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to rv_timer.hw2reg.intr_state0.de (rv_timer.sv:82-82) changed",
+    "signal rv_timer.hw2reg.intr_state0.de: drives wiring on changed line 82",
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "When mtime passes the comparison value, the interrupt is raised and its source is indicated in the corresponding bit of the interrupt status register.",
+   "proofs": []
+  },
+  "rule:R36": {
+   "tier": 1,
+   "why": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82"
+   ],
+   "why_all": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82",
+    "realized by signal rv_timer.mtimecmp_update in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "After software modifies mtime, it must write mtimecmp afterwards to clear any pending interrupt condition.",
+   "proofs": []
+  },
+  "rule:R45": {
+   "tier": 1,
+   "why": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82"
+   ],
+   "why_all": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82",
+    "realized by signal rv_timer.mtimecmp_update in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Updating the memory-mapped mtimecmp registers clears the timer interrupt.",
+   "proofs": [
+    "G22"
+   ]
+  },
+  "rule:R46": {
+   "tier": 1,
+   "why": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82"
+   ],
+   "why_all": [
+    "signal rv_timer.mtimecmp_update: drives wiring on changed line 82",
+    "realized by signal rv_timer.mtimecmp_update in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "A write to either COMPARE_LOWER0_0 or COMPARE_UPPER0_0 can clear the timer interrupt source.",
+   "proofs": [
+    "G23"
+   ]
+  },
+  "rule:R02": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.active in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.active in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Software can enable the timer by writing the CTRL CSR.",
+   "proofs": []
+  },
+  "rule:R03": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.active in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.active in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Software can disable the timer by writing the CTRL CSR.",
+   "proofs": []
+  },
+  "rule:R09": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.alert_tx_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.alerts in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.tl_i in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.alert_tx_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.alerts in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.tl_i in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The block implements an end-to-end bus integrity scheme as a security countermeasure.",
+   "proofs": []
+  },
+  "rule:R21": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_out in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_out in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer raises an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "proofs": [
+    "X01"
+   ]
+  },
+  "rule:R27": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_out in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_en in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_state_q in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_out in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_en in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_state_q in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer has its own separate interrupt, and each hart has its own set of interrupt enable and interrupt state registers.",
+   "proofs": []
+  },
+  "rule:R04": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer raises an interrupt when the counter register value matches the compare register value.",
+   "proofs": []
+  },
+  "rule:R13": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The implementation connects only one timer for one hart, even though the number of timers and harts is configurable.",
+   "proofs": []
+  },
+  "rule:R15": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer generates an interrupt when its counter value is equal to or greater than the programmed compare value.",
+   "proofs": []
+  },
+  "rule:R26": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_expired_hart0_timer0_o in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "This version of the timer IP is configured with exactly one hart and one timer per hart.",
+   "proofs": []
+  },
+  "rule:R43": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_set in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer generates an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "proofs": []
+  },
+  "rule:R44": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.intr_timer_state_d in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_state_q in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.intr_timer_state_d in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.intr_timer_state_q in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Writing 1 to the interrupt status register clears the timer interrupt.",
+   "proofs": []
+  },
+  "rule:R01": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The RV_TIMER block is integrated with the RISC-V CSRs mtime and mtimecmp.",
+   "proofs": []
+  },
+  "rule:R06": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer counter is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R10": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer counter is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R17": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer provides memory-mapped registers equivalent to the RISC-V mtime and mtimecmp registers.",
+   "proofs": []
+  },
+  "rule:R20": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The comparator compares the full 64-bit mtime value against the full 64-bit mtimecmp value.",
+   "proofs": []
+  },
+  "rule:R33": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer value registers and the compare registers are each 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R24": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.tick in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it",
+    "realized by signal rv_timer.tick in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each hart has its own tick generator and counter, so the number of prescalers, steps and mtime registers equals the number of harts.",
+   "proofs": []
+  },
+  "rule:R08": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer compare register is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R25": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each hart may have multiple sets of mtimecmp registers, comparator logic and expire interrupt signals.",
+   "proofs": []
+  },
+  "rule:R05": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The tick period of the timer is configurable.",
+   "proofs": []
+  },
+  "rule:R11": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer prescaler is 12 bits wide.",
+   "proofs": []
+  },
+  "rule:R18": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The tick generator produces a tick each time its internal counter reaches the value programmed in CFG0.prescaler.",
+   "proofs": []
+  },
+  "rule:R28": {
+   "tier": 3,
+   "why": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal rv_timer.prescaler in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The prescale field of the hart configuration register occupies bits 11:0.",
+   "proofs": []
+  }
+ },
+ "testpoints": {},
+ "tests": {},
+ "sequences": {},
+ "signals": {
+  "signal:rv_timer.intr_timer_state_de": "drives wiring on changed line 82",
+  "signal:rv_timer.hw2reg.intr_state0.de": "drives wiring on changed line 82",
+  "signal:rv_timer.mtimecmp_update": "drives wiring on changed line 82"
+ },
+ "relink": [
+  {
+   "rule": "R38",
+   "type": "realized_by",
+   "to": "signal:rv_timer.hw2reg.intr_state0.de",
+   "evidence": "rv_timer.sv:82-82",
+   "confidence": 0.6
+  }
+ ],
+ "proofs": {
+  "G02": {
+   "gap": "G02",
+   "rule": "R07",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G17": {
+   "gap": "G17",
+   "rule": "R37",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G18": {
+   "gap": "G18",
+   "rule": "R39",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G19": {
+   "gap": "G19",
+   "rule": "R40",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G20": {
+   "gap": "G20",
+   "rule": "R41",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G22": {
+   "gap": "G22",
+   "rule": "R45",
+   "target": "rv_timer",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv"
+   ],
+   "cites_changed_line": true,
+   "rerun": true
+  },
+  "G23": {
+   "gap": "G23",
+   "rule": "R46",
+   "target": "rv_timer",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/rv_timer.sv"
+   ],
+   "cites_changed_line": true,
+   "rerun": true
+  },
+  "X01": {
+   "gap": "X01",
+   "rule": "R21",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  }
+ },
+ "other": [],
+ "notes": [
+  "Some AI rules or links cite changed lines. Their quotes can no longer be trusted until re-checked. A fresh AI run does that (`python -m atlas run --ip rv_timer --refresh-ai`) but it renumbers rules and gaps, so you would have to redo your labels and gap review."
+ ],
+ "commands": [
+  [
+   "formal proofs",
+   "python -m atlas.formal.prove --only=G22,G23"
+  ],
+  [
+   "lint",
+   "python -m atlas.lint.run_lint"
+  ],
+  [
+   "graph, evidence, gaps",
+   "python -m atlas run --ip rv_timer      (saved AI outputs are reused; steps H and M re-check your sheets)"
+  ]
+ ],
+ "title": "A one-line change in rv_timer.sv: a compare write no longer enables the interrupt-state write"
+}

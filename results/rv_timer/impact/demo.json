@@ -1,0 +1,106 @@
+[
+ {
+  "name": "rtl_compare_change",
+  "title": "A one-character change in timer_core.sv: the interrupt compare `>=` becomes `>`",
+  "rules_direct": [
+   "rule:R02",
+   "rule:R03",
+   "rule:R04",
+   "rule:R08",
+   "rule:R15",
+   "rule:R20",
+   "rule:R21",
+   "rule:R25",
+   "rule:R37",
+   "rule:R40",
+   "rule:R41",
+   "rule:R43"
+  ],
+  "rules_across_port": [
+   "rule:R01",
+   "rule:R06",
+   "rule:R10",
+   "rule:R13",
+   "rule:R17",
+   "rule:R33",
+   "rule:R38"
+  ],
+  "rules_same_file_only": [
+   "rule:R05",
+   "rule:R07",
+   "rule:R11",
+   "rule:R12",
+   "rule:R14",
+   "rule:R18",
+   "rule:R19",
+   "rule:R29",
+   "rule:R39"
+  ],
+  "tests": [],
+  "proofs_to_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ]
+ },
+ {
+  "name": "rtl_interrupt_clear_change",
+  "title": "A one-line change in rv_timer.sv: a compare write no longer enables the interrupt-state write",
+  "rules_direct": [
+   "rule:R36",
+   "rule:R38",
+   "rule:R45",
+   "rule:R46"
+  ],
+  "rules_across_port": [],
+  "rules_same_file_only": [
+   "rule:R01",
+   "rule:R02",
+   "rule:R03",
+   "rule:R04",
+   "rule:R05",
+   "rule:R06",
+   "rule:R08",
+   "rule:R09",
+   "rule:R10",
+   "rule:R11",
+   "rule:R13",
+   "rule:R15",
+   "rule:R17",
+   "rule:R18",
+   "rule:R20",
+   "rule:R21",
+   "rule:R24",
+   "rule:R25",
+   "rule:R26",
+   "rule:R27",
+   "rule:R28",
+   "rule:R33",
+   "rule:R43",
+   "rule:R44"
+  ],
+  "tests": [],
+  "proofs_to_rerun": [
+   "G22",
+   "G23"
+  ]
+ },
+ {
+  "name": "testplan_text_change",
+  "title": "A wording change inside one testpoint of the testplan (no RTL change at all)",
+  "rules_direct": [
+   "rule:R15"
+  ],
+  "rules_across_port": [],
+  "rules_same_file_only": [],
+  "tests": [
+   "test:rv_timer_min"
+  ],
+  "proofs_to_rerun": []
+ }
+]

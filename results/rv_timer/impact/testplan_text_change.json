@@ -1,0 +1,114 @@
+{
+ "name": "testplan_text_change",
+ "files": [
+  {
+   "path": "opentitan/hw/ip/rv_timer/data/rv_timer_testplan.hjson",
+   "kind": "testplan",
+   "changed_lines": "64",
+   "in_graph": true,
+   "new_file": false,
+   "base_lines_checked": 7,
+   "base_lines_mismatched": 0
+  }
+ ],
+ "rules": {
+  "rule:R15": {
+   "tier": 1,
+   "why": [
+    "checked by testpoint min_value (AI link, confidence 0.5)"
+   ],
+   "why_all": [
+    "checked by testpoint min_value (AI link, confidence 0.5)"
+   ],
+   "gaps": [],
+   "text": "Each timer generates an interrupt when its counter value is equal to or greater than the programmed compare value.",
+   "proofs": []
+  }
+ },
+ "testpoints": {
+  "testpoint:min_value": "lines 64 fall inside this entry (64-73)"
+ },
+ "tests": {
+  "test:rv_timer_min": "planned by testpoint min_value: lines 64 fall inside this entry (64-73)"
+ },
+ "sequences": {},
+ "signals": {},
+ "relink": [],
+ "proofs": {
+  "G02": {
+   "gap": "G02",
+   "rule": "R07",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G17": {
+   "gap": "G17",
+   "rule": "R37",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G18": {
+   "gap": "G18",
+   "rule": "R39",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G19": {
+   "gap": "G19",
+   "rule": "R40",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G20": {
+   "gap": "G20",
+   "rule": "R41",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G22": {
+   "gap": "G22",
+   "rule": "R45",
+   "target": "rv_timer",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "G23": {
+   "gap": "G23",
+   "rule": "R46",
+   "target": "rv_timer",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  },
+  "X01": {
+   "gap": "X01",
+   "rule": "R21",
+   "target": "timer_core",
+   "files": [],
+   "cites_changed_line": false,
+   "rerun": false
+  }
+ },
+ "other": [],
+ "notes": [
+  "No formal proof needs re-running: a proof depends only on the RTL files its harness compiles and its own harness file, and none of those changed."
+ ],
+ "commands": [
+  [
+   "graph, evidence, gaps",
+   "python -m atlas run --ip rv_timer      (saved AI outputs are reused; steps H and M re-check your sheets)"
+  ]
+ ],
+ "title": "A wording change inside one testpoint of the testplan (no RTL change at all)"
+}

@@ -48,6 +48,7 @@ STAGES = [
     ("O", "formal: prove and cover every property (AI retry loop if needed)", "formal", ["atlas.formal.prove"], None),
     ("O", "formal: before/after mutation comparison", "det", ["atlas.formal.compare"], None),
     ("sim", "directed simulation of timer_core.sv (Icarus + Verilator cross-check)", "sim", ["atlas.sim.run_sim"], None),
+    ("impact", "change-impact tracer: demo diffs and self-test against the planted bugs", "det", ["atlas.impact", "--demo", "--selftest"], None),
     ("P", "AI failure taxonomy", "det", ["eval.failures"], None),
     ("Q", "scoring", "det", ["eval.score"], None),
     ("R", "results report", "det", ["eval.report"], None),

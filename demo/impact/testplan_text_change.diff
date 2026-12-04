@@ -1,0 +1,13 @@
+diff --git a/hw/ip/rv_timer/data/rv_timer_testplan.hjson b/hw/ip/rv_timer/data/rv_timer_testplan.hjson
+index bcedaac..4edb52b 100644
+--- a/hw/ip/rv_timer/data/rv_timer_testplan.hjson
++++ b/hw/ip/rv_timer/data/rv_timer_testplan.hjson
+@@ -61,7 +61,7 @@
+       tests: ["rv_timer_cfg_update_on_fly"]
+     }
+     {
+-      name: min_value
++      name: min_value_zero
+       desc: '''This test configures the prescaler and mtime to 0.
+             The step is randomised between 0 and 1 to allow the counter to increase sometimes.
+             The register timecmp is randomised to be set up to 5, so some seeds trigger an interrupt directly on configuration if timecmp=0.

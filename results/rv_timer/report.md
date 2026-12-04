@@ -23,7 +23,7 @@ tries to close them with formal proofs. This report covers one IP (`hw/ip/rv_tim
 | Gaps worth formal follow-up | 7/25 (28%) | real or unsure |
 | Closure rate on gaps sent to formal | 7/7 (100%) | proven; 0 refuted, 0 vacuous, 0 gave up |
 | Evidence checker | 30 evidenced, 0 unevidenced, 10 unchecked | a weak filter here (every sequence shares helpers that touch the registers) |
-| One-command run (saved AI outputs reused) | 23 s | measured; of which formal 21 s |
+| One-command run (saved AI outputs reused) | 44 s | measured; of which formal 22 s |
 | AI calls (real run) | 16 calls, 6.7 min, $1.95 | measured |
 
 **Time comparison with a manual trace: not provided.** The manual-trace and review-time estimates are yours to give (`eval/time_estimate.json`); none is assumed here.
@@ -103,7 +103,20 @@ A static check of the code, not of behavior. Run with `-Wall` and nothing suppre
 - **Can the checks fail?** Run on the 6 planted `timer_core` bugs, the simulation catches 5 of 6 and misses **low32_compare**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can.
 - Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.
 
-## 9. Known limitations
+## 9. Change-impact tracer
+
+Given a git diff, the graph says which rules, testpoints, tests and sequences it touches and which proofs to re-run (`python -m atlas.impact --diff change.diff`; details in `results/rv_timer/impact/`).
+
+| Example change | Rules directly affected | Tests | Proofs to re-run |
+|---|---|---|---|
+| A one-character change in timer_core.sv: the interrupt compare `>=` becomes `>` | 12 | 0 | 8 of 8: G02, G17, G18, G19, G20, G22, G23, X01 |
+| A one-line change in rv_timer.sv: a compare write no longer enables the interrupt-state write | 4 | 0 | 2 of 8: G22, G23 |
+| A wording change inside one testpoint of the testplan (no RTL change at all) | 1 | 1 | 0 of 8 (none: no RTL changed) |
+
+- **Checked against reality:** for each of the 9 planted bugs, the proofs that really failed were all on the tracer's re-run list (none missed). A cheaper rule, re-running only proofs that quote a changed line, would have missed 3.
+- The proof list is exact (a proof reads only the files in its harness). The rule list rests on graph links, part of them AI-made, so it can miss rules; downstream data flow through assignments is not traced.
+
+## 10. Known limitations
 
 - **UVM tests were not run.** They need a commercial simulator. The evidence checker only searches the test code for the registers a rule is about; it never shows that a test checks the behavior.
 - **Formal coverage is narrow.** Properties are on `timer_core.sv` (6 of 8; `mtime` and `mtimecmp` are free inputs there, so they do not show that `rv_timer` loads `mtime_d` into the register) and on the interrupt-clear path of the real `rv_timer.sv` (2 of 8: G22, G23, checking the register one cycle after a write, not the output pin).

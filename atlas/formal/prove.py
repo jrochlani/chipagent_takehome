@@ -205,15 +205,28 @@ def rules_by_id():
     return {r["id"]: r for r in json.loads((REPO_ROOT / "results/rv_timer/rules.json").read_text())["rules"]}
 
 
-def run_all():
+def run_all(only=None):
+    """Prove every property, or only the gaps in `only` (used after a change: see `python -m atlas.impact`).
+    With `only`, the other gaps' saved results are kept as they were and just those entries are replaced."""
     from atlas.formal.props import load_properties
     rules = rules_by_id()
+    props = load_properties()
+    if only:
+        unknown = sorted(set(only) - {a["gap_id"] for a in props})
+        if unknown:
+            raise SystemExit(f"unknown gap id(s): {unknown}")
     out = []
-    for a in load_properties():
+    for a in props:
+        if only and a["gap_id"] not in only:
+            continue
         print(f"  {a['gap_id']} ({a['target']}, depth {a['depth']})")
         gap_art = PROOFS / a["gap_id"]
         shutil.rmtree(gap_art, ignore_errors=True)
         out.append(run_loop(a, rules[a["rule_id"]], REPO_ROOT / a["dir"], gap_art))
+    if only:
+        old = json.loads((PROOFS / "proofs.json").read_text())["results"]
+        fresh = {o["gap_id"]: o for o in out}
+        out = [fresh.get(o["gap_id"], o) for o in old]
     res = {"meta": {"tool": "SymbiYosys (smtbmc, k-induction + cover)", "max_retries": MAX_RETRIES,
                     "verdicts": {v: sum(o["verdict"] == v for o in out) for v in
                                  ("proven", "refuted_with_counterexample", "vacuous", "gave_up")},
@@ -309,7 +322,11 @@ def main(argv):
         for r in selftest():
             print(f"{r['case']}: verdict {r['verdict']} after {len(r['attempts'])} attempt(s); flags: {r['review_flags']}")
         return
-    res = run_all()
+    only = None
+    for x in argv:
+        if x.startswith("--only="):
+            only = [g.strip() for g in x.split("=", 1)[1].split(",") if g.strip()]
+    res = run_all(only)
     mpath = PROOFS / "mutation.json"
     mutation = json.loads(mpath.read_text()) if mpath.exists() else None
     (REPO_ROOT / "results/rv_timer/proofs.md").write_text(render_md(res, mutation))

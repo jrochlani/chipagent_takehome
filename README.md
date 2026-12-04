@@ -44,6 +44,7 @@ speaks, and a human behind every judgment.
 | O | Prove each property, retry with the counterexample up to 3 times, mutation-test them | solver; AI only to diagnose a failure |
 | P–R | Failure taxonomy, scoring, results report | no |
 | S | Clickable graph of rules, tests, signals | no |
+| impact | Change-impact tracer: a git diff in, affected rules/tests and the proofs to re-run out; demo diffs and a self-test against the planted bugs | no |
 | lint | Verilator `--lint-only -Wall` on `timer_core.sv` and every generated harness | no |
 | sim | Directed simulation of `timer_core.sv` (Icarus, cross-checked with Verilator): wrap, skipped target, fire-at-once, equal-fires; self-checking, with VCD and waveform pictures | no |
 
@@ -73,13 +74,25 @@ python -m atlas run --ip rv_timer
 
 I tested this in a fresh `git clone` of this repo (with `opentitan/` and `tools/` linked in): it ran all stages in about 23 seconds and reproduced the committed results. That run reuses the saved AI outputs; a `--refresh-ai` run was not tested.
 
-That runs steps C to S plus the extra checks (lint and the directed simulation; the change-impact tracer is run on demand), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
+That runs steps C to S plus the extra checks (lint, the directed simulation, and the change-impact demo and self-test), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
 `graph.html` and `run_summary.json`. Options: `--dry-run` (list the stages), `--skip-view`, `--refresh-ai`.
 
 - The **AI steps (I, J, N) reuse their saved outputs by default.** A fresh AI run produces different rules and so different gap
   numbers, which would no longer match your review sheet. `--refresh-ai` re-runs them (about 16 AI calls, about 7 minutes) and you must then redo H and M by hand.
 - Steps **H and M need you.** The run reads `eval/labels.csv` and `eval/gap_review.csv` and stops (exit code 2) with the exact problem if a file is missing or incomplete.
 - Open `results/rv_timer/graph.html` in a browser and pick a rule; `graph.html#R21` opens straight to one.
+
+## Change impact: what does this diff touch?
+
+```
+python -m atlas.impact --diff change.diff       # or --worktree (uncommitted changes in opentitan/), --rev A..B, or "-" for stdin
+python -m atlas.formal.prove --only=G22,G23      # re-run only the proofs it tells you to
+```
+
+The tracer maps each changed line to graph entries (signals and wiring in RTL; testpoints, tests and sequences in testplans and DV files; the quoted evidence of AI links),
+then lists the rules, testpoints, tests and sequences affected, the AI links whose quotes now sit on changed lines, and the formal proofs to re-run.
+The proof list is exact: a proof reads only the RTL files its harness compiles, so it must be re-run if and only if one of those changed (a testplan-only change needs none).
+The rule list can miss rules (part of the links are AI-made) and downstream data flow through assignments is not traced. Demo: `results/rv_timer/impact/demo.md`; the three example diffs are in `demo/impact/`.
 
 ## Results on rv_timer (details in [results/rv_timer/report.md](results/rv_timer/report.md))
 
@@ -89,6 +102,7 @@ That runs steps C to S plus the extra checks (lint and the directed simulation; 
 - The properties catch planted bugs: **9 of 9** (8 of 9 before two weaknesses were fixed; the mutants are mine).
 - Link precision against your labels 8/8, recall 8/28 on 36 labeled rows (a lenient bound is 26/28; see the report for why).
 - A short directed simulation of `timer_core.sv` passes 19 of 19 checks on two simulators (Icarus, Verilator) and catches 5 of the 6 planted `timer_core` bugs; it complements the proofs and is not the UVM testbench. Lint: 0 warnings on `timer_core.sv`.
+- **Change-impact tracer:** on the 9 planted bugs, every proof that really failed was on its re-run list (none missed); re-running only proofs that quote a changed line would have missed 3. The rule list is a lower bound.
 - Time: 16 AI calls, about 7 minutes. Your manual-trace estimate is not provided, so no time comparison is claimed.
 
 ## Known failure modes
@@ -109,7 +123,7 @@ Full list with evidence in [results/rv_timer/failures.md](results/rv_timer/failu
 - **More IPs.** The parsers are OpenTitan-conventional (hjson registers and testplans, `dvsim` sim configs), so other OpenTitan IPs need path configuration, not new parsers.
   The main work is a better rule filter so advice and limitations are not flagged.
 - **Nightly runs.** Re-run on every merge and report only gaps that are new or closed. The saved-output and logging design already makes a run reproducible.
-- **Change-impact tracing from git diffs.** Given a diff to RTL or a testplan, walk the graph to the rules, tests and proofs it touches, and re-run only those.
+- **Change-impact tracing in CI.** A first version exists (`python -m atlas.impact`). Next: run it on every pull request, pick proofs by cone of influence instead of by file (today it re-runs every proof that compiles the changed file), and trace data flow through assignments.
 - **Use the properties.** Move the proven properties into `fpv/` so the repo's own formal flow keeps them.
 - **Better evidence.** Replace name matching with a simulation or coverage report where a simulator is available.
 
@@ -123,6 +137,7 @@ Full list with evidence in [results/rv_timer/failures.md](results/rv_timer/failu
 | `atlas/evidence/` | deterministic evidence checker |
 | `atlas/gaps/` | gap hunter |
 | `atlas/lint/` | Verilator lint runner |
+| `atlas/impact.py`, `demo/impact/` | change-impact tracer and its three example diffs |
 | `atlas/sim/`, `sim/rv_timer/` | directed simulation runner and its SystemVerilog testbench |
 | `atlas/formal/` | harness template, SymbiYosys runner, retry loop, mutation check |
 | `prompts/` | every AI prompt as a versioned file |

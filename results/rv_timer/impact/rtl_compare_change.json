@@ -1,0 +1,644 @@
+{
+ "name": "rtl_compare_change",
+ "files": [
+  {
+   "path": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+   "kind": "rtl",
+   "changed_lines": "45",
+   "in_graph": true,
+   "new_file": false,
+   "base_lines_checked": 7,
+   "base_lines_mismatched": 0
+  }
+ ],
+ "rules": {
+  "rule:R04": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer raises an interrupt when the counter register value matches the compare register value.",
+   "proofs": []
+  },
+  "rule:R15": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer generates an interrupt when its counter value is equal to or greater than the programmed compare value.",
+   "proofs": []
+  },
+  "rule:R20": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.mtime (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtimecmp (timer_core.sv:45-45) changed",
+    "signal timer_core.mtime: drives wiring on changed line 45",
+    "signal timer_core.mtimecmp: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.mtime (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtimecmp (timer_core.sv:45-45) changed",
+    "signal timer_core.mtime: drives wiring on changed line 45",
+    "signal timer_core.mtimecmp: drives wiring on changed line 45",
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed",
+    "realized by signal timer_core.mtime in a changed file, but no changed line touches it",
+    "realized by signal timer_core.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The comparator compares the full 64-bit mtime value against the full 64-bit mtimecmp value.",
+   "proofs": []
+  },
+  "rule:R21": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer raises an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "proofs": [
+    "X01"
+   ]
+  },
+  "rule:R25": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each hart may have multiple sets of mtimecmp registers, comparator logic and expire interrupt signals.",
+   "proofs": []
+  },
+  "rule:R37": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtime (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtimecmp (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal timer_core.mtime: drives wiring on changed line 45",
+    "signal timer_core.mtimecmp: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtime (timer_core.sv:45-45) changed",
+    "the quote for its realized_by link to timer_core.mtimecmp (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal timer_core.mtime: drives wiring on changed line 45",
+    "signal timer_core.mtimecmp: drives wiring on changed line 45",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it",
+    "realized by signal timer_core.mtime in a changed file, but no changed line touches it",
+    "realized by signal timer_core.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The comparison between mtime and mtimecmp is unsigned.",
+   "proofs": [
+    "G17"
+   ]
+  },
+  "rule:R40": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it",
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "With a step value above 1, a single tick can carry mtime from below mtimecmp past the end of the 64-bit range, skipping the comparison value so that no interrupt is raised.",
+   "proofs": [
+    "G19"
+   ]
+  },
+  "rule:R41": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "If mtimecmp is set to a value smaller than the current mtime, an interrupt is signaled immediately.",
+   "proofs": [
+    "G20"
+   ]
+  },
+  "rule:R43": {
+   "tier": 1,
+   "why": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "the quote for its realized_by link to timer_core.intr (timer_core.sv:45-45) changed",
+    "signal timer_core.intr: drives wiring on changed line 45",
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed",
+    "realized by signal timer_core.intr in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer generates an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "proofs": []
+  },
+  "rule:R02": {
+   "tier": 1,
+   "why": [
+    "signal timer_core.active: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "signal timer_core.active: drives wiring on changed line 45",
+    "signal rv_timer.active: connected to timer_core.active (same net), which changed",
+    "realized by signal timer_core.active in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Software can enable the timer by writing the CTRL CSR.",
+   "proofs": []
+  },
+  "rule:R03": {
+   "tier": 1,
+   "why": [
+    "signal timer_core.active: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "signal timer_core.active: drives wiring on changed line 45",
+    "signal rv_timer.active: connected to timer_core.active (same net), which changed",
+    "realized by signal timer_core.active in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Software can disable the timer by writing the CTRL CSR.",
+   "proofs": []
+  },
+  "rule:R08": {
+   "tier": 1,
+   "why": [
+    "signal timer_core.mtimecmp: drives wiring on changed line 45"
+   ],
+   "why_all": [
+    "signal timer_core.mtimecmp: drives wiring on changed line 45",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed",
+    "realized by signal timer_core.mtimecmp in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer compare register is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R38": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.intr_timer_set: connected to timer_core.intr (same net), which changed"
+   ],
+   "gaps": [],
+   "text": "When mtime passes the comparison value, the interrupt is raised and its source is indicated in the corresponding bit of the interrupt status register.",
+   "proofs": []
+  },
+  "rule:R01": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "gaps": [],
+   "text": "The RV_TIMER block is integrated with the RISC-V CSRs mtime and mtimecmp.",
+   "proofs": []
+  },
+  "rule:R06": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer counter is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R10": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer counter is 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R17": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "gaps": [],
+   "text": "The timer provides memory-mapped registers equivalent to the RISC-V mtime and mtimecmp registers.",
+   "proofs": []
+  },
+  "rule:R33": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtime: connected to timer_core.mtime (same net), which changed",
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "gaps": [],
+   "text": "The timer value registers and the compare registers are each 64 bits wide.",
+   "proofs": []
+  },
+  "rule:R13": {
+   "tier": 2,
+   "why": [
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "why_all": [
+    "signal rv_timer.mtimecmp: connected to timer_core.mtimecmp (same net), which changed"
+   ],
+   "gaps": [],
+   "text": "The implementation connects only one timer for one hart, even though the number of timers and harts is configurable.",
+   "proofs": []
+  },
+  "rule:R07": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer counter wraps around when it overflows.",
+   "proofs": [
+    "G02"
+   ]
+  },
+  "rule:R14": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "Each timer counter increments by the step value every time the prescaler times out.",
+   "proofs": []
+  },
+  "rule:R19": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it",
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "On each tick, mtime is incremented by the value programmed in CFG0.step.",
+   "proofs": []
+  },
+  "rule:R39": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.mtime_d in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "On reaching the end of the 64-bit range, mtime wraps to zero and continues to increment.",
+   "proofs": [
+    "G18"
+   ]
+  },
+  "rule:R11": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.prescaler in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.prescaler in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer prescaler is 12 bits wide.",
+   "proofs": []
+  },
+  "rule:R18": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.prescaler in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.prescaler in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The tick generator produces a tick each time its internal counter reaches the value programmed in CFG0.prescaler.",
+   "proofs": []
+  },
+  "rule:R12": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The timer step register is 8 bits wide.",
+   "proofs": []
+  },
+  "rule:R29": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.step in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The step field of the hart configuration register occupies bits 23:16.",
+   "proofs": []
+  },
+  "rule:R05": {
+   "tier": 3,
+   "why": [
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "why_all": [
+    "realized by signal timer_core.tick in a changed file, but no changed line touches it",
+    "realized by signal timer_core.tick_count in a changed file, but no changed line touches it"
+   ],
+   "gaps": [],
+   "text": "The tick period of the timer is configurable.",
+   "proofs": []
+  }
+ },
+ "testpoints": {},
+ "tests": {},
+ "sequences": {},
+ "signals": {
+  "signal:timer_core.active": "drives wiring on changed line 45",
+  "signal:timer_core.intr": "drives wiring on changed line 45",
+  "signal:timer_core.mtime": "drives wiring on changed line 45",
+  "signal:timer_core.mtimecmp": "drives wiring on changed line 45",
+  "signal:rv_timer.active": "connected to timer_core.active (same net), which changed",
+  "signal:rv_timer.intr_timer_set": "connected to timer_core.intr (same net), which changed",
+  "signal:rv_timer.mtime": "connected to timer_core.mtime (same net), which changed",
+  "signal:rv_timer.mtimecmp": "connected to timer_core.mtimecmp (same net), which changed"
+ },
+ "relink": [
+  {
+   "rule": "R04",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.95
+  },
+  {
+   "rule": "R15",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.95
+  },
+  {
+   "rule": "R20",
+   "type": "realized_by",
+   "to": "signal:timer_core.mtime",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.9
+  },
+  {
+   "rule": "R20",
+   "type": "realized_by",
+   "to": "signal:timer_core.mtimecmp",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.9
+  },
+  {
+   "rule": "R21",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.95
+  },
+  {
+   "rule": "R25",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.6
+  },
+  {
+   "rule": "R37",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.8
+  },
+  {
+   "rule": "R37",
+   "type": "realized_by",
+   "to": "signal:timer_core.mtime",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.6
+  },
+  {
+   "rule": "R37",
+   "type": "realized_by",
+   "to": "signal:timer_core.mtimecmp",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.6
+  },
+  {
+   "rule": "R40",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.4
+  },
+  {
+   "rule": "R41",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.7
+  },
+  {
+   "rule": "R43",
+   "type": "realized_by",
+   "to": "signal:timer_core.intr",
+   "evidence": "timer_core.sv:45-45",
+   "confidence": 0.95
+  }
+ ],
+ "proofs": {
+  "G02": {
+   "gap": "G02",
+   "rule": "R07",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": false,
+   "rerun": true
+  },
+  "G17": {
+   "gap": "G17",
+   "rule": "R37",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": true,
+   "rerun": true
+  },
+  "G18": {
+   "gap": "G18",
+   "rule": "R39",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": false,
+   "rerun": true
+  },
+  "G19": {
+   "gap": "G19",
+   "rule": "R40",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": false,
+   "rerun": true
+  },
+  "G20": {
+   "gap": "G20",
+   "rule": "R41",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": true,
+   "rerun": true
+  },
+  "G22": {
+   "gap": "G22",
+   "rule": "R45",
+   "target": "rv_timer",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": false,
+   "rerun": true
+  },
+  "G23": {
+   "gap": "G23",
+   "rule": "R46",
+   "target": "rv_timer",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": false,
+   "rerun": true
+  },
+  "X01": {
+   "gap": "X01",
+   "rule": "R21",
+   "target": "timer_core",
+   "files": [
+    "opentitan/hw/ip/rv_timer/rtl/timer_core.sv"
+   ],
+   "cites_changed_line": true,
+   "rerun": true
+  }
+ },
+ "other": [],
+ "notes": [
+  "Some AI rules or links cite changed lines. Their quotes can no longer be trusted until re-checked. A fresh AI run does that (`python -m atlas run --ip rv_timer --refresh-ai`) but it renumbers rules and gaps, so you would have to redo your labels and gap review."
+ ],
+ "commands": [
+  [
+   "formal proofs",
+   "python -m atlas.formal.prove --only=G02,G17,G18,G19,G20,G22,G23,X01"
+  ],
+  [
+   "lint",
+   "python -m atlas.lint.run_lint"
+  ],
+  [
+   "directed simulation",
+   "python -m atlas.sim.run_sim"
+  ],
+  [
+   "graph, evidence, gaps",
+   "python -m atlas run --ip rv_timer      (saved AI outputs are reused; steps H and M re-check your sheets)"
+  ]
+ ],
+ "title": "A one-character change in timer_core.sv: the interrupt compare `>=` becomes `>`"
+}

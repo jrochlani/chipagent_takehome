@@ -820,3 +820,39 @@ one row so you could not see "before". I added a clock cycle between them and dr
 
 **Limits:** four hand-picked cases, not a regression suite; `timer_core` only (not `rv_timer`'s bus, register or interrupt-latch logic); the samples are one per clock cycle, so they show cycle-level behavior, not combinational glitches.
 The Verilator cross-check adds about 16 seconds (it compiles C++), which is why the full one-command run is now about 43 seconds.
+
+## Extra check 3: change-impact tracer
+
+**The question it answers.** Someone changes a line of RTL or the testplan. What does that touch, and what do we have to re-check?
+`python -m atlas.impact --diff change.diff` (also `--worktree`, `--rev A..B`, or `-` for stdin) reads a git diff and uses the graph to answer.
+
+**How it works.**
+1. It reads the diff on the **old** side, because the graph describes the checkout as it is now. Every removed or replaced line counts as changed; a pure addition counts as touching the lines before and after it.
+   It compares the diff's old lines with the file on disk and warns if they differ (the diff was made against another version).
+2. It maps the changed lines to the graph: RTL signals and wiring edges by line, testpoints, tests and sequences by the extent of their entry, rule source text,
+   and **AI links whose quoted evidence sits on a changed line** (those quotes must be re-checked).
+3. It walks the graph: signal to rules, testpoint to tests and rules, sequence to the tests that run it and the sequences that extend it.
+   Rules come in three tiers: *direct*, *reached across a module port*, and *same file only*.
+4. **Which proofs to re-run is exact, not a guess.** A proof reads only the RTL files its harness compiles plus its own harness file, so it must be re-run if and only if one of those files changed.
+   It prints the command, now possible because `prove.py` got `--only=G22,G23` (it re-proves just those and keeps the others' saved results). It also says whether to re-run lint and the simulation.
+
+**Demo (three small changes, each a real `git diff` made in a throwaway repo; `opentitan/` is never edited; diffs are in `demo/impact/`):**
+- `>=` to `>` in `timer_core.sv`: 12 rules directly affected, 7 more across a module port, **8 of 8 proofs to re-run**, plus lint and the simulation.
+- One line in `rv_timer.sv` (compare write no longer enables the interrupt-state write): 4 rules directly, **only G22 and G23** to re-run (the `timer_core` proofs do not compile `rv_timer.sv`).
+- A wording change inside one testpoint of the testplan: 1 rule, 1 test, **no proof needs re-running**, because no RTL changed.
+
+**Checked against reality, not just by eye.** The mutation check already ran the proofs on each planted bug, so I know which proofs really failed. The self-test gives the tracer each
+bug's real diff and checks that **every proof that really failed is on its re-run list: true for all 9 bugs.** I also compared a cheaper rule (re-run only proofs that quote a changed line):
+it would have missed **3** failing proofs (G19 on the signed-compare bug, which quotes the adder but fails on the compare; G22 and G23 on the lower-only bug, which quote line 82 but depend on line 75).
+That is why the tracer uses file dependence. This test is partly by construction (the rule is "compiles the changed file"); its value is showing the rule is safe and that the cheaper one is not.
+
+**What I fixed or found while testing it:** the graph has no node for the base sequence `rv_timer_base_vseq` (every other sequence extends it), so a change there traced to nothing; it now maps `*_vseq.sv` files by name
+and treats shared DV environment files as affecting every test (a change to the base sequence reaches 9 sequences, 19 tests, 23 testpoints and 23 rules). A replaced line was also counting its neighbours; fixed.
+`--rev HEAD~1` fails with a clear message because the `opentitan/` checkout is a one-commit shallow clone.
+
+**Limits (printed in every report):**
+- The **rule list can miss rules**: part of the rule links are AI-made and their recall on your hand labels is low. The proof list does not have this problem.
+- **Downstream data flow through assignments is not traced** (the graph has no expression-level data flow); a changed signal reaches its own rules and the signal across a module port, not everything computed from it.
+- A file that is not in the graph (for example a shared library module) gets no rules traced; the report says so, so an empty rule list is not read as "no impact".
+- Entry extents run from an entry's first line to the next entry's first line, because the graph stores start lines only.
+- The tracer **re-runs more than it needs**: every proof that compiles the changed file. Choosing proofs by cone of influence is future work.

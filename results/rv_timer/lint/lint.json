@@ -56,7 +56,6 @@
    "top": "timer_core",
    "files": 1,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 0,
    "errors": 0,
    "by_code": {},
@@ -70,7 +69,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 20,
    "errors": 0,
    "by_code": {
@@ -117,7 +115,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 20,
    "errors": 0,
    "by_code": {
@@ -164,7 +161,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 20,
    "errors": 0,
    "by_code": {
@@ -211,7 +207,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 13,
    "errors": 0,
    "by_code": {
@@ -258,7 +253,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 19,
    "errors": 0,
    "by_code": {
@@ -305,7 +299,6 @@
    "top": "atlas_harness",
    "files": 79,
    "exit_code": 0,
-   "seconds": 0.2,
    "warnings_total": 140,
    "errors": 0,
    "by_code": {
@@ -380,7 +373,6 @@
    "top": "atlas_harness",
    "files": 79,
    "exit_code": 0,
-   "seconds": 0.2,
    "warnings_total": 142,
    "errors": 0,
    "by_code": {
@@ -455,7 +447,6 @@
    "top": "atlas_harness",
    "files": 2,
    "exit_code": 0,
-   "seconds": 0.1,
    "warnings_total": 20,
    "errors": 0,
    "by_code": {

@@ -224,6 +224,5 @@
    "formal_caught": true
   }
  ],
- "seconds": 18.7,
  "vcd": "results/rv_timer/sim/tb_timer_core.vcd"
 }

@@ -53,6 +53,22 @@ def extra_sections():
                 + (f" and misses **{', '.join(missed)}**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can." if missed else "."),
                 "- Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.", ""]
         n += 1
+    imp = R / "impact" / "demo.json"
+    st = R / "impact" / "selftest.json"
+    if imp.exists() and st.exists():
+        demos, rows = json.loads(imp.read_text()), json.loads(st.read_text())
+        missed = sum(len(r["missed"]) for r in rows)
+        cheap = sum(len(r["line_only_rule_misses"]) for r in rows)
+        out += [f"## {n}. Change-impact tracer", "",
+                "Given a git diff, the graph says which rules, testpoints, tests and sequences it touches and which proofs to re-run "
+                "(`python -m atlas.impact --diff change.diff`; details in `results/rv_timer/impact/`).", "",
+                "| Example change | Rules directly affected | Tests | Proofs to re-run |", "|---|---|---|---|"]
+        out += [f"| {d['title']} | {len(d['rules_direct'])} | {len(d['tests'])} | {len(d['proofs_to_rerun'])} of 8" + (f": {', '.join(d['proofs_to_rerun'])}" if d["proofs_to_rerun"] else " (none: no RTL changed)") + " |" for d in demos]
+        out += ["", f"- **Checked against reality:** for each of the {len(rows)} planted bugs, the proofs that really failed were all on the tracer's re-run list "
+                + ("(none missed)." if not missed else f"(**{missed} MISSED**).") + f" A cheaper rule, re-running only proofs that quote a changed line, would have missed {cheap}.",
+                "- The proof list is exact (a proof reads only the files in its harness). The rule list rests on graph links, part of them AI-made, so it can miss rules; "
+                "downstream data flow through assignments is not traced.", ""]
+        n += 1
     return out, n
 
 

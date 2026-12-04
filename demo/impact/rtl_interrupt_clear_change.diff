@@ -1,0 +1,13 @@
+diff --git a/hw/ip/rv_timer/rtl/rv_timer.sv b/hw/ip/rv_timer/rtl/rv_timer.sv
+index f1dffa7..a57e19d 100644
+--- a/hw/ip/rv_timer/rtl/rv_timer.sv
++++ b/hw/ip/rv_timer/rtl/rv_timer.sv
+@@ -79,7 +79,7 @@ module rv_timer import rv_timer_reg_pkg::*;
+   assign intr_timer_state_q       = reg2hw.intr_state0[0].q;
+   assign intr_timer_test_q        = reg2hw.intr_test0[0].q;
+   assign intr_timer_test_qe       = reg2hw.intr_test0[0].qe;
+-  assign hw2reg.intr_state0[0].de = intr_timer_state_de | mtimecmp_update[0][0];
++  assign hw2reg.intr_state0[0].de = intr_timer_state_de;
+   assign hw2reg.intr_state0[0].d  = intr_timer_state_d & ~mtimecmp_update[0][0];
+ 
+ 

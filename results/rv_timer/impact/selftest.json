@@ -1,0 +1,287 @@
+[
+ {
+  "mutant": "signed_compare",
+  "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "G17",
+   "G19",
+   "G20"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 12,
+  "line_only_rule_would_rerun": [
+   "G17",
+   "G20",
+   "X01"
+  ],
+  "line_only_rule_misses": [
+   "G19"
+  ]
+ },
+ {
+  "mutant": "low32_compare",
+  "bug": "interrupt compare looks at the low 32 bits only",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "G17",
+   "G20"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 12,
+  "line_only_rule_would_rerun": [
+   "G17",
+   "G20",
+   "X01"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "strict_compare",
+  "bug": "interrupt needs mtime > mtimecmp instead of >=",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "X01"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 12,
+  "line_only_rule_would_rerun": [
+   "G17",
+   "G20",
+   "X01"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "compare_next_value",
+  "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "G17",
+   "G20",
+   "X01"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 12,
+  "line_only_rule_would_rerun": [
+   "G17",
+   "G20",
+   "X01"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "saturating_add",
+  "bug": "counter sticks at all-ones instead of wrapping",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "G02",
+   "G18"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 11,
+  "line_only_rule_would_rerun": [
+   "G02",
+   "G18",
+   "G19"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "wrap_to_zero",
+  "bug": "counter wraps to exactly zero, losing the remainder",
+  "file": "timer_core.sv",
+  "proofs_run_by_mutation_check": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "X01"
+  ],
+  "proofs_that_failed": [
+   "G02",
+   "G18"
+  ],
+  "tracer_rerun": [
+   "G02",
+   "G17",
+   "G18",
+   "G19",
+   "G20",
+   "G22",
+   "G23",
+   "X01"
+  ],
+  "missed": [],
+  "rules_direct": 11,
+  "line_only_rule_would_rerun": [
+   "G02",
+   "G18",
+   "G19"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "update_lower_only",
+  "bug": "only a write to COMPARE_LOWER0_0 counts as updating mtimecmp",
+  "file": "rv_timer.sv",
+  "proofs_run_by_mutation_check": [
+   "G22",
+   "G23"
+  ],
+  "proofs_that_failed": [
+   "G22",
+   "G23"
+  ],
+  "tracer_rerun": [
+   "G22",
+   "G23"
+  ],
+  "missed": [],
+  "rules_direct": 3,
+  "line_only_rule_would_rerun": [],
+  "line_only_rule_misses": [
+   "G22",
+   "G23"
+  ]
+ },
+ {
+  "mutant": "clear_value_dropped",
+  "bug": "a compare write no longer forces the interrupt state to 0",
+  "file": "rv_timer.sv",
+  "proofs_run_by_mutation_check": [
+   "G22",
+   "G23"
+  ],
+  "proofs_that_failed": [
+   "G22",
+   "G23"
+  ],
+  "tracer_rerun": [
+   "G22",
+   "G23"
+  ],
+  "missed": [],
+  "rules_direct": 4,
+  "line_only_rule_would_rerun": [
+   "G22",
+   "G23"
+  ],
+  "line_only_rule_misses": []
+ },
+ {
+  "mutant": "clear_enable_dropped",
+  "bug": "a compare write no longer enables a hardware write to the interrupt state",
+  "file": "rv_timer.sv",
+  "proofs_run_by_mutation_check": [
+   "G22",
+   "G23"
+  ],
+  "proofs_that_failed": [
+   "G22",
+   "G23"
+  ],
+  "tracer_rerun": [
+   "G22",
+   "G23"
+  ],
+  "missed": [],
+  "rules_direct": 4,
+  "line_only_rule_would_rerun": [
+   "G22",
+   "G23"
+  ],
+  "line_only_rule_misses": []
+ }
+]

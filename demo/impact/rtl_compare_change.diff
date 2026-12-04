@@ -1,0 +1,13 @@
+diff --git a/hw/ip/rv_timer/rtl/timer_core.sv b/hw/ip/rv_timer/rtl/timer_core.sv
+index a3b663e..430afc5 100644
+--- a/hw/ip/rv_timer/rtl/timer_core.sv
++++ b/hw/ip/rv_timer/rtl/timer_core.sv
+@@ -42,7 +42,7 @@ module timer_core #(
+ 
+   // interrupt is generated if mtime is greater than or equal to mtimecmp
+   for (genvar t = 0 ; t < N ; t++) begin : gen_intr
+-    assign intr[t] = active & (mtime >= mtimecmp[t]);
++    assign intr[t] = active & (mtime > mtimecmp[t]);
+   end
+ 
+ endmodule : timer_core

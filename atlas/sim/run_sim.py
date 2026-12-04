@@ -20,7 +20,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import time
 from pathlib import Path
 
 from atlas.formal.mutation import MUTANTS
@@ -198,7 +197,6 @@ def svg_to_png(svg_path):
 
 # ---- main ---------------------------------------------------------------------------------------------------
 def run_all(with_verilator=True):
-    t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="atlas_sim_")).resolve()
     try:
@@ -206,14 +204,15 @@ def run_all(with_verilator=True):
         if not real["ok"]:
             raise SystemExit("Icarus failed to build or run the testbench:\n" + real.get("error", real["log"][-600:]))
         (OUT / "sim_log.txt").write_text(real["log"])
-        shutil.copy(real["vcd"], OUT / "tb_timer_core.vcd")
+        # The VCD header holds the run date; drop it so the saved file is identical from run to run.
+        (OUT / "tb_timer_core.vcd").write_text(re.sub(r"\$date\n.*?\n\$end\n", "$date\n   (removed for reproducibility)\n$end\n", Path(real["vcd"]).read_text(), flags=re.S))
         rows = sample_rows(OUT / "tb_timer_core.vcd")
 
         ver = None
         if with_verilator:
             ver = verilator(RTL, tmp / "verilator")
             if ver.get("log"):
-                (OUT / "sim_log_verilator.txt").write_text(ver["log"])
+                (OUT / "sim_log_verilator.txt").write_text("".join(l for l in ver["log"].splitlines(True) if l.startswith(("CHECK", "SUMMARY"))))
         agree = ver is not None and ver["ok"] and [(c["case"], c["name"], c["passed"]) for c in ver["checks"]] == [(c["case"], c["name"], c["passed"]) for c in real["checks"]]
 
         mutants = []
@@ -254,7 +253,7 @@ def run_all(with_verilator=True):
     doc = {"simulator": "Icarus Verilog (main) + Verilator (cross-check)", "testbench": rel(TB), "dut": rel(RTL),
            "checks_total": len(real["checks"]), "checks_passed": sum(c["passed"] for c in real["checks"]),
            "verilator": None if ver is None else {"ok": ver["ok"], "checks": len(ver["checks"]), "agrees_with_icarus": agree},
-           "cases": cases, "mutants": mutants, "seconds": round(time.time() - t0, 1),
+           "cases": cases, "mutants": mutants,
            "vcd": rel(OUT / "tb_timer_core.vcd")}
     (OUT / "sim.json").write_text(json.dumps(doc, indent=1) + "\n")
     (OUT / "sim.md").write_text(render(doc, md_tables))
@@ -298,7 +297,7 @@ def main(argv):
           (f"; Verilator agrees: {doc['verilator']['agrees_with_icarus']}" if doc["verilator"] else ""))
     for m in doc["mutants"]:
         print(f"  planted bug {m['mutant']:20s} simulation={'caught' if m['caught'] else 'NOT caught':10s} formal={m['formal_caught']}")
-    print(f"Saved results/rv_timer/sim/ ({doc['seconds']} s)")
+    print("Saved results/rv_timer/sim/")
     raise SystemExit(0 if doc["checks_passed"] == doc["checks_total"] and (not doc["verilator"] or doc["verilator"]["agrees_with_icarus"]) else 1)
 
 

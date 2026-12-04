@@ -2,14 +2,14 @@
  "ip": "rv_timer",
  "refresh_ai": false,
  "stopped_at": null,
- "total_seconds": 43.0,
+ "total_seconds": 45.3,
  "seconds_by_kind": {
-  "det": 2.3,
+  "det": 3.2,
   "gate": 0.1,
   "ai": 0,
-  "formal": 21.6,
-  "sim": 18.8,
-  "view": 0
+  "formal": 22.0,
+  "sim": 19.6,
+  "view": 0.3
  },
  "stages": [
   {
@@ -103,7 +103,7 @@
    "name": "gap hunter",
    "kind": "det",
    "status": "ok",
-   "seconds": 0.2,
+   "seconds": 0.3,
    "log": "results/rv_timer/run_logs/L_hunter.log"
   },
   {
@@ -134,7 +134,7 @@
    "name": "Verilator lint of timer_core.sv and every harness",
    "kind": "det",
    "status": "ok",
-   "seconds": 1.2,
+   "seconds": 1.0,
    "log": "results/rv_timer/run_logs/lint_run_lint.log"
   },
   {
@@ -142,7 +142,7 @@
    "name": "formal: mutation check on a copy of the RTL",
    "kind": "formal",
    "status": "ok",
-   "seconds": 17.6,
+   "seconds": 17.9,
    "log": "results/rv_timer/run_logs/O_mutation.log"
   },
   {
@@ -150,7 +150,7 @@
    "name": "formal: prove and cover every property (AI retry loop if needed)",
    "kind": "formal",
    "status": "ok",
-   "seconds": 4.0,
+   "seconds": 4.1,
    "log": "results/rv_timer/run_logs/O_prove.log"
   },
   {
@@ -166,15 +166,23 @@
    "name": "directed simulation of timer_core.sv (Icarus + Verilator cross-check)",
    "kind": "sim",
    "status": "ok",
-   "seconds": 18.8,
+   "seconds": 19.6,
    "log": "results/rv_timer/run_logs/sim_run_sim.log"
+  },
+  {
+   "step": "impact",
+   "name": "change-impact tracer: demo diffs and self-test against the planted bugs",
+   "kind": "det",
+   "status": "ok",
+   "seconds": 1.1,
+   "log": "results/rv_timer/run_logs/impact_impact.log"
   },
   {
    "step": "P",
    "name": "AI failure taxonomy",
    "kind": "det",
    "status": "ok",
-   "seconds": 0.1,
+   "seconds": 0.0,
    "log": "results/rv_timer/run_logs/P_failures.log"
   },
   {
@@ -197,8 +205,9 @@
    "step": "S",
    "name": "graph view (HTML)",
    "kind": "view",
-   "status": "skipped",
-   "seconds": 0
+   "status": "ok",
+   "seconds": 0.3,
+   "log": "results/rv_timer/run_logs/S_view.log"
   }
  ]
 }

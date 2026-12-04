@@ -12,7 +12,6 @@ Run it:  python -m atlas.lint.run_lint        (writes results/rv_timer/lint/*.lo
 import json
 import re
 import subprocess
-import time
 from collections import Counter
 
 from atlas.formal import harness as H
@@ -38,7 +37,6 @@ WARN = re.compile(r"^%(Warning|Error)(?:-([A-Z0-9_]+))?: (\S+?):(\d+):(\d+): (.*
 def lint(name, top, files):
     OUT.mkdir(parents=True, exist_ok=True)
     cmd = ["verilator", "--lint-only", "-Wall", "-Wno-fatal", "--top-module", top, f"-I{OPENTITAN / 'hw/ip/prim/rtl'}"] + [str(f) for f in files]
-    t = time.time()
     p = subprocess.run(["bash", "-c", f'source "{ENV}" && ' + " ".join(f'"{c}"' for c in cmd)], capture_output=True, text=True, cwd=REPO_ROOT)
     log = p.stdout + p.stderr
     log = "".join(l for l in log.splitlines(True) if "Walltime" not in l)   # run-to-run timing noise; not a finding
@@ -58,7 +56,7 @@ def lint(name, top, files):
         by_origin[origin] += 1
         by_pair[f"{code or 'ERROR'}|{origin}"] += 1
         samples.setdefault((code or "ERROR", origin), f"{rel(path)}:{ln}: {msg[:110]}")
-    return {"name": name, "top": top, "files": len(files), "exit_code": p.returncode, "seconds": round(time.time() - t, 1),
+    return {"name": name, "top": top, "files": len(files), "exit_code": p.returncode,
             "warnings_total": sum(c for k, c in by_code.items() if k != "ERROR"), "errors": errors,
             "by_code": dict(by_code.most_common()), "by_origin": dict(by_origin), "by_code_origin": dict(by_pair),
             "samples": [{"code": c, "origin": o, "example": s} for (c, o), s in sorted(samples.items())],
