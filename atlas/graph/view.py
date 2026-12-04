@@ -90,8 +90,9 @@ def build():
                 status = "false_alarm"
             else:
                 status = "other"
-        net.add_node(rid, label=rid, title=html.escape(r["text"]), color=COLORS[status], shape="dot", size=18,
-                     x=0, y=ry[rid], physics=False, font={"size": 14})
+        # shape "circle" draws the label inside the node; "dot" draws it below, which lands on the next rule's circle (rows are 34 apart)
+        net.add_node(rid, label=rid, title=html.escape(r["text"]), color=COLORS[status], shape="circle", margin=5,
+                     x=0, y=ry[rid], physics=False, font={"size": 13, "color": "#111111"})
         rl = rule_links[rid]
         d = {"type": "rule", "title": f"{rid}: {r['text']}", "kind": r["kind"],
              "quote": f"\"{' '.join(r['quote'].split())}\" ({r['source_file'].split('/')[-1]}:{r['line']})", "links": [], "signals": [], "gaps": [], "proofs": []}
