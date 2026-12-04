@@ -53,6 +53,21 @@ def extra_sections():
                 + (f" and misses **{', '.join(missed)}**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can." if missed else "."),
                 "- Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.", ""]
         n += 1
+    pr = REPO_ROOT / "eval" / "property_review.csv"
+    if pr.exists():
+        import csv
+        rows = list(csv.DictReader(pr.open()))
+        cnt = {v: sum(r["verdict"] == v for r in rows) for v in ("approved", "partly", "rejected")}
+        out += [f"## {n}. Property review (your gate)", "",
+                f"You reviewed all {len(rows)} formal properties: **{cnt['approved']} approved, {cnt['partly']} partly, {cnt['rejected']} rejected** (`results/rv_timer/property_review.md`). "
+                "A proof says the property holds; your review says it is the right property.", "",
+                "| Gap | Origin | Verdict | Your note |", "|---|---|---|---|"]
+        out += [f"| {r['gap_id']} | {r['source'].replace('_', '-')} | **{r['verdict']}** | {r['reason'] or '-'} |" for r in rows]
+        partly = [r["gap_id"] for r in rows if r["verdict"] != "approved"]
+        if partly:
+            out += ["", f"**Not fully approved: {', '.join(partly)}.** Proven, but the property is narrower than the rule, so that rule is only partly verified. No follow-up property has been written yet."]
+        out.append("")
+        n += 1
     imp = R / "impact" / "demo.json"
     st = R / "impact" / "selftest.json"
     if imp.exists() and st.exists():

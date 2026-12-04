@@ -1,15 +1,12 @@
 {
  "ip": "rv_timer",
  "refresh_ai": false,
- "stopped_at": null,
- "total_seconds": 48.4,
+ "stopped_at": "N",
+ "total_seconds": 1.3,
  "seconds_by_kind": {
-  "det": 3.4,
+  "det": 1.1,
   "gate": 0.1,
-  "ai": 0,
-  "formal": 23.7,
-  "sim": 21.0,
-  "view": 0
+  "ai": 0
  },
  "stages": [
   {
@@ -130,83 +127,12 @@
    "log": "results/rv_timer/run_logs/N_props.log"
   },
   {
-   "step": "lint",
-   "name": "Verilator lint of timer_core.sv and every harness",
-   "kind": "det",
-   "status": "ok",
-   "seconds": 1.2,
-   "log": "results/rv_timer/run_logs/lint_run_lint.log"
-  },
-  {
-   "step": "O",
-   "name": "formal: mutation check on a copy of the RTL",
-   "kind": "formal",
-   "status": "ok",
-   "seconds": 19.6,
-   "log": "results/rv_timer/run_logs/O_mutation.log"
-  },
-  {
-   "step": "O",
-   "name": "formal: prove and cover every property (AI retry loop if needed)",
-   "kind": "formal",
-   "status": "ok",
-   "seconds": 4.1,
-   "log": "results/rv_timer/run_logs/O_prove.log"
-  },
-  {
-   "step": "O",
-   "name": "formal: before/after mutation comparison",
-   "kind": "det",
-   "status": "ok",
+   "step": "N",
+   "name": "your property review",
+   "kind": "gate",
+   "status": "WAITING FOR YOU",
    "seconds": 0.0,
-   "log": "results/rv_timer/run_logs/O_compare.log"
-  },
-  {
-   "step": "sim",
-   "name": "directed simulation of timer_core.sv (Icarus + Verilator cross-check)",
-   "kind": "sim",
-   "status": "ok",
-   "seconds": 21.0,
-   "log": "results/rv_timer/run_logs/sim_run_sim.log"
-  },
-  {
-   "step": "impact",
-   "name": "change-impact tracer: demo diffs and self-test against the planted bugs",
-   "kind": "det",
-   "status": "ok",
-   "seconds": 1.1,
-   "log": "results/rv_timer/run_logs/impact_impact.log"
-  },
-  {
-   "step": "P",
-   "name": "AI failure taxonomy",
-   "kind": "det",
-   "status": "ok",
-   "seconds": 0.0,
-   "log": "results/rv_timer/run_logs/P_failures.log"
-  },
-  {
-   "step": "Q",
-   "name": "scoring",
-   "kind": "det",
-   "status": "ok",
-   "seconds": 0.0,
-   "log": "results/rv_timer/run_logs/Q_score.log"
-  },
-  {
-   "step": "R",
-   "name": "results report",
-   "kind": "det",
-   "status": "ok",
-   "seconds": 0.0,
-   "log": "results/rv_timer/run_logs/R_report.log"
-  },
-  {
-   "step": "S",
-   "name": "graph view (HTML)",
-   "kind": "view",
-   "status": "skipped",
-   "seconds": 0
+   "note": "property_review.csv is not ready:\n    $ python -m eval.make_property_review --check\n    \n    1 problems:\n      G18: a 'partly' verdict needs a reason"
   }
  ]
 }

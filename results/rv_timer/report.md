@@ -103,7 +103,24 @@ A static check of the code, not of behavior. Run with `-Wall` and nothing suppre
 - **Can the checks fail?** Run on the 6 planted `timer_core` bugs, the simulation catches 5 of 6 and misses **low32_compare**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can.
 - Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.
 
-## 9. Change-impact tracer
+## 9. Property review (your gate)
+
+You reviewed all 8 formal properties: **7 approved, 1 partly, 0 rejected** (`results/rv_timer/property_review.md`). A proof says the property holds; your review says it is the right property.
+
+| Gap | Origin | Verdict | Your note |
+|---|---|---|---|
+| G02 | ai | **approved** | - |
+| G17 | ai | **approved** | - |
+| G18 | ai | **partly** | It proves the wrap, but the rule also says mtime keeps counting after the wrap; the property only checks the first step after the wrap, and does not check that rv_timer loads the value. |
+| G19 | ai | **approved** | - |
+| G20 | ai | **approved** | - |
+| G22 | hand-revised | **approved** | - |
+| G23 | ai | **approved** | - |
+| X01 | hand-written | **approved** | - |
+
+**Not fully approved: G18.** Proven, but the property is narrower than the rule, so that rule is only partly verified. No follow-up property has been written yet.
+
+## 10. Change-impact tracer
 
 Given a git diff, the graph says which rules, testpoints, tests and sequences it touches and which proofs to re-run (`python -m atlas.impact --diff change.diff`; details in `results/rv_timer/impact/`).
 
@@ -116,7 +133,7 @@ Given a git diff, the graph says which rules, testpoints, tests and sequences it
 - **Checked against reality:** for each of the 9 planted bugs, the proofs that really failed were all on the tracer's re-run list (none missed). A cheaper rule, re-running only proofs that quote a changed line, would have missed 3.
 - The proof list is exact (a proof reads only the files in its harness). The rule list rests on graph links, part of them AI-made, so it can miss rules; downstream data flow through assignments is not traced.
 
-## 10. Known limitations
+## 11. Known limitations
 
 - **UVM tests were not run.** They need a commercial simulator. The evidence checker only searches the test code for the registers a rule is about; it never shows that a test checks the behavior.
 - **Formal coverage is narrow.** Properties are on `timer_core.sv` (6 of 8; `mtime` and `mtimecmp` are free inputs there, so they do not show that `rv_timer` loads `mtime_d` into the register) and on the interrupt-clear path of the real `rv_timer.sv` (2 of 8: G22, G23, checking the register one cycle after a write, not the output pin).

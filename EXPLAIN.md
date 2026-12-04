@@ -856,3 +856,15 @@ and treats shared DV environment files as affecting every test (a change to the 
 - A file that is not in the graph (for example a shared library module) gets no rules traced; the report says so, so an empty rule list is not read as "no impact".
 - Entry extents run from an entry's first line to the next entry's first line, because the graph stores start lines only.
 - The tracer **re-runs more than it needs**: every proof that compiles the changed file. Choosing proofs by cone of influence is future work.
+
+## Property review (human gate)
+
+You reviewed all 8 formal properties; the verdicts are in `eval/property_review.csv` (yours, never filled by Atlas) and rendered in `results/rv_timer/property_review.md` and the report.
+**7 approved** (G02, G17, G19, G20, G22 hand-revised, G23, X01) and **1 partly** (G18).
+
+**G18, your note:** the property proves the wrap, but the rule (R39) also says mtime keeps counting after the wrap. The property only checks the first step after the wrap, and does not check that
+`rv_timer` loads the value. So G18 is proven but narrower than its rule: that rule is **only partly verified** and the gap is not fully closed. No follow-up property is written yet; that needs your decision.
+(For context only: the directed simulation does show mtime counting 0, 1, 2 after a wrap, but it models the register feedback itself rather than testing `rv_timer`'s, so it does not close G18 either.)
+
+**The gate:** the one-command run now has a "your property review" stage. Like H and M, it stops with exit code 2 and the exact problem if the file is missing or any property lacks a verdict
+(a `partly` or `rejected` verdict needs a reason), and it never overwrites your file.

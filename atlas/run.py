@@ -43,6 +43,7 @@ STAGES = [
     ("M", "your gap review", "gate", ["eval.make_gap_review"], R.parent.parent / "eval" / "gap_review.csv"),
     ("N", "AI: draft properties for your unsure gaps", "ai", ["atlas.agents.write_sva"], R / "assertions.json"),
     ("N", "formal: write harnesses (AI drafts + hand-written changes)", "det", ["atlas.formal.props"], None),
+    ("N", "your property review", "gate", ["eval.make_property_review"], R.parent.parent / "eval" / "property_review.csv"),
     ("lint", "Verilator lint of timer_core.sv and every harness", "det", ["atlas.lint.run_lint"], None),
     ("O", "formal: mutation check on a copy of the RTL", "formal", ["atlas.formal.mutation"], None),
     ("O", "formal: prove and cover every property (AI retry loop if needed)", "formal", ["atlas.formal.prove"], None),

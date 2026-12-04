@@ -1,0 +1,9 @@
+gap_id,rule_id,source,verdict,reason
+G02,R07,ai,approved,
+G17,R37,ai,approved,
+G18,R39,ai,partly,"It proves the wrap, but the rule also says mtime keeps counting after the wrap; the property only checks the first step after the wrap, and does not check that rv_timer loads the value."
+G19,R40,ai,approved,
+G20,R41,ai,approved,
+G22,R45,hand_revised,approved,
+G23,R46,ai,approved,
+X01,R21,hand_written,approved,

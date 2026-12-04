@@ -41,6 +41,7 @@ speaks, and a human behind every judgment.
 | L | Gap hunter: no testpoint / untouched by tests / unobserved signal | no |
 | M | **You** mark each gap `real`, `false_alarm` or `unsure` | human |
 | N | Draft an assert and a cover per gap sent to formal | yes |
+| N review | **You** approve each property (`eval/property_review.csv`): approved, partly, or rejected | human |
 | O | Prove each property, retry with the counterexample up to 3 times, mutation-test them | solver; AI only to diagnose a failure |
 | P–R | Failure taxonomy, scoring, results report | no |
 | S | Clickable graph of rules, tests, signals | no |
@@ -55,7 +56,7 @@ speaks, and a human behind every judgment.
 3. **Every AI call is logged** (full prompt, raw reply, tokens, cost) in `results/rv_timer/ai_logs/`. Every prompt is a versioned file in `prompts/`.
 4. **A property may only use a fixed list of signal names**, is run in a fixed template that forces reset and switches checks off during reset, and must pass a **cover** (so it cannot pass vacuously).
 5. **"Proven" means the solver said so**, from its own log lines. The AI never decides a verdict. If a property fails, the AI must say whether the property, the harness or the RTL is wrong, and a hand-checked counterexample is required before it can blame the RTL.
-6. **Humans approve:** hand labels (H), every gap verdict (M), and the property text. Nothing is called a finding until you have reviewed it.
+6. **Humans approve:** hand labels (H), every gap verdict (M), and every property (the property review; 7 of 8 approved, G18 partly, see `results/rv_timer/property_review.md`). Nothing is called a finding until you have reviewed it.
 7. **Properties are tested too:** each one is run against planted bugs in a copy of the RTL. `opentitan/` is never modified.
 
 ## Run it
@@ -79,7 +80,7 @@ That runs steps C to S plus the extra checks (lint, the directed simulation, and
 
 - The **AI steps (I, J, N) reuse their saved outputs by default.** A fresh AI run produces different rules and so different gap
   numbers, which would no longer match your review sheet. `--refresh-ai` re-runs them (about 16 AI calls, about 7 minutes) and you must then redo H and M by hand.
-- Steps **H and M need you.** The run reads `eval/labels.csv` and `eval/gap_review.csv` and stops (exit code 2) with the exact problem if a file is missing or incomplete.
+- Steps **H, M and the property review need you.** The run reads `eval/labels.csv`, `eval/gap_review.csv` and `eval/property_review.csv` and stops (exit code 2) with the exact problem if a file is missing or incomplete.
 - Open `results/rv_timer/graph.html` in a browser and pick a rule; `graph.html#R21` opens straight to one.
 
 ## Change impact: what does this diff touch?
@@ -97,7 +98,7 @@ The rule list can miss rules (part of the links are AI-made) and downstream data
 ## Results on rv_timer (details in [results/rv_timer/report.md](results/rv_timer/report.md))
 
 - 46 rules extracted, 40 testpoint links and 98 signal links, all quotes verified. 25 gaps flagged: **0 confirmed real, 7 sent to formal, 18 false alarms** (your verdicts).
-- **7 of 7 gaps sent to formal are proven** (k-induction plus a reachable cover, no assumptions). 0 refuted. **No RTL bug was found.**
+- **7 of 7 gaps sent to formal are proven**; you approved 7 of the 8 properties and marked G18 partly (it proves the wrap, but not that counting continues after it, or that rv_timer loads the value) (k-induction plus a reachable cover, no assumptions). 0 refuted. **No RTL bug was found.**
 - The repo's own `fpv/` files are empty `TODO` placeholders; no formal assertion observes any rule. Atlas added 8 machine-checked properties (6 AI-drafted, G22 AI-drafted then hand-strengthened, X01 hand-written).
 - The properties catch planted bugs: **9 of 9** (8 of 9 before two weaknesses were fixed; the mutants are mine).
 - Link precision against your labels 8/8, recall 8/28 on 36 labeled rows (a lenient bound is 26/28; see the report for why).
