@@ -105,3 +105,46 @@ caught.
 **Known limits:** multi-instance registers (count > 1) raise `NotImplementedError`
 instead of guessing; rv_timer has one hart and one timer, so none occur here.
 Interrupts and alerts are not nodes yet (only features, registers, fields).
+
+## Step D: Parse the testplans, resolving imports
+
+**What was built:** `atlas/ingest/testplans.py` reads rv_timer's testplan and
+follows every `import_testplans` line to collect the full set of planned tests.
+Still no AI; every edge is `source="parsed"`. A small shared helper file,
+`atlas/ingest/common.py`, now holds the path and line-number helpers that steps C
+and D both use.
+
+**Why:** a testplan is the list of things the team *promised* to verify. If we
+only read `rv_timer_testplan.hjson` we would miss most of the promises, because
+rv_timer imports shared testplans from OpenTitan's common folder. The failure
+"AI missed an imported testplan" is in the plan's failure table, so we make
+import resolution a deterministic step instead of leaving it to an AI.
+
+**What it produces (run `python -m atlas.ingest.testplans`):**
+- 8 testplan files: rv_timer's own two, plus 6 shared ones. The imports nest:
+  `tl_device_access_types` imports `tl_device_access_types_wo_intg`.
+- 23 `testpoint` nodes. Only 9 are rv_timer-specific (8 in its main plan, 1 in
+  its security plan). The other 14 come from shared plans (CSR, alerts,
+  interrupts, bus access, stress), tagged `scope="shared"`.
+- 19 `test` nodes and 31 `planned_by` edges (testpoint -> test). Several testpoints
+  share one test, e.g. `rv_timer_csr_rw` is used by 4 testpoints.
+- 0 explicit feature -> testpoint links. No testpoint in these files names an
+  `RV_TIMER.*` feature. That is a real finding: **today nothing in the plans ties
+  a requirement to a testpoint**, so the linker in step J has to propose every link.
+
+**Two details worth knowing:**
+1. **Test names are templates.** The files say `{name}{intf}_csr_rw`. We fill in
+   `{name}` = `rv_timer` and `{intf}` = nothing (rv_timer has one bus interface; the
+   shared test lists write `{name}_csr_rw` without `{intf}`, so both name the same
+   test). Anything else in braces is left alone and flagged, not guessed.
+2. **Test nodes are not proof a test exists.** They are names the plan *promises*.
+   Their `exists` flag is `None` until step E checks the real simulation config.
+
+**How we know it is right:** counting `stage:` lines with grep in the 8 files gives
+23, the same as the parser. We also tested the failure paths: a missing import is
+printed as `UNRESOLVED`, and an unknown `{weird}` placeholder is flagged.
+
+**Known limits:** testplan `covergroups` (coverage goals, listed in some of the
+shared plans) are not nodes yet. Import paths follow the two conventions seen in
+these files; OpenTitan's own dvsim tool is not in the repo, so I could not read its
+exact rules.

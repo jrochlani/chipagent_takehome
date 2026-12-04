@@ -19,22 +19,10 @@ from pathlib import Path
 
 import hjson
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_IP_DIR = REPO_ROOT / "opentitan" / "hw" / "ip" / "rv_timer"
+from atlas.ingest.common import IP_DIR, REPO_ROOT, clean as _clean, find_line as _find_line, rel
+
+DEFAULT_IP_DIR = IP_DIR
 DEFAULT_HJSON = DEFAULT_IP_DIR / "data" / "rv_timer.hjson"
-
-
-def _find_line(lines, name, start=0):
-    """1-based line number of the first `name: "<name>"` at or after index `start`.
-
-    The hjson library does not report line numbers, so we search the text.
-    Returns None if not found (we never guess).
-    """
-    pattern = re.compile(r'\bname:\s*"?' + re.escape(name) + r'"?(?=[\s,}]|$)')
-    for i in range(start, len(lines)):
-        if pattern.search(lines[i]):
-            return i + 1
-    return None
 
 
 def _parse_bits(bits):
@@ -43,11 +31,6 @@ def _parse_bits(bits):
         msb, lsb = bits.split(":")
         return int(msb), int(lsb)
     return int(bits), int(bits)
-
-
-def _clean(text):
-    """Collapse the multi-line descriptions hjson gives us into one line."""
-    return " ".join(str(text).split())
 
 
 def parse_regs(hjson_path=DEFAULT_HJSON):
@@ -59,7 +42,7 @@ def parse_regs(hjson_path=DEFAULT_HJSON):
 
     ip = data["name"]                       # "rv_timer"
     prefix = ip.upper()                     # "RV_TIMER"  (reggen prefixes countermeasure IDs with this)
-    src_file = str(hjson_path.relative_to(REPO_ROOT)) if hjson_path.is_relative_to(REPO_ROOT) else str(hjson_path)
+    src_file = rel(hjson_path)
     params = {p["name"]: p.get("default") for p in data.get("param_list", [])}
     bytes_per_reg = int(data.get("regwidth", "32")) // 8
 
