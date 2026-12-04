@@ -525,3 +525,43 @@ with the rule quote, what is missing, and what was searched. Fill two columns pe
 `verdict` = `real`, `false_alarm` or `unsure`, and `reason` = one line. Only `real` gaps go on to step N.
 `python -m eval.make_gap_review --check` validates your marks and counts them. The generator refuses to
 overwrite a started sheet (use `--force` to recreate it).
+
+## Step N: the closer, AI drafts properties
+
+**What it does, in plain words.** Your 7 `unsure` gaps (G02, G17, G18, G19, G20, G22, G23) are the formal targets.
+For each, the AI is shown the rule, its quote, both RTL files and a fixed list of signal names, and answers: which
+module can express this (`timer_core`, `rv_timer`, or `none`), a **guard** ("if"), a **check** ("then"), a **cover**
+condition (proves the "if" can happen, so the check isn't vacuous), any assumptions, and what the property does
+*not* cover. The prompt is `prompts/write_sva.md` and every call is logged in `results/rv_timer/ai_logs/`.
+
+**Deterministic checks before anything is generated:**
+- the RTL quote must appear word for word in the named file (line number computed by the checker);
+- every expression may use only vocabulary names, literals and operators. An invented signal, `$past`, or
+  `|=>` is rejected;
+- the chosen file must match the target module.
+A failed reply gets one retry with the exact reason.
+
+**Result:** 7 gaps, 7 properties drafted (5 on `timer_core`, 2 on the real `rv_timer`), 0 judged not expressible,
+**0 assumptions in any property**. One AI reply was rejected: for G19 the first attempt quoted RTL that is not in
+the file, and the retry fixed it. The properties are in `results/rv_timer/assertions.md` (read this) and each
+harness is under `formal/rv_timer/<gap>/` (`harness.sv`, `harness.sby`).
+
+**Two things I found out about the toolchain and designed around:**
+- The slang front end here rejects concurrent SVA (`assert property`, `|=>`, `##`). Properties are written as
+  clocked immediate assertions, and "previous cycle" uses `_q` registers the harness keeps. Reset is handled
+  explicitly: the first cycle is forced into reset, and every assertion is switched off while in reset.
+- The whole `rv_timer.sv` (78 OpenTitan files, found by following module names, none edited) does elaborate, so the two
+  register-level gaps (G22, G23) are checked on the real top module with a free TL-UL bus. `top_pkg` and
+  `top_racl_pkg` come from the `top_earlgrey` configuration, since rv_timer has no standalone version.
+
+**Checks I ran on my own code:** the validator turned away 7 deliberately bad replies (invented quote, unknown
+signal, `$past`, wrong gap, wrong module, assumption without reason) and accepted the 2 good ones. A hand-written
+true property proved and covered in the template; a deliberately false one failed with a counterexample.
+
+**Limits:**
+- These are AI-drafted and not yet trusted. A passing proof only means the AI's own formula holds. Your review of
+  `assertions.md` is what makes it count.
+- G02 and G18 are nearly the same property and are not independent evidence.
+- Several properties are close to the RTL line they quote (`timer_core` is tiny). G17 and G20 were chosen to
+  pick operand cases where a signed or truncated compare would differ, and the AI's own `does_not_cover` notes say
+  what is left unchecked (for example, that `rv_timer` really loads `mtime_d` into the register on a tick).
