@@ -328,3 +328,60 @@ hand-made labels). `--check` reports progress and any value that is not yes/no/b
 existed: 28 `yes`, 8 `no`, 0 blank (L04 and L05 were first `no`, then corrected to `yes` by Janvi, still before any AI output) (`python -m eval.make_labels --check`). No rows were added,
 so step Q will score the AI's *recall* only on these 36 candidates; any true link the template
 did not list is invisible to the score. That limit has to be stated next to the numbers in the report.
+
+## Step I: Rule extractor (AI)
+
+**What was built:** the first AI step. `atlas/llm.py` is the single function every AI call goes
+through, `ask(prompt) -> str`. `prompts/extract_rules.md` is the prompt (versioned, never buried in
+code). `atlas/agents/extract_rules.py` runs it on four sources and checks the answers. Output:
+`results/rv_timer/rules.json`. Run: `python -m atlas.agents.extract_rules`.
+
+**Why:** the feature list in the hjson has only 8 one-line items, but the spec prose (README, theory
+of operation, programmer's guide) holds many more testable statements. The AI reads the prose and lists
+each requirement as a *rule* with the exact words it came from. Those rules are what steps J-L link to
+tests and signals, and they are what the gap list will be about.
+
+**How the AI is called:** `llm.py` uses Claude Code's headless mode (`claude -p`), since there is no
+`ANTHROPIC_API_KEY` here. (A direct API path is written but untested on this machine.) The call runs from an
+empty temporary folder with tools, extensions, settings and session saving all turned off, so nothing from
+this project goes along. Only the prompt text is sent, which is spec text only. Every call is saved to
+`results/rv_timer/ai_logs/` with the exact prompt, the exact reply, the model that ran, the time and the
+cost. A call that fails is logged too.
+
+**How the AI is checked, so it is not trusted:**
+1. The AI is shown each document with line numbers and must return, for every rule, a `quote` copied
+   word for word.
+2. Code then looks for that quote in the text the AI was shown, ignoring only spacing and line breaks.
+   Not found means rejected as a hallucination and kept in a separate `rejected` list, so it is visible.
+3. The `line` in `rules.json` is the line the *checker* found, not the AI's claim. If they differ the rule is
+   marked `line_corrected`.
+4. A rule with a bad `kind`, an empty field, or a duplicate is also rejected.
+We tested the checker before spending any AI calls: a real quote, a quote wrapped over two lines,
+a wrong claimed line, an invented quote and a bad kind were each handled correctly.
+
+**Result:** 4 AI calls (about 1 minute, about $0.26 at list price, model `claude-opus-5-5`): 46 rules proposed,
+**46 verified, 0 rejected**, and the AI's line numbers were right every time. An independent second check (a
+different method, re-reading every file) agrees on all 46.
+
+| source | rules |
+|---|---|
+| `rv_timer.hjson` (features and countermeasure) | 9 |
+| `README.md` | 8 |
+| `doc/theory_of_operation.md` | 13 |
+| `doc/programmers_guide.md` | 16 |
+
+**What the quote check does and does not prove.** It proves the AI did not invent the *quoted words*. It
+does not prove that the one-sentence `text` is a faithful reading of the quote, or that the statement is a
+checkable requirement. Those are judged later by the evidence checker (K), your gap review (M) and the
+scoring (Q).
+
+**Things worth knowing about the 46:**
+- Some are statements of *limitation or assumption*, not behavior to test. Examples: "only one timer for one
+  hart", "no low-power modes", "no latching mechanism". They will likely show up as rules with no testpoint
+  in step L, and a reviewer may call those false alarms in step M. They are left in on purpose, so the
+  measurement of the AI stays honest.
+- The same behavior appears several times from different documents, for example "interrupt when mtime >=
+  mtimecmp" appears in 4 rules (R04, R15, R21, R43). Each keeps its own source and line, so a reviewer can
+  see which document says what.
+- Output is not exactly repeatable: another run can word or pick rules differently. `rules.json` is
+  overwritten each run; the logs show what each version was built from.

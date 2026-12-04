@@ -1,0 +1,52 @@
+{
+ "purpose": "extract_rules_README.md",
+ "backend": "claude_cli",
+ "model_requested": null,
+ "system": "You are a precise hardware verification assistant. Follow the user's formatting instructions exactly.",
+ "prompt": "<!-- prompt: extract_rules | version: 1 | used by: atlas/agents/extract_rules.py -->\nYou are reading one source document that describes a small hardware block: a RISC-V timer called rv_timer. Your job is to list the individual REQUIREMENTS (rules) that the document states about how the hardware must behave or be configured.\n\nThe document is shown below with a line number in front of every line, in the form `NNN| text`. The number and the `|` are NOT part of the document.\n\nSource file: opentitan/hw/ip/rv_timer/README.md\n\n\n===== DOCUMENT START =====\n   1| # Timer HWIP Technical Specification\n   2| <!-- BEGIN CMDGEN util/mdbook_regression_links.py --hjson hw/ip/rv_timer/data/rv_timer.hjson --top earlgrey -->\n   3| | Regression | Version | [Stages](https://opentitan.org/book/doc/project_governance/development_stages.html) | Results |\n   4| |-|-|-|-|\n   5|  [`rv_timer`](https://dashboard.reports.lowrisc.org/opentitan/earlgrey/dashboard.html) | 1.1.0 | D3, V3 | ![](https://dashboard.reports.lowrisc.org/opentitan/earlgrey/badge/rv_timer/test.svg) ![](https://dashboard.reports.lowrisc.org/opentitan/earlgrey/badge/rv_timer/passing.svg) ![](https://dashboard.reports.lowrisc.org/opentitan/earlgrey/badge/rv_timer/functional.svg) ![](https://dashboard.reports.lowrisc.org/opentitan/earlgrey/badge/rv_timer/code.svg) |\n   6| \n   7| This IP has been taped out in Earl Grey 1.0.0. The corresponding documentation and regression results can be found [here](https://opentitan.org/earlgrey_1.0.0/book/hw/ip/rv_timer/index.html).\n   8| \n   9| <!-- END CMDGEN -->\n  10| \n  11| # Overview\n  12| \n  13| This document specifies RISC-V Timer hardware IP functionality. This module\n  14| conforms to the\n  15| [Comportable guideline for peripheral functionality.](../../../doc/contributing/hw/comportability/README.md)\n  16| See that document for integration overview within the broader top level\n  17| system.\n  18| \n  19| \n  20| ## Features\n  21| \n  22| - 64-bit timer with 12-bit prescaler and 8-bit step register\n  23| - Compliant with RISC-V privileged specification v1.11\n  24| - Configurable number of timers per hart and number of harts\n  25| \n  26| Note: Although the number of timers is indeed configurable, the implementation currently only connects up one timer for one hart.\n  27| ## Description\n  28| \n  29| The timer module provides a configurable number of 64-bit counters where each\n  30| counter increments by a step value whenever the prescaler times out. Each timer\n  31| generates an interrupt if the counter reaches (or is above) a programmed\n  32| value. The timer is intended to be used by the processors to check the current\n  33| time relative to the reset or the system power-on.\n  34| \n  35| In this version, the timer doesn't consider low-power modes and\n  36| assumes the clock is neither turned off nor changed during runtime.\n  37| \n  38| ## Compatibility\n  39| \n  40| The timer IP provides memory-mapped registers equivalent to `mtime` and `mtimecmp` which can\n  41| be used as the machine-mode timer registers defined in the RISC-V privileged\n  42| spec. Additional features such as prescaler, step, and a configurable number of\n  43| timers and harts have been added.\n===== DOCUMENT END =====\n\n## What counts as a rule\n\nA rule is one specific, checkable statement about the hardware: something a verification engineer could write a test or an assertion for. Examples of the KIND of thing to look for (do not copy these words): how a counter changes, when a signal is raised, what a register field does, what a reset value is, what software must do before a setting changes, what protection exists.\n\nDo NOT list: general introductions, marketing or overview sentences, pointers to other documents, or advice that cannot be checked against the hardware. Do not combine two different rules into one; do not split one rule into several. Only use what this document actually says. Do not use outside knowledge about timers or RISC-V, and do not invent rules.\n\n## Output format\n\nReply with ONLY a JSON array, no prose before or after, no markdown code fence. Each element is an object with exactly these keys:\n\n- \"text\": one self-contained sentence stating the rule in your own words, so it makes sense without the document.\n- \"quote\": the exact words from the document that state the rule, copied character for character. It must be a contiguous piece of the document (one line, or several consecutive lines). Do NOT include the line-number prefix. Do NOT use \"...\" to skip words. Do NOT change, fix or reformat anything, including backticks and punctuation. Keep it as short as it can be while still stating the rule.\n- \"line\": the integer line number where the quote starts, read from the number in front of that line.\n- \"kind\": one of \"functional\" (counting, ticks, comparing, enabling, how the timer behaves), \"register\" (register or field layout, widths, access, how software reads or writes them), \"reset\" (values or behavior at reset), \"interrupt\" (interrupts and alerts), \"security\" (integrity, protection, countermeasures).\n\nIf the document contains no rules, reply with `[]`.\n",
+ "response": "[{\"text\": \"Each timer counter is 64 bits wide.\", \"quote\": \"64-bit timer\", \"line\": 22, \"kind\": \"register\"}, {\"text\": \"The timer prescaler is 12 bits wide.\", \"quote\": \"12-bit prescaler\", \"line\": 22, \"kind\": \"register\"}, {\"text\": \"The timer step register is 8 bits wide.\", \"quote\": \"8-bit step register\", \"line\": 22, \"kind\": \"register\"}, {\"text\": \"The implementation connects only one timer for one hart, even though the number of timers and harts is configurable.\", \"quote\": \"the implementation currently only connects up one timer for one hart.\", \"line\": 26, \"kind\": \"functional\"}, {\"text\": \"Each timer counter increments by the step value every time the prescaler times out.\", \"quote\": \"counter increments by a step value whenever the prescaler times out.\", \"line\": 30, \"kind\": \"functional\"}, {\"text\": \"Each timer generates an interrupt when its counter value is equal to or greater than the programmed compare value.\", \"quote\": \"generates an interrupt if the counter reaches (or is above) a programmed\\nvalue.\", \"line\": 31, \"kind\": \"interrupt\"}, {\"text\": \"The timer does not support low-power modes and assumes its clock is never turned off or changed while it is running.\", \"quote\": \"the timer doesn't consider low-power modes and\\nassumes the clock is neither turned off nor changed during runtime.\", \"line\": 35, \"kind\": \"functional\"}, {\"text\": \"The timer provides memory-mapped registers equivalent to the RISC-V mtime and mtimecmp registers.\", \"quote\": \"The timer IP provides memory-mapped registers equivalent to `mtime` and `mtimecmp`\", \"line\": 40, \"kind\": \"register\"}]",
+ "meta": {
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2483,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 1195,
+   "output_tokens_details": {
+    "thinking_tokens": 615
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 2483,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1195,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 2483,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2483
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd": 0.043772000000000005,
+  "stop_reason": "end_turn"
+ },
+ "error": null,
+ "started": "2026-12-03T20:21:44-0800",
+ "seconds": 10.8
+}

@@ -1,0 +1,529 @@
+{
+ "meta": {
+  "prompt_file": "prompts/extract_rules.md",
+  "prompt_version": 1,
+  "prompt_sha256_12": "6c5957a202f7",
+  "sources": [
+   {
+    "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+    "lines_shown": [
+     92,
+     134
+    ],
+    "proposed": 9,
+    "verified": 9,
+    "rejected": 0,
+    "ai_logs": [
+     "001_extract_rules_rv_timer.hjson.json"
+    ]
+   },
+   {
+    "source_file": "opentitan/hw/ip/rv_timer/README.md",
+    "lines_shown": [
+     1,
+     43
+    ],
+    "proposed": 8,
+    "verified": 8,
+    "rejected": 0,
+    "ai_logs": [
+     "002_extract_rules_README.md.json"
+    ]
+   },
+   {
+    "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+    "lines_shown": [
+     1,
+     120
+    ],
+    "proposed": 13,
+    "verified": 13,
+    "rejected": 0,
+    "ai_logs": [
+     "003_extract_rules_theory_of_operation.md.json"
+    ]
+   },
+   {
+    "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+    "lines_shown": [
+     1,
+     110
+    ],
+    "proposed": 16,
+    "verified": 16,
+    "rejected": 0,
+    "ai_logs": [
+     "004_extract_rules_programmers_guide.md.json"
+    ]
+   }
+  ],
+  "counts": {
+   "proposed": 46,
+   "verified": 46,
+   "rejected": 0
+  }
+ },
+ "rules": [
+  {
+   "id": "R01",
+   "text": "The RV_TIMER block is integrated with the RISC-V CSRs mtime and mtimecmp.",
+   "quote": "The RV_TIMER block is integrated with the RISC-V CSRs `mtime` and `mtimecmp`.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 95,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R02",
+   "text": "Software can enable the timer by writing the CTRL CSR.",
+   "quote": "Enable timer with CTRL CSR.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 100,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R03",
+   "text": "Software can disable the timer by writing the CTRL CSR.",
+   "quote": "Disable timer with CTRL CSR.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 105,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R04",
+   "text": "The timer raises an interrupt when the counter register value matches the compare register value.",
+   "quote": "The timer triggers interrupts when the counter register matches the compare register.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 110,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R05",
+   "text": "The tick period of the timer is configurable.",
+   "quote": "Configures the tick period.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 115,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R06",
+   "text": "The timer counter is 64 bits wide.",
+   "quote": "The timer has a 64-bit counter",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 120,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R07",
+   "text": "The timer counter wraps around when it overflows.",
+   "quote": "The timer has a 64-bit counter that wraps.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 120,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R08",
+   "text": "The timer compare register is 64 bits wide.",
+   "quote": "The timer has a 64-bit compare register",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 125,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R09",
+   "text": "The block implements an end-to-end bus integrity scheme as a security countermeasure.",
+   "quote": "End-to-end bus integrity scheme.",
+   "source_file": "opentitan/hw/ip/rv_timer/data/rv_timer.hjson",
+   "line": 132,
+   "kind": "security",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R10",
+   "text": "Each timer counter is 64 bits wide.",
+   "quote": "64-bit timer",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 22,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R11",
+   "text": "The timer prescaler is 12 bits wide.",
+   "quote": "12-bit prescaler",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 22,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R12",
+   "text": "The timer step register is 8 bits wide.",
+   "quote": "8-bit step register",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 22,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R13",
+   "text": "The implementation connects only one timer for one hart, even though the number of timers and harts is configurable.",
+   "quote": "the implementation currently only connects up one timer for one hart.",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 26,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R14",
+   "text": "Each timer counter increments by the step value every time the prescaler times out.",
+   "quote": "counter increments by a step value whenever the prescaler times out.",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 30,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R15",
+   "text": "Each timer generates an interrupt when its counter value is equal to or greater than the programmed compare value.",
+   "quote": "generates an interrupt if the counter reaches (or is above) a programmed\nvalue.",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 31,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R16",
+   "text": "The timer does not support low-power modes and assumes its clock is never turned off or changed while it is running.",
+   "quote": "the timer doesn't consider low-power modes and\nassumes the clock is neither turned off nor changed during runtime.",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 35,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R17",
+   "text": "The timer provides memory-mapped registers equivalent to the RISC-V mtime and mtimecmp registers.",
+   "quote": "The timer IP provides memory-mapped registers equivalent to `mtime` and `mtimecmp`",
+   "source_file": "opentitan/hw/ip/rv_timer/README.md",
+   "line": 40,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R18",
+   "text": "The tick generator produces a tick each time its internal counter reaches the value programmed in CFG0.prescaler.",
+   "quote": "A tick generator creates a tick every time its internal counter hits the\n[`CFG0.prescaler`](registers.md#cfg0) value.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 8,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R19",
+   "text": "On each tick, mtime is incremented by the value programmed in CFG0.step.",
+   "quote": "The tick is used to increment `mtime` by the [`CFG0.step`](registers.md#cfg0)\nvalue.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 9,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R20",
+   "text": "The comparator compares the full 64-bit mtime value against the full 64-bit mtimecmp value.",
+   "quote": "The 64-bit `mtime` value is compared with the 64-bit `mtimecmp`.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 10,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R21",
+   "text": "The timer raises an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "quote": "If\n`mtime` is greater than or equal to `mtimecmp`, the timer raises an interrupt.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 10,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R22",
+   "text": "With a 48MHz clock a prescaler value of 47, and with a 200MHz clock a prescaler value of 199, results in one tick every 1us.",
+   "quote": "a prescaler\nvalue of **47** for 48MHz and **199** for 200MHz will generate a 1us tick.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 24,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R23",
+   "text": "This version of the timer operates from a single fixed clock.",
+   "quote": "In this version, the timer only supports a single fixed clock",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 26,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R24",
+   "text": "Each hart has its own tick generator and counter, so the number of prescalers, steps and mtime registers equals the number of harts.",
+   "quote": "Each hart has a set of tick generator and counter.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 32,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R25",
+   "text": "Each hart may have multiple sets of mtimecmp registers, comparator logic and expire interrupt signals.",
+   "quote": "Each hart can have multiple sets of `mtimecmp`, comparator logic, and expire\ninterrupt signals.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 35,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R26",
+   "text": "This version of the timer IP is configured with exactly one hart and one timer per hart.",
+   "quote": "This version of the IP is fixed to have one Hart and one\nTimer per Hart.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 36,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R27",
+   "text": "Each timer has its own separate interrupt, and each hart has its own set of interrupt enable and interrupt state registers.",
+   "quote": "It has separate interrupts per timer and a set of interrupt enable and state\nregisters per Hart.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 40,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R28",
+   "text": "The prescale field of the hart configuration register occupies bits 11:0.",
+   "quote": "{ bits: \"11:0\", name: \"prescale\", desc: \"Prescaler to generate tick\" },",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 69,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R29",
+   "text": "The step field of the hart configuration register occupies bits 23:16.",
+   "quote": "{ bits: \"23:16\", name: \"step\", resval: \"0x1\", desc: \"Incremental value for each tick\" },",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 70,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R30",
+   "text": "The step field of the hart configuration register resets to 0x1.",
+   "quote": "resval: \"0x1\"",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/theory_of_operation.md",
+   "line": 70,
+   "kind": "reset",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R31",
+   "text": "Software must configure the prescaler and step fields before activating the timer.",
+   "quote": "Software is expected to configure `prescaler` and `step` before activating the\ntimer.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 5,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R32",
+   "text": "To change the prescaler or step fields, software must first de-activate the timer.",
+   "quote": "If software wants to change these fields, it should de-activate the\ntimer and then proceed.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 7,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R33",
+   "text": "The timer value registers and the compare registers are each 64 bits wide.",
+   "quote": "The timer IP has 64-bit timer value registers and 64-bit compare registers.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 12,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R34",
+   "text": "The timer register interface uses a 32-bit data width, so a 64-bit value cannot be accessed in a single request.",
+   "quote": "register interface, however, is set to 32-bit data width.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 13,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R35",
+   "text": "The timer provides no latching or blocking mechanism to keep the 64-bit timer value consistent across two separate 32-bit reads.",
+   "quote": "The IP doesn't have a latching or blocking mechanism to avoid this issue.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 17,
+   "kind": "register",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R36",
+   "text": "After software modifies mtime, it must write mtimecmp afterwards to clear any pending interrupt condition.",
+   "quote": "If the value of `mtime` is modified in this manner then `mtimecmp` shall be\nwritten after `mtime` in order to clear any pending interrupt condition.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 67,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R37",
+   "text": "The comparison between mtime and mtimecmp is unsigned.",
+   "quote": "because an unsigned comparison is done\nbetween `mtime` and `mtimecmp`",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 73,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R38",
+   "text": "When mtime passes the comparison value, the interrupt is raised and its source is indicated in the corresponding bit of the interrupt status register.",
+   "quote": "the interrupt will\n   be raised and the source indicated in the corresponding bit of the interrupt\n   status register.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 77,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R39",
+   "text": "On reaching the end of the 64-bit range, mtime wraps to zero and continues to increment.",
+   "quote": "`mtime` value could wrap to zero (and continue to increment)",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 80,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R40",
+   "text": "With a step value above 1, a single tick can carry mtime from below mtimecmp past the end of the 64-bit range, skipping the comparison value so that no interrupt is raised.",
+   "quote": "one tick can also carry\n   `mtime` from below `mtimecmp` past the end of the range, so `mtime` skips\n   the comparison value and the interrupt is not raised.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 82,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R41",
+   "text": "If mtimecmp is set to a value smaller than the current mtime, an interrupt is signaled immediately.",
+   "quote": "it would make `mtime`\n   greater than `mtimecmp` and immediately signal an interrupt.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 88,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R42",
+   "text": "For any nonzero step, the last value of mtime before it wraps is always at least 0xFFFF_FFFF_FFFF_FFFF - step + 1, so a mtimecmp set to that value is always reached.",
+   "quote": "Setting `mtimecmp` to\n   `0xFFFF_FFFF_FFFF_FFFF - step + 1` works for any nonzero `step`, since the\n   last value of `mtime` before it wraps is always at least that large.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 96,
+   "kind": "functional",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R43",
+   "text": "The timer generates an interrupt whenever mtime is greater than or equal to mtimecmp.",
+   "quote": "If `mtime` is greater than or equal to the value of `mtimecmp`, the interrupt is generated from the RV_TIMER module.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 102,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R44",
+   "text": "Writing 1 to the interrupt status register clears the timer interrupt.",
+   "quote": "Clearing the interrupt can be done by writing 1 into the Interrupt Status register",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 104,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R45",
+   "text": "Updating the memory-mapped mtimecmp registers clears the timer interrupt.",
+   "quote": "requires the interrupt to be cleared by updating `mtimecmp` memory-mapped CSRs.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 105,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  },
+  {
+   "id": "R46",
+   "text": "A write to either COMPARE_LOWER0_0 or COMPARE_UPPER0_0 can clear the timer interrupt source.",
+   "quote": "In this case both [`COMPARE_LOWER0_0`](../../spi_device/data/spi_device.hjson#compare_lower0_0) and [`COMPARE_UPPER0_0`](../../spi_device/data/spi_device.hjson#compare_upper0_0) can clear the interrupt source.",
+   "source_file": "opentitan/hw/ip/rv_timer/doc/programmers_guide.md",
+   "line": 106,
+   "kind": "interrupt",
+   "line_corrected": false,
+   "verified": true
+  }
+ ],
+ "rejected": []
+}

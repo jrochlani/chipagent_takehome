@@ -1,0 +1,52 @@
+{
+ "purpose": "extract_rules_rv_timer.hjson",
+ "backend": "claude_cli",
+ "model_requested": null,
+ "system": "You are a precise hardware verification assistant. Follow the user's formatting instructions exactly.",
+ "prompt": "<!-- prompt: extract_rules | version: 1 | used by: atlas/agents/extract_rules.py -->\nYou are reading one source document that describes a small hardware block: a RISC-V timer called rv_timer. Your job is to list the individual REQUIREMENTS (rules) that the document states about how the hardware must behave or be configured.\n\nThe document is shown below with a line number in front of every line, in the form `NNN| text`. The number and the `|` are NOT part of the document.\n\nSource file: opentitan/hw/ip/rv_timer/data/rv_timer.hjson\nThis is an excerpt of a configuration file: the list of named features and security countermeasures of the block.\n\n===== DOCUMENT START =====\n  92|   features: [\n  93|     { name: \"RV_TIMER.RISCV_CSRS_INTEGRATION\",\n  94|       desc: '''\n  95|             The RV_TIMER block is integrated with the RISC-V CSRs `mtime` and `mtimecmp`.\n  96|             '''\n  97|     },\n  98|     { name: \"RV_TIMER.ENABLE\",\n  99|       desc: '''\n 100|             Enable timer with CTRL CSR.\n 101|             '''\n 102|     },\n 103|     { name: \"RV_TIMER.DISABLE\",\n 104|       desc: '''\n 105|             Disable timer with CTRL CSR.\n 106|             '''\n 107|     },\n 108|     { name: \"RV_TIMER.INTERRUPT\",\n 109|       desc: '''\n 110|             The timer triggers interrupts when the counter register matches the compare register.\n 111|             '''\n 112|     },\n 113|     { name: \"RV_TIMER.CONFIG\",\n 114|       desc: '''\n 115|             Configures the tick period.\n 116|             '''\n 117|     },\n 118|     { name: \"RV_TIMER.COUNTER\",\n 119|       desc: '''\n 120|             The timer has a 64-bit counter that wraps.\n 121|             '''\n 122|     },\n 123|     { name: \"RV_TIMER.COMPARE\",\n 124|       desc: '''\n 125|             The timer has a 64-bit compare register that triggers an interrupt when it matches the counter.\n 126|             '''\n 127|     },\n 128|   ],\n 129|   no_auto_intr_regs: \"true\",\n 130|   countermeasures: [\n 131|     { name: \"BUS.INTEGRITY\"\n 132|       desc: \"End-to-end bus integrity scheme.\"\n 133|     }\n 134|   ]\n===== DOCUMENT END =====\n\n## What counts as a rule\n\nA rule is one specific, checkable statement about the hardware: something a verification engineer could write a test or an assertion for. Examples of the KIND of thing to look for (do not copy these words): how a counter changes, when a signal is raised, what a register field does, what a reset value is, what software must do before a setting changes, what protection exists.\n\nDo NOT list: general introductions, marketing or overview sentences, pointers to other documents, or advice that cannot be checked against the hardware. Do not combine two different rules into one; do not split one rule into several. Only use what this document actually says. Do not use outside knowledge about timers or RISC-V, and do not invent rules.\n\n## Output format\n\nReply with ONLY a JSON array, no prose before or after, no markdown code fence. Each element is an object with exactly these keys:\n\n- \"text\": one self-contained sentence stating the rule in your own words, so it makes sense without the document.\n- \"quote\": the exact words from the document that state the rule, copied character for character. It must be a contiguous piece of the document (one line, or several consecutive lines). Do NOT include the line-number prefix. Do NOT use \"...\" to skip words. Do NOT change, fix or reformat anything, including backticks and punctuation. Keep it as short as it can be while still stating the rule.\n- \"line\": the integer line number where the quote starts, read from the number in front of that line.\n- \"kind\": one of \"functional\" (counting, ticks, comparing, enabling, how the timer behaves), \"register\" (register or field layout, widths, access, how software reads or writes them), \"reset\" (values or behavior at reset), \"interrupt\" (interrupts and alerts), \"security\" (integrity, protection, countermeasures).\n\nIf the document contains no rules, reply with `[]`.\n",
+ "response": "[{\"text\":\"The RV_TIMER block is integrated with the RISC-V CSRs mtime and mtimecmp.\",\"quote\":\"The RV_TIMER block is integrated with the RISC-V CSRs `mtime` and `mtimecmp`.\",\"line\":95,\"kind\":\"register\"},{\"text\":\"Software can enable the timer by writing the CTRL CSR.\",\"quote\":\"Enable timer with CTRL CSR.\",\"line\":100,\"kind\":\"functional\"},{\"text\":\"Software can disable the timer by writing the CTRL CSR.\",\"quote\":\"Disable timer with CTRL CSR.\",\"line\":105,\"kind\":\"functional\"},{\"text\":\"The timer raises an interrupt when the counter register value matches the compare register value.\",\"quote\":\"The timer triggers interrupts when the counter register matches the compare register.\",\"line\":110,\"kind\":\"interrupt\"},{\"text\":\"The tick period of the timer is configurable.\",\"quote\":\"Configures the tick period.\",\"line\":115,\"kind\":\"functional\"},{\"text\":\"The timer counter is 64 bits wide.\",\"quote\":\"The timer has a 64-bit counter\",\"line\":120,\"kind\":\"register\"},{\"text\":\"The timer counter wraps around when it overflows.\",\"quote\":\"The timer has a 64-bit counter that wraps.\",\"line\":120,\"kind\":\"functional\"},{\"text\":\"The timer compare register is 64 bits wide.\",\"quote\":\"The timer has a 64-bit compare register\",\"line\":125,\"kind\":\"register\"},{\"text\":\"The block implements an end-to-end bus integrity scheme as a security countermeasure.\",\"quote\":\"End-to-end bus integrity scheme.\",\"line\":132,\"kind\":\"security\"}]",
+ "meta": {
+  "models": [
+   "claude-opus-5-5"
+  ],
+  "usage": {
+   "input_tokens": 2,
+   "cache_creation_input_tokens": 2050,
+   "cache_read_input_tokens": 0,
+   "output_tokens": 554,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 2050,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 554,
+     "cache_read_input_tokens": 0,
+     "cache_creation_input_tokens": 2050,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2050
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "cost_usd": 0.027488,
+  "stop_reason": "end_turn"
+ },
+ "error": null,
+ "started": "2026-12-03T20:21:39-0800",
+ "seconds": 5.6
+}
