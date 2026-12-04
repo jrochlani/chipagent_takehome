@@ -40,7 +40,10 @@ def lint(name, top, files):
     p = subprocess.run(["bash", "-c", f'source "{ENV}" && ' + " ".join(f'"{c}"' for c in cmd)], capture_output=True, text=True, cwd=REPO_ROOT)
     log = p.stdout + p.stderr
     log = "".join(l for l in log.splitlines(True) if "Walltime" not in l and "Built from" not in l)   # run-to-run noise (timing, size depends on path length); not findings
-    (OUT / f"{name}.log").write_text("$ " + " ".join(cmd).replace(str(REPO_ROOT) + "/", "") + "\n\n" + log.replace(str(REPO_ROOT) + "/", ""))
+    text = log.replace(str(REPO_ROOT) + "/", "")
+    # Verilator pads continuation lines to line up under the (absolute) path; that padding depends on where the repo lives, so normalize it.
+    text = "".join(("      " + l.lstrip() if l.lstrip().startswith((":", "...")) else l) for l in text.splitlines(True))
+    (OUT / f"{name}.log").write_text("$ " + " ".join(cmd).replace(str(REPO_ROOT) + "/", "") + "\n\n" + text)
     by_code, by_origin, by_pair, errors, samples = Counter(), Counter(), Counter(), 0, {}
     for line in log.splitlines():
         m = WARN.match(line)

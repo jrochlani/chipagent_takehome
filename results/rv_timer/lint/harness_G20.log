@@ -4,128 +4,128 @@ $ verilator --lint-only -Wall -Wno-fatal --top-module atlas_harness -Iopentitan/
 %Warning-DECLFILENAME: formal/rv_timer/G20/harness.sv:3:8: Filename 'harness' does not match MODULE name: 'atlas_harness'
     3 | module atlas_harness (
       |        ^~~~~~~~~~~~~
-                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
-                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+      ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+      ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:19:17: Procedural assignment to declaration with initial value: 'first'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    19 |   logic first = 1'b1; logic past_valid = 1'b0;
       |                 ^~~~
                       formal/rv_timer/G20/harness.sv:29:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    29 |     first <= 1'b0; past_valid <= rst_ni;
       |     ^~~~~
-                      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.055
-                      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
+      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.055
+      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:19:42: Procedural assignment to declaration with initial value: 'past_valid'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    19 |   logic first = 1'b1; logic past_valid = 1'b0;
       |                                          ^~~~
                       formal/rv_timer/G20/harness.sv:29:20: ... Location of variable process write
-                                                                                           : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    29 |     first <= 1'b0; past_valid <= rst_ni;
       |                    ^~~~~~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:20:20: Procedural assignment to declaration with initial value: 'active_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    20 |   logic active_q = '0;
       |                    ^~
                       formal/rv_timer/G20/harness.sv:30:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    30 |     active_q <= active;
       |     ^~~~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:20:9: Signal is not used: 'active_q'
-                                                                                           : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    20 |   logic active_q = '0;
       |         ^~~~~~~~
-                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
-                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+      ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+      ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:21:30: Procedural assignment to declaration with initial value: 'prescaler_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    21 |   logic [11:0] prescaler_q = '0;
       |                              ^~
                       formal/rv_timer/G20/harness.sv:31:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    31 |     prescaler_q <= prescaler;
       |     ^~~~~~~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:21:16: Signal is not used: 'prescaler_q'
-                                                                                            : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    21 |   logic [11:0] prescaler_q = '0;
       |                ^~~~~~~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:22:24: Procedural assignment to declaration with initial value: 'step_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    22 |   logic [7:0] step_q = '0;
       |                        ^~
                       formal/rv_timer/G20/harness.sv:32:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    32 |     step_q <= step;
       |     ^~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:22:15: Signal is not used: 'step_q'
-                                                                                            : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    22 |   logic [7:0] step_q = '0;
       |               ^~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:23:26: Procedural assignment to declaration with initial value: 'mtime_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    23 |   logic [63:0] mtime_q = '0;
       |                          ^~
                       formal/rv_timer/G20/harness.sv:33:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    33 |     mtime_q <= mtime;
       |     ^~~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:23:16: Signal is not used: 'mtime_q'
-                                                                                            : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    23 |   logic [63:0] mtime_q = '0;
       |                ^~~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:24:30: Procedural assignment to declaration with initial value: 'mtimecmp0_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    24 |   logic [63:0] mtimecmp0_q = '0;
       |                              ^~
                       formal/rv_timer/G20/harness.sv:34:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    34 |     mtimecmp0_q <= mtimecmp0;
       |     ^~~~~~~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:25:18: Procedural assignment to declaration with initial value: 'tick_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    25 |   logic tick_q = '0;
       |                  ^~
                       formal/rv_timer/G20/harness.sv:35:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    35 |     tick_q <= tick;
       |     ^~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:25:9: Signal is not used: 'tick_q'
-                                                                                           : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    25 |   logic tick_q = '0;
       |         ^~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:26:28: Procedural assignment to declaration with initial value: 'mtime_d_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    26 |   logic [63:0] mtime_d_q = '0;
       |                            ^~
                       formal/rv_timer/G20/harness.sv:36:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    36 |     mtime_d_q <= mtime_d;
       |     ^~~~~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:26:16: Signal is not used: 'mtime_d_q'
-                                                                                            : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    26 |   logic [63:0] mtime_d_q = '0;
       |                ^~~~~~~~~
 %Warning-PROCASSINIT: formal/rv_timer/G20/harness.sv:27:19: Procedural assignment to declaration with initial value: 'intr0_q'
-                                                                                           : ... note: In instance 'atlas_harness'
-                                                                                           : ... Location of variable initialization
+      : ... note: In instance 'atlas_harness'
+      : ... Location of variable initialization
    27 |   logic intr0_q = '0;
       |                   ^~
                       formal/rv_timer/G20/harness.sv:37:5: ... Location of variable process write
-                                                                                          : ... Perhaps should initialize instead using a reset in this process
+      : ... Perhaps should initialize instead using a reset in this process
    37 |     intr0_q <= intr0;
       |     ^~~~~~~
 %Warning-UNUSEDSIGNAL: formal/rv_timer/G20/harness.sv:27:9: Signal is not used: 'intr0_q'
-                                                                                           : ... note: In instance 'atlas_harness'
+      : ... note: In instance 'atlas_harness'
    27 |   logic intr0_q = '0;
       |         ^~~~~~~
 %Warning-SYNCASYNCNET: formal/rv_timer/G20/harness.sv:4:34: Signal flopped as both synchronous and async: 'rst_ni'
@@ -135,5 +135,5 @@ $ verilator --lint-only -Wall -Wno-fatal --top-module atlas_harness -Iopentitan/
                        formal/rv_timer/G20/harness.sv:29:34: ... Location of sync usage
    29 |     first <= 1'b0; past_valid <= rst_ni;
       |                                  ^~~~~~
-                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.055
-                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
+      ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.055
+      ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.
