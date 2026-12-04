@@ -1,0 +1,16 @@
+# Tools and the cloned design: never committed
+tools/
+opentitan/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# macOS
+.DS_Store
+
+# SymbiYosys work directories
+formal/**/*_prove/
+formal/**/*_cover/
+formal/smoke/smoke/
