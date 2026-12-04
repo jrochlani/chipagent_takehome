@@ -8,9 +8,18 @@ IP_DIR = OPENTITAN / "hw" / "ip" / "rv_timer"
 
 
 def rel(path):
-    """Path as shown in graph nodes: relative to our repo root when possible."""
+    """Path as shown in graph nodes: relative to our repo root when possible.
+
+    `opentitan/` may be a symlink to a checkout elsewhere (resolve() then leaves the repo), so a path inside the real
+    OpenTitan folder is still written as `opentitan/...`. That keeps every result file identical on any machine.
+    """
     path = Path(path).resolve()
-    return str(path.relative_to(REPO_ROOT)) if path.is_relative_to(REPO_ROOT) else str(path)
+    if path.is_relative_to(REPO_ROOT):
+        return str(path.relative_to(REPO_ROOT))
+    ot = OPENTITAN.resolve()
+    if path.is_relative_to(ot):
+        return str(Path("opentitan") / path.relative_to(ot))
+    return str(path)
 
 
 def find_line(lines, name, start=0):
