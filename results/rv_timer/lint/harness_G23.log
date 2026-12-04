@@ -1,0 +1,627 @@
+$ verilator --lint-only -Wall -Wno-fatal --top-module atlas_harness -Iopentitan/hw/ip/prim/rtl opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv opentitan/hw/ip/prim/rtl/prim_subreg_pkg.sv opentitan/hw/ip/prim/rtl/prim_util_pkg.sv opentitan/hw/top_earlgrey/rtl/top_pkg.sv opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv opentitan/hw/ip/tlul/rtl/tlul_pkg.sv opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv opentitan/hw/ip/prim/rtl/prim_alert_sender.sv opentitan/hw/ip/prim/rtl/prim_cdc_rand_delay.sv opentitan/hw/ip/prim/rtl/prim_diff_decode.sv opentitan/hw/ip/prim/rtl/prim_intr_hw.sv opentitan/hw/ip/prim/rtl/prim_onehot_check.sv opentitan/hw/ip/prim/rtl/prim_onehot_enc.sv opentitan/hw/ip/prim/rtl/prim_reg_we_check.sv opentitan/hw/ip/prim/rtl/prim_sec_anchor_buf.sv opentitan/hw/ip/prim/rtl/prim_sec_anchor_flop.sv opentitan/hw/ip/prim/rtl/prim_secded_137_128_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_137_128_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_22_16_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_22_16_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_28_22_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_28_22_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_39_32_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_39_32_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_64_57_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_64_57_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_72_64_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_72_64_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_137_128_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_137_128_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_22_16_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_22_16_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_39_32_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_39_32_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_72_64_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_72_64_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_76_68_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_hamming_76_68_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_137_128_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_137_128_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_22_16_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_22_16_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_28_22_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_28_22_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_72_64_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_72_64_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_137_128_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_137_128_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_22_16_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_22_16_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_39_32_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_39_32_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_72_64_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_72_64_enc.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_76_68_dec.sv opentitan/hw/ip/prim/rtl/prim_secded_inv_hamming_76_68_enc.sv opentitan/hw/ip/prim/rtl/prim_subreg.sv opentitan/hw/ip/prim/rtl/prim_subreg_arb.sv opentitan/hw/ip/prim/rtl/prim_subreg_ext.sv opentitan/hw/ip/prim_generic/rtl/prim_buf.sv opentitan/hw/ip/prim_generic/rtl/prim_flop.sv opentitan/hw/ip/prim_generic/rtl/prim_flop_2sync.sv opentitan/hw/ip/prim_generic/rtl/prim_xnor2.sv opentitan/hw/ip/rv_timer/rtl/rv_timer.sv opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv opentitan/hw/ip/rv_timer/rtl/timer_core.sv opentitan/hw/ip/tlul/rtl/tlul_adapter_reg.sv opentitan/hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv opentitan/hw/ip/tlul/rtl/tlul_data_integ_dec.sv opentitan/hw/ip/tlul/rtl/tlul_data_integ_enc.sv opentitan/hw/ip/tlul/rtl/tlul_err.sv opentitan/hw/ip/tlul/rtl/tlul_rsp_intg_gen.sv formal/rv_timer/G23/harness.sv
+
+- V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-475-g098158e4a (mod)
+- Verilator: Built from 25.404 MB sources in 81 modules, into 0.111 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.078 s (elab=0.023, cvt=0.019, bld=0.000); cpu 0.077 s on 1 threads; allocated 36.250 MB
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:94:6: Instance pin connected by name with empty reference: 'level_o'
+   94 |     .level_o  (             ),
+      |      ^~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:95:6: Instance pin connected by name with empty reference: 'rise_o'
+   95 |     .rise_o   (             ),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:96:6: Instance pin connected by name with empty reference: 'fall_o'
+   96 |     .fall_o   (             ),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:122:6: Instance pin connected by name with empty reference: 'rise_o'
+  122 |     .rise_o   (            ),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:123:6: Instance pin connected by name with empty reference: 'fall_o'
+  123 |     .fall_o   (            ),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:124:6: Instance pin connected by name with empty reference: 'event_o'
+  124 |     .event_o  (            ),
+      |      ^~~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer.sv:163:8: Instance pin connected by name with empty reference: 'alert_ack_o'
+  163 |       .alert_ack_o   (               ),
+      |        ^~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer.sv:164:8: Instance pin connected by name with empty reference: 'alert_state_o'
+  164 |       .alert_state_o (               ),
+      |        ^~~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:114:6: Instance pin connected by name with empty reference: 'intg_error_o'
+  114 |     .intg_error_o(),
+      |      ^~~~~~~~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:184:6: Instance pin connected by name with empty reference: 'qre'
+  184 |     .qre    (),
+      |      ^~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:187:6: Instance pin connected by name with empty reference: 'ds'
+  187 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:188:6: Instance pin connected by name with empty reference: 'qs'
+  188 |     .qs     ()
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:213:6: Instance pin connected by name with empty reference: 'q'
+  213 |     .q      (),
+      |      ^
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:214:6: Instance pin connected by name with empty reference: 'ds'
+  214 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:242:6: Instance pin connected by name with empty reference: 'qe'
+  242 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:244:6: Instance pin connected by name with empty reference: 'ds'
+  244 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:272:6: Instance pin connected by name with empty reference: 'qe'
+  272 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:274:6: Instance pin connected by name with empty reference: 'ds'
+  274 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:302:6: Instance pin connected by name with empty reference: 'qe'
+  302 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:304:6: Instance pin connected by name with empty reference: 'ds'
+  304 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:323:6: Instance pin connected by name with empty reference: 'qre'
+  323 |     .qre    (),
+      |      ^~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:326:6: Instance pin connected by name with empty reference: 'ds'
+  326 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:327:6: Instance pin connected by name with empty reference: 'qs'
+  327 |     .qs     ()
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:353:6: Instance pin connected by name with empty reference: 'qe'
+  353 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:355:6: Instance pin connected by name with empty reference: 'ds'
+  355 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:381:6: Instance pin connected by name with empty reference: 'qe'
+  381 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:383:6: Instance pin connected by name with empty reference: 'ds'
+  383 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:410:6: Instance pin connected by name with empty reference: 'qe'
+  410 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:412:6: Instance pin connected by name with empty reference: 'ds'
+  412 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:439:6: Instance pin connected by name with empty reference: 'qe'
+  439 |     .qe     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:441:6: Instance pin connected by name with empty reference: 'ds'
+  441 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:481:6: Instance pin connected by name with empty reference: 'ds'
+  481 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:522:6: Instance pin connected by name with empty reference: 'ds'
+  522 |     .ds     (),
+      |      ^~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv:26:6: Instance pin connected by name with empty reference: 'data_o'
+   26 |     .data_o(),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv:27:6: Instance pin connected by name with empty reference: 'syndrome_o'
+   27 |     .syndrome_o(),
+      |      ^~~~~~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/tlul/rtl/tlul_data_integ_dec.sv:20:6: Instance pin connected by name with empty reference: 'data_o'
+   20 |     .data_o(),
+      |      ^~~~~~
+%Warning-PINCONNECTEMPTY: opentitan/hw/ip/tlul/rtl/tlul_data_integ_dec.sv:21:6: Instance pin connected by name with empty reference: 'syndrome_o'
+   21 |     .syndrome_o(),
+      |      ^~~~~~~~~~
+%Warning-DECLFILENAME: formal/rv_timer/G23/harness.sv:3:8: Filename 'harness' does not match MODULE name: 'atlas_harness'
+    3 | module atlas_harness (
+      |        ^~~~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/DECLFILENAME?v=5.055
+                       ... Use "/* verilator lint_off DECLFILENAME */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: opentitan/hw/ip/prim/rtl/prim_diff_decode.sv:162:28: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'skew_cnt_q' generates 1 bits.
+                                                                                                          : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack'
+  162 |             if (skew_cnt_q < SkewCycles) begin
+      |                            ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:7:22: Signal is not used: 'tl_o'
+                                                                                           : ... note: In instance 'atlas_harness'
+    7 |   tlul_pkg::tl_d2h_t tl_o; prim_alert_pkg::alert_tx_t [0:0] alert_tx_o;
+      |                      ^~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:7:61: Signal is not used: 'alert_tx_o'
+                                                                                           : ... note: In instance 'atlas_harness'
+    7 |   tlul_pkg::tl_d2h_t tl_o; prim_alert_pkg::alert_tx_t [0:0] alert_tx_o;
+      |                                                             ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:8:34: Signal is not used: 'racl_error_o'
+                                                                                           : ... note: In instance 'atlas_harness'
+    8 |   top_racl_pkg::racl_error_log_t racl_error_o; logic dut_intr_o;
+      |                                  ^~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:24:17: Procedural assignment to declaration with initial value: 'first'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   24 |   logic first = 1'b1; logic past_valid = 1'b0;
+      |                 ^~~~
+                      formal/rv_timer/G23/harness.sv:39:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   39 |     first <= 1'b0; past_valid <= rst_ni;
+      |     ^~~~~
+                      ... For warning description see https://verilator.org/warn/PROCASSINIT?v=5.055
+                      ... Use "/* verilator lint_off PROCASSINIT */" and lint_on around source to disable this message.
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:24:42: Procedural assignment to declaration with initial value: 'past_valid'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   24 |   logic first = 1'b1; logic past_valid = 1'b0;
+      |                                          ^~~~
+                      formal/rv_timer/G23/harness.sv:39:20: ... Location of variable process write
+                                                                                           : ... Perhaps should initialize instead using a reset in this process
+   39 |     first <= 1'b0; past_valid <= rst_ni;
+      |                    ^~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:25:20: Procedural assignment to declaration with initial value: 'active_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   25 |   logic active_q = '0;
+      |                    ^~
+                      formal/rv_timer/G23/harness.sv:40:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   40 |     active_q <= active;
+      |     ^~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:25:9: Signal is not used: 'active_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   25 |   logic active_q = '0;
+      |         ^~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:26:26: Procedural assignment to declaration with initial value: 'mtime_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   26 |   logic [63:0] mtime_q = '0;
+      |                          ^~
+                      formal/rv_timer/G23/harness.sv:41:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   41 |     mtime_q <= mtime;
+      |     ^~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:26:16: Signal is not used: 'mtime_q'
+                                                                                            : ... note: In instance 'atlas_harness'
+   26 |   logic [63:0] mtime_q = '0;
+      |                ^~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:27:30: Procedural assignment to declaration with initial value: 'mtimecmp0_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   27 |   logic [63:0] mtimecmp0_q = '0;
+      |                              ^~
+                      formal/rv_timer/G23/harness.sv:42:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   42 |     mtimecmp0_q <= mtimecmp0;
+      |     ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:27:16: Signal is not used: 'mtimecmp0_q'
+                                                                                            : ... note: In instance 'atlas_harness'
+   27 |   logic [63:0] mtimecmp0_q = '0;
+      |                ^~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:28:18: Procedural assignment to declaration with initial value: 'tick_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   28 |   logic tick_q = '0;
+      |                  ^~
+                      formal/rv_timer/G23/harness.sv:43:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   43 |     tick_q <= tick;
+      |     ^~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:28:9: Signal is not used: 'tick_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   28 |   logic tick_q = '0;
+      |         ^~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:29:28: Procedural assignment to declaration with initial value: 'mtime_d_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   29 |   logic [63:0] mtime_d_q = '0;
+      |                            ^~
+                      formal/rv_timer/G23/harness.sv:44:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   44 |     mtime_d_q <= mtime_d;
+      |     ^~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:29:16: Signal is not used: 'mtime_d_q'
+                                                                                            : ... note: In instance 'atlas_harness'
+   29 |   logic [63:0] mtime_d_q = '0;
+      |                ^~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:30:22: Procedural assignment to declaration with initial value: 'intr_set_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   30 |   logic intr_set_q = '0;
+      |                      ^~
+                      formal/rv_timer/G23/harness.sv:45:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   45 |     intr_set_q <= intr_set;
+      |     ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:30:9: Signal is not used: 'intr_set_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   30 |   logic intr_set_q = '0;
+      |         ^~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:31:26: Procedural assignment to declaration with initial value: 'cmp_lower_qe_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   31 |   logic cmp_lower_qe_q = '0;
+      |                          ^~
+                      formal/rv_timer/G23/harness.sv:46:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   46 |     cmp_lower_qe_q <= cmp_lower_qe;
+      |     ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:32:26: Procedural assignment to declaration with initial value: 'cmp_upper_qe_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   32 |   logic cmp_upper_qe_q = '0;
+      |                          ^~
+                      formal/rv_timer/G23/harness.sv:47:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   47 |     cmp_upper_qe_q <= cmp_upper_qe;
+      |     ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:33:29: Procedural assignment to declaration with initial value: 'mtimecmp_update_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   33 |   logic mtimecmp_update_q = '0;
+      |                             ^~
+                      formal/rv_timer/G23/harness.sv:48:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   48 |     mtimecmp_update_q <= mtimecmp_update;
+      |     ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:33:9: Signal is not used: 'mtimecmp_update_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   33 |   logic mtimecmp_update_q = '0;
+      |         ^~~~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:34:26: Procedural assignment to declaration with initial value: 'intr_state_q_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   34 |   logic intr_state_q_q = '0;
+      |                          ^~
+                      formal/rv_timer/G23/harness.sv:49:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   49 |     intr_state_q_q <= intr_state_q;
+      |     ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:35:27: Procedural assignment to declaration with initial value: 'intr_state_de_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   35 |   logic intr_state_de_q = '0;
+      |                           ^~
+                      formal/rv_timer/G23/harness.sv:50:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   50 |     intr_state_de_q <= intr_state_de;
+      |     ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:35:9: Signal is not used: 'intr_state_de_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   35 |   logic intr_state_de_q = '0;
+      |         ^~~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:36:26: Procedural assignment to declaration with initial value: 'intr_state_d_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   36 |   logic intr_state_d_q = '0;
+      |                          ^~
+                      formal/rv_timer/G23/harness.sv:51:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   51 |     intr_state_d_q <= intr_state_d;
+      |     ^~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:36:9: Signal is not used: 'intr_state_d_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   36 |   logic intr_state_d_q = '0;
+      |         ^~~~~~~~~~~~~~
+%Warning-PROCASSINIT: formal/rv_timer/G23/harness.sv:37:20: Procedural assignment to declaration with initial value: 'intr_o_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+                                                                                           : ... Location of variable initialization
+   37 |   logic intr_o_q = '0;
+      |                    ^~
+                      formal/rv_timer/G23/harness.sv:52:5: ... Location of variable process write
+                                                                                          : ... Perhaps should initialize instead using a reset in this process
+   52 |     intr_o_q <= intr_o;
+      |     ^~~~~~~~
+%Warning-UNUSEDSIGNAL: formal/rv_timer/G23/harness.sv:37:9: Signal is not used: 'intr_o_q'
+                                                                                           : ... note: In instance 'atlas_harness'
+   37 |   logic intr_o_q = '0;
+      |         ^~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:195:25: Parameter is not used: 'Secded2216ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  195 |   parameter logic [5:0] Secded2216ZeroEcc = 6'h0;
+      |                         ^~~~~~~~~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.055
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:196:26: Parameter is not used: 'Secded2216ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  196 |   parameter logic [21:0] Secded2216ZeroWord = 22'h0;
+      |                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:204:25: Parameter is not used: 'Secded2822ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  204 |   parameter logic [5:0] Secded2822ZeroEcc = 6'h0;
+      |                         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:205:26: Parameter is not used: 'Secded2822ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  205 |   parameter logic [27:0] Secded2822ZeroWord = 28'h0;
+      |                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:213:25: Parameter is not used: 'Secded3932ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  213 |   parameter logic [6:0] Secded3932ZeroEcc = 7'h0;
+      |                         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:214:26: Parameter is not used: 'Secded3932ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  214 |   parameter logic [38:0] Secded3932ZeroWord = 39'h0;
+      |                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:222:25: Parameter is not used: 'Secded6457ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  222 |   parameter logic [6:0] Secded6457ZeroEcc = 7'h0;
+      |                         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:223:26: Parameter is not used: 'Secded6457ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  223 |   parameter logic [63:0] Secded6457ZeroWord = 64'h0;
+      |                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:231:25: Parameter is not used: 'Secded7264ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  231 |   parameter logic [7:0] Secded7264ZeroEcc = 8'h0;
+      |                         ^~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:232:26: Parameter is not used: 'Secded7264ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  232 |   parameter logic [71:0] Secded7264ZeroWord = 72'h0;
+      |                          ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:240:25: Parameter is not used: 'Secded137128ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  240 |   parameter logic [8:0] Secded137128ZeroEcc = 9'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:241:27: Parameter is not used: 'Secded137128ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  241 |   parameter logic [136:0] Secded137128ZeroWord = 137'h0;
+      |                           ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:249:25: Parameter is not used: 'SecdedHamming2216ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  249 |   parameter logic [5:0] SecdedHamming2216ZeroEcc = 6'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:250:26: Parameter is not used: 'SecdedHamming2216ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  250 |   parameter logic [21:0] SecdedHamming2216ZeroWord = 22'h0;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:258:25: Parameter is not used: 'SecdedHamming3932ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  258 |   parameter logic [6:0] SecdedHamming3932ZeroEcc = 7'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:259:26: Parameter is not used: 'SecdedHamming3932ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  259 |   parameter logic [38:0] SecdedHamming3932ZeroWord = 39'h0;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:267:25: Parameter is not used: 'SecdedHamming7264ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  267 |   parameter logic [7:0] SecdedHamming7264ZeroEcc = 8'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:268:26: Parameter is not used: 'SecdedHamming7264ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  268 |   parameter logic [71:0] SecdedHamming7264ZeroWord = 72'h0;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:276:25: Parameter is not used: 'SecdedHamming7668ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  276 |   parameter logic [7:0] SecdedHamming7668ZeroEcc = 8'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:277:26: Parameter is not used: 'SecdedHamming7668ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  277 |   parameter logic [75:0] SecdedHamming7668ZeroWord = 76'h0;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:285:25: Parameter is not used: 'SecdedHamming137128ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  285 |   parameter logic [8:0] SecdedHamming137128ZeroEcc = 9'h0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:286:27: Parameter is not used: 'SecdedHamming137128ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  286 |   parameter logic [136:0] SecdedHamming137128ZeroWord = 137'h0;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:294:25: Parameter is not used: 'SecdedInv2216ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  294 |   parameter logic [5:0] SecdedInv2216ZeroEcc = 6'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:295:26: Parameter is not used: 'SecdedInv2216ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  295 |   parameter logic [21:0] SecdedInv2216ZeroWord = 22'h2A0000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:303:25: Parameter is not used: 'SecdedInv2822ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  303 |   parameter logic [5:0] SecdedInv2822ZeroEcc = 6'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:304:26: Parameter is not used: 'SecdedInv2822ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  304 |   parameter logic [27:0] SecdedInv2822ZeroWord = 28'hA800000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:312:25: Parameter is not used: 'SecdedInv3932ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  312 |   parameter logic [6:0] SecdedInv3932ZeroEcc = 7'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:313:26: Parameter is not used: 'SecdedInv3932ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  313 |   parameter logic [38:0] SecdedInv3932ZeroWord = 39'h2A00000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:321:25: Parameter is not used: 'SecdedInv6457ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  321 |   parameter logic [6:0] SecdedInv6457ZeroEcc = 7'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:322:26: Parameter is not used: 'SecdedInv6457ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  322 |   parameter logic [63:0] SecdedInv6457ZeroWord = 64'h5400000000000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:330:25: Parameter is not used: 'SecdedInv7264ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  330 |   parameter logic [7:0] SecdedInv7264ZeroEcc = 8'hAA;
+      |                         ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:331:26: Parameter is not used: 'SecdedInv7264ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  331 |   parameter logic [71:0] SecdedInv7264ZeroWord = 72'hAA0000000000000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:339:25: Parameter is not used: 'SecdedInv137128ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  339 |   parameter logic [8:0] SecdedInv137128ZeroEcc = 9'hAA;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:340:27: Parameter is not used: 'SecdedInv137128ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  340 |   parameter logic [136:0] SecdedInv137128ZeroWord = 137'hAA00000000000000000000000000000000;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:348:25: Parameter is not used: 'SecdedInvHamming2216ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  348 |   parameter logic [5:0] SecdedInvHamming2216ZeroEcc = 6'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:349:26: Parameter is not used: 'SecdedInvHamming2216ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  349 |   parameter logic [21:0] SecdedInvHamming2216ZeroWord = 22'h2A0000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:357:25: Parameter is not used: 'SecdedInvHamming3932ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  357 |   parameter logic [6:0] SecdedInvHamming3932ZeroEcc = 7'h2A;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:358:26: Parameter is not used: 'SecdedInvHamming3932ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  358 |   parameter logic [38:0] SecdedInvHamming3932ZeroWord = 39'h2A00000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:366:25: Parameter is not used: 'SecdedInvHamming7264ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  366 |   parameter logic [7:0] SecdedInvHamming7264ZeroEcc = 8'hAA;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:367:26: Parameter is not used: 'SecdedInvHamming7264ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  367 |   parameter logic [71:0] SecdedInvHamming7264ZeroWord = 72'hAA0000000000000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:375:25: Parameter is not used: 'SecdedInvHamming7668ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  375 |   parameter logic [7:0] SecdedInvHamming7668ZeroEcc = 8'hAA;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:376:26: Parameter is not used: 'SecdedInvHamming7668ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  376 |   parameter logic [75:0] SecdedInvHamming7668ZeroWord = 76'hAA00000000000000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:384:25: Parameter is not used: 'SecdedInvHamming137128ZeroEcc'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  384 |   parameter logic [8:0] SecdedInvHamming137128ZeroEcc = 9'hAA;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:385:27: Parameter is not used: 'SecdedInvHamming137128ZeroWord'
+                                                                                                         : ... note: In instance 'atlas_harness'
+  385 |   parameter logic [136:0] SecdedInvHamming137128ZeroWord = 137'hAA00000000000000000000000000000000;
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/top_pkg.sv:13:16: Parameter is not used: 'TL_DUW'
+                                                                                                     : ... note: In instance 'atlas_harness'
+   13 | localparam int TL_DUW=14;    
+      |                ^~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/top_pkg.sv:18:25: Parameter is not used: 'AlertSkewCycles'
+                                                                                                     : ... note: In instance 'atlas_harness'
+   18 | localparam int unsigned AlertSkewCycles = 1;
+      |                         ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/top_pkg.sv:23:16: Parameter is not used: 'SecVolatileRawUnlockEn'
+                                                                                                     : ... note: In instance 'atlas_harness'
+   23 | localparam int SecVolatileRawUnlockEn = 0;
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:23:17: Parameter is not used: 'ErrorRsp'
+                                                                                                                  : ... note: In instance 'atlas_harness'
+   23 |   parameter bit ErrorRsp = 0;
+      |                 ^~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:58:31: Parameter is not used: 'RACL_POLICY_VEC_DEFAULT'
+                                                                                                                  : ... note: In instance 'atlas_harness'
+   58 |   parameter racl_policy_vec_t RACL_POLICY_VEC_DEFAULT = '0;
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:61:26: Parameter is not used: 'RACL_RANGE_T_DEFAULT'
+                                                                                                                  : ... note: In instance 'atlas_harness'
+   61 |   parameter racl_range_t RACL_RANGE_T_DEFAULT = '0;
+      |                          ^~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:64:29: Parameter is not used: 'RACL_POLICY_ROT_PRIVATE_RD'
+                                                                                                                  : ... note: In instance 'atlas_harness'
+   64 |   parameter racl_role_vec_t RACL_POLICY_ROT_PRIVATE_RD = 2'h0;
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:67:29: Parameter is not used: 'RACL_POLICY_ROT_PRIVATE_WR'
+                                                                                                                  : ... note: In instance 'atlas_harness'
+   67 |   parameter racl_role_vec_t RACL_POLICY_ROT_PRIVATE_WR = 2'h0;
+      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv:19:24: Parameter is not used: 'ALERT_TX_DEFAULT'
+                                                                                                       : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+   19 |   parameter alert_tx_t ALERT_TX_DEFAULT = '{alert_p:  1'b0,
+      |                        ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv:22:24: Parameter is not used: 'ALERT_RX_DEFAULT'
+                                                                                                       : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+   22 |   parameter alert_rx_t ALERT_RX_DEFAULT = '{ping_p: 1'b0,
+      |                        ^~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv:127:26: Parameter is not used: 'RV_TIMER_ALERT_TEST_RESVAL'
+                                                                                                              : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+  127 |   parameter logic [31:0] RV_TIMER_ALERT_TEST_RESVAL = 32'h 80000000;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv:128:25: Parameter is not used: 'RV_TIMER_ALERT_TEST_FATAL_FAULT_RESVAL'
+                                                                                                              : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+  128 |   parameter logic [0:0] RV_TIMER_ALERT_TEST_FATAL_FAULT_RESVAL = 1'h 0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv:129:25: Parameter is not used: 'RV_TIMER_ALERT_TEST_REGWEN_RESVAL'
+                                                                                                              : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+  129 |   parameter logic [0:0] RV_TIMER_ALERT_TEST_REGWEN_RESVAL = 1'h 1;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_pkg.sv:130:25: Parameter is not used: 'RV_TIMER_INTR_TEST0_RESVAL'
+                                                                                                              : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender'
+  130 |   parameter logic [0:0] RV_TIMER_INTR_TEST0_RESVAL = 1'h 0;
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: opentitan/hw/ip/tlul/rtl/tlul_err.sv:9:9: Signal is not used: 'clk_i'
+                                                                                                : ... note: In instance 'atlas_harness.dut.u_reg.u_reg_if.u_err'
+    9 |   input clk_i,
+      |         ^~~~~
+%Warning-UNUSEDSIGNAL: opentitan/hw/ip/tlul/rtl/tlul_err.sv:10:9: Signal is not used: 'rst_ni'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.u_reg.u_reg_if.u_err'
+   10 |   input rst_ni,
+      |         ^~~~~~
+%Warning-UNUSEDSIGNAL: opentitan/hw/ip/tlul/rtl/tlul_err.sv:12:18: Bits of signal are not used: 'tl_i'[104:102,99:92,55:24,0]
+                                                                                                  : ... note: In instance 'atlas_harness.dut.u_reg.u_reg_if.u_err'
+   12 |   input tl_h2d_t tl_i,
+      |                  ^~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_err.sv:17:18: Parameter is not used: 'IW'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.u_reg.u_reg_if.u_err'
+   17 |   localparam int IW  = $bits(tl_i.a_source);
+      |                  ^~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_err.sv:18:18: Parameter is not used: 'SZW'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.u_reg.u_reg_if.u_err'
+   18 |   localparam int SZW = $bits(tl_i.a_size);
+      |                  ^~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/prim/rtl/prim_onehot_check.sv:34:17: Parameter is not used: 'EnableAlertTriggerSVA'
+                                                                                                          : ... note: In instance 'atlas_harness.dut.u_reg.u_prim_reg_we_check.u_prim_onehot_check'
+   34 |   parameter bit EnableAlertTriggerSVA = 1
+      |                 ^~~~~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: opentitan/hw/ip/prim/rtl/prim_onehot_check.sv:37:34: Signal is not used: 'clk_i'
+                                                                                                           : ... note: In instance 'atlas_harness.dut.u_reg.u_prim_reg_we_check.u_prim_onehot_check'
+   37 |   input                          clk_i,
+      |                                  ^~~~~
+%Warning-UNUSEDSIGNAL: opentitan/hw/ip/prim/rtl/prim_onehot_check.sv:38:34: Signal is not used: 'rst_ni'
+                                                                                                           : ... note: In instance 'atlas_harness.dut.u_reg.u_prim_reg_we_check.u_prim_onehot_check'
+   38 |   input                          rst_ni,
+      |                                  ^~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:14:13: Parameter is not used: 'ArbiterImpl'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   14 |   parameter ArbiterImpl = "PPC";
+      |             ^~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:29:17: Parameter is not used: 'H2DCmdFullWidth'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   29 |   parameter int H2DCmdFullWidth = H2DCmdMaxWidth + H2DCmdIntgWidth;
+      |                 ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:32:17: Parameter is not used: 'D2HRspFullWidth'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   32 |   parameter int D2HRspFullWidth = D2HRspMaxWidth + D2HRspIntgWidth;
+      |                 ^~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:35:17: Parameter is not used: 'DataFullWidth'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   35 |   parameter int DataFullWidth   = DataMaxWidth + DataIntgWidth;
+      |                 ^~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:41:40: Parameter is not used: 'DataWhenInstrError'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   41 |   parameter logic [top_pkg::TL_DW-1:0] DataWhenInstrError = '0;
+      |                                        ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:44:40: Parameter is not used: 'DataWhenError'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   44 |   parameter logic [top_pkg::TL_DW-1:0] DataWhenError      = {top_pkg::TL_DW{1'b1}};
+      |                                        ^~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:89:23: Parameter is not used: 'TL_H2D_DEFAULT'
+                                                                                                 : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+   89 |   localparam tl_h2d_t TL_H2D_DEFAULT = '{
+      |                       ^~~~~~~~~~~~~~
+%Warning-UNUSEDPARAM: opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:133:23: Parameter is not used: 'TL_D2H_DEFAULT'
+                                                                                                  : ... note: In instance 'atlas_harness.dut.gen_alert_tx[0].u_prim_alert_sender.u_decode_ack.gen_async.i_sync_n.u_sync_2'
+  133 |   localparam tl_d2h_t TL_D2H_DEFAULT = '{
+      |                       ^~~~~~~~~~~~~~
+%Warning-SYNCASYNCNET: formal/rv_timer/G23/harness.sv:4:34: Signal flopped as both synchronous and async: 'rst_ni'
+                       opentitan/hw/ip/rv_timer/rtl/rv_timer_reg_top.sv:78:10: ... Location of async usage
+   78 |     if (!rst_ni) begin
+      |          ^~~~~~
+                       formal/rv_timer/G23/harness.sv:39:34: ... Location of sync usage
+   39 |     first <= 1'b0; past_valid <= rst_ni;
+      |                                  ^~~~~~
+                       ... For warning description see https://verilator.org/warn/SYNCASYNCNET?v=5.055
+                       ... Use "/* verilator lint_off SYNCASYNCNET */" and lint_on around source to disable this message.

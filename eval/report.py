@@ -18,6 +18,26 @@ def pct(r):
     return "n/a" if r["value"] is None else f"{r['num']}/{r['den']} ({100 * r['value']:.0f}%)"
 
 
+def extra_sections():
+    """Optional sections for checks that complement the proofs (lint now; simulation and impact tracing are added with their steps)."""
+    out, n = [], 7
+    lint = R / "lint" / "lint.json"
+    if lint.exists():
+        d = json.loads(lint.read_text())
+        ts = d["targets"]
+        core = ts[0]
+        hw = sum(t["by_origin"].get("generated harness", 0) for t in ts)
+        ot = sum(t["by_origin"].get("OpenTitan", 0) for t in ts)
+        out += [f"## {n}. Lint (Verilator)", "",
+                "A static check of the code, not of behavior. Run with `-Wall` and nothing suppressed (details: `results/rv_timer/lint/lint.md`).", "",
+                f"- **`timer_core.sv`: {core['warnings_total']} warnings, {core['errors']} errors.**",
+                f"- The {len(ts) - 1} generated harnesses: **{hw} warnings, {d['total_errors']} errors**. They are template warnings (start values for formal state, signals declared but unused by one property, "
+                "a file-name style rule, and the reset being sampled both asynchronously and synchronously). None is a width or logic warning, so none points at an AI-written expression.",
+                f"- {ot} more warnings come from OpenTitan's shared library files that the real `rv_timer` harnesses (G22, G23) compile. They are not in the RTL we verify and were not investigated.", ""]
+        n += 1
+    return out, n
+
+
 def build():
     sc, gaps, asr = J("scores.json"), J("gaps.json"), J("assertions.json")
     rules, links, ev, graph = J("rules.json"), J("links.json"), J("evidence.json"), J("graph.json")
@@ -67,6 +87,7 @@ def build():
         o += ["**Time comparison with a manual trace: not provided.** The manual-trace and review-time estimates are yours to give "
               "(`eval/time_estimate.json`); none is assumed here.", ""]
 
+    extra = extra_sections()
     o += ["## 3. Confirmed gap list", "",
           f"You confirmed **{a['real']}** gaps as `real`. You marked **{a['unsure']}** as `unsure`: real hardware behavior where the testplan does not "
           f"show whether anything checks it, so they were sent to formal. All {n_gap_props} are now proven:", "",
@@ -104,7 +125,8 @@ def build():
           "- Wrong links among those I labeled: 0. Wrong SVA timing or reset in the real run: 0 (wrong timing was seen only as a seeded test).",
           f"- **Biggest miss:** {a['false_alarm']} of {a['flagged']} flagged gaps were false alarms, because limitations and advice were extracted as requirements. Only your review caught this.",
           "- The evidence checker caught nothing. The mutation check found two real weaknesses (G22's guard, and no check of `>` versus `>=`).", "",
-          "## 7. Known limitations", "",
+          ] + extra[0] + [
+          f"## {extra[1]}. Known limitations", "",
           "- **UVM tests were not run.** They need a commercial simulator. The evidence checker only searches the test code for the registers a rule is about; "
           "it never shows that a test checks the behavior.",
           f"- **Formal coverage is narrow.** Properties are on `timer_core.sv` ({n_core} of {len(props)}; `mtime` and `mtimecmp` are free inputs there, so they do not show that "

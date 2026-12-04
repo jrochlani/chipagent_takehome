@@ -44,6 +44,7 @@ speaks, and a human behind every judgment.
 | O | Prove each property, retry with the counterexample up to 3 times, mutation-test them | solver; AI only to diagnose a failure |
 | P–R | Failure taxonomy, scoring, results report | no |
 | S | Clickable graph of rules, tests, signals | no |
+| lint | Verilator `--lint-only -Wall` on `timer_core.sv` and every generated harness | no |
 
 ## Trust model
 
@@ -71,7 +72,7 @@ python -m atlas run --ip rv_timer
 
 I tested this in a fresh `git clone` of this repo (with `opentitan/` and `tools/` linked in): it ran all stages in about 23 seconds and reproduced the committed results. That run reuses the saved AI outputs; a `--refresh-ai` run was not tested.
 
-That runs steps C to S, prints a table of stages with timings, and writes `results/rv_timer/report.md`,
+That runs steps C to S plus the extra checks (lint, and the simulation and change-impact checks once they are added), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
 `graph.html` and `run_summary.json`. Options: `--dry-run` (list the stages), `--skip-view`, `--refresh-ai`.
 
 - The **AI steps (I, J, N) reuse their saved outputs by default.** A fresh AI run produces different rules and so different gap
@@ -119,6 +120,7 @@ Full list with evidence in [results/rv_timer/failures.md](results/rv_timer/failu
 | `atlas/agents/` | rule extractor, linker, property drafter (AI) |
 | `atlas/evidence/` | deterministic evidence checker |
 | `atlas/gaps/` | gap hunter |
+| `atlas/lint/` | Verilator lint runner |
 | `atlas/formal/` | harness template, SymbiYosys runner, retry loop, mutation check |
 | `prompts/` | every AI prompt as a versioned file |
 | `formal/` | generated harnesses and SymbiYosys jobs, one folder per property |

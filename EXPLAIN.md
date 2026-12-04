@@ -771,3 +771,24 @@ cross-checked against the freshly generated `scores.json` and `run_summary.json`
 
 **Limits stated in the README:** built and tested only on macOS arm64; the Anthropic API path is written but untested; `--refresh-ai` was not tested
 end to end; and the results are for one IP and 36 labeled rows. The time comparison against a manual trace is still **not provided** because it needs your estimate.
+
+## Extra check 1: lint (Verilator)
+
+**What it does.** `python -m atlas.lint.run_lint` runs `verilator --lint-only -Wall` on the original `timer_core.sv` and on every
+generated formal harness (8 of them) and saves one log per target in `results/rv_timer/lint/`, plus a summary (`lint.md`, `lint.json`).
+Lint is a static check for suspicious code. **It says nothing about behavior.** Nothing is suppressed; `-Wno-fatal` only stops Verilator
+from aborting at the first warning so the whole log is written.
+
+**Result, reported as it came:**
+- **`timer_core.sv`: 0 warnings, 0 errors.**
+- The 8 harnesses: **170 warnings, 0 errors**, and only four kinds: start values on the harness's state variables (`PROCASSINIT`, 90, by design for formal),
+  signals the template declares that one property does not use (`UNUSEDSIGNAL`, 64), a file-name style rule (`DECLFILENAME`, 8), and `rst_ni` being used both
+  asynchronously (inside `timer_core`) and synchronously (in the harness history registers) (`SYNCASYNCNET`, 8). That last one is harmless in the formal model but would
+  be a clock-domain smell in real hardware, so I listed it as "worth knowing". There is no width or logic warning, so none points at an AI-written expression.
+- The two harnesses on the real `rv_timer` also compile 78 OpenTitan library files, which add **224 warnings in code I did not write** (counted twice, once per harness).
+  One kind, `WIDTHEXPAND` in `prim_diff_decode.sv`, is a real width mismatch in OpenTitan's library. It is not in the RTL we verify and I did not investigate it.
+
+**How I checked the linter itself:** a self-test (`--selftest`) feeds it a file with an undeclared name (it reports an error) and an 8-bit to 4-bit assignment (it reports
+`WIDTHTRUNC`), so it is not a step that cannot fail. I also fixed my first summary table, which attributed some OpenTitan warnings to the harness; it now counts every warning by code **and** origin.
+
+**Limits:** lint is Verilator's opinion only. Another lint tool would produce a different list.

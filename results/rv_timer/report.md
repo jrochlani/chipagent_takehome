@@ -80,7 +80,15 @@ Full table with evidence: `results/rv_timer/failures.md`.
 - **Biggest miss:** 18 of 25 flagged gaps were false alarms, because limitations and advice were extracted as requirements. Only your review caught this.
 - The evidence checker caught nothing. The mutation check found two real weaknesses (G22's guard, and no check of `>` versus `>=`).
 
-## 7. Known limitations
+## 7. Lint (Verilator)
+
+A static check of the code, not of behavior. Run with `-Wall` and nothing suppressed (details: `results/rv_timer/lint/lint.md`).
+
+- **`timer_core.sv`: 0 warnings, 0 errors.**
+- The 8 generated harnesses: **170 warnings, 0 errors**. They are template warnings (start values for formal state, signals declared but unused by one property, a file-name style rule, and the reset being sampled both asynchronously and synchronously). None is a width or logic warning, so none points at an AI-written expression.
+- 224 more warnings come from OpenTitan's shared library files that the real `rv_timer` harnesses (G22, G23) compile. They are not in the RTL we verify and were not investigated.
+
+## 8. Known limitations
 
 - **UVM tests were not run.** They need a commercial simulator. The evidence checker only searches the test code for the registers a rule is about; it never shows that a test checks the behavior.
 - **Formal coverage is narrow.** Properties are on `timer_core.sv` (6 of 8; `mtime` and `mtimecmp` are free inputs there, so they do not show that `rv_timer` loads `mtime_d` into the register) and on the interrupt-clear path of the real `rv_timer.sv` (2 of 8: G22, G23, checking the register one cycle after a write, not the output pin).
