@@ -41,6 +41,7 @@ def lint(name, top, files):
     t = time.time()
     p = subprocess.run(["bash", "-c", f'source "{ENV}" && ' + " ".join(f'"{c}"' for c in cmd)], capture_output=True, text=True, cwd=REPO_ROOT)
     log = p.stdout + p.stderr
+    log = "".join(l for l in log.splitlines(True) if "Walltime" not in l)   # run-to-run timing noise; not a finding
     (OUT / f"{name}.log").write_text("$ " + " ".join(cmd).replace(str(REPO_ROOT) + "/", "") + "\n\n" + log.replace(str(REPO_ROOT) + "/", ""))
     by_code, by_origin, by_pair, errors, samples = Counter(), Counter(), Counter(), 0, {}
     for line in log.splitlines():

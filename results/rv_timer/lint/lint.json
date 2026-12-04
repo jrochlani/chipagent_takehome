@@ -56,7 +56,7 @@
    "top": "timer_core",
    "files": 1,
    "exit_code": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "warnings_total": 0,
    "errors": 0,
    "by_code": {},

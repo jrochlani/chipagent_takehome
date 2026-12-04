@@ -2,12 +2,13 @@
  "ip": "rv_timer",
  "refresh_ai": false,
  "stopped_at": null,
- "total_seconds": 23.1,
+ "total_seconds": 43.0,
  "seconds_by_kind": {
-  "det": 2.1,
+  "det": 2.3,
   "gate": 0.1,
   "ai": 0,
-  "formal": 20.7,
+  "formal": 21.6,
+  "sim": 18.8,
   "view": 0
  },
  "stages": [
@@ -133,7 +134,7 @@
    "name": "Verilator lint of timer_core.sv and every harness",
    "kind": "det",
    "status": "ok",
-   "seconds": 1.1,
+   "seconds": 1.2,
    "log": "results/rv_timer/run_logs/lint_run_lint.log"
   },
   {
@@ -141,7 +142,7 @@
    "name": "formal: mutation check on a copy of the RTL",
    "kind": "formal",
    "status": "ok",
-   "seconds": 16.9,
+   "seconds": 17.6,
    "log": "results/rv_timer/run_logs/O_mutation.log"
   },
   {
@@ -149,7 +150,7 @@
    "name": "formal: prove and cover every property (AI retry loop if needed)",
    "kind": "formal",
    "status": "ok",
-   "seconds": 3.8,
+   "seconds": 4.0,
    "log": "results/rv_timer/run_logs/O_prove.log"
   },
   {
@@ -161,11 +162,19 @@
    "log": "results/rv_timer/run_logs/O_compare.log"
   },
   {
+   "step": "sim",
+   "name": "directed simulation of timer_core.sv (Icarus + Verilator cross-check)",
+   "kind": "sim",
+   "status": "ok",
+   "seconds": 18.8,
+   "log": "results/rv_timer/run_logs/sim_run_sim.log"
+  },
+  {
    "step": "P",
    "name": "AI failure taxonomy",
    "kind": "det",
    "status": "ok",
-   "seconds": 0.0,
+   "seconds": 0.1,
    "log": "results/rv_timer/run_logs/P_failures.log"
   },
   {

@@ -1,0 +1,229 @@
+{
+ "simulator": "Icarus Verilog (main) + Verilator (cross-check)",
+ "testbench": "sim/rv_timer/tb_timer_core.sv",
+ "dut": "opentitan/hw/ip/rv_timer/rtl/timer_core.sv",
+ "checks_total": 19,
+ "checks_passed": 19,
+ "verilator": {
+  "ok": true,
+  "checks": 19,
+  "agrees_with_icarus": true
+ },
+ "cases": [
+  {
+   "case": 1,
+   "title": "Counter wraps at the 64-bit top",
+   "gaps": "G02, G18",
+   "what": "mtime = 0xFFFF_FFFF_FFFF_FFFF, step 1: the next value must wrap to 0, not stick or saturate; then a big step (255) from 0x...FE must wrap to 0xFD.",
+   "checks": [
+    {
+     "case": 1,
+     "name": "add_carries_out_of_64_bits",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "mtime_d_wraps_to_zero",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "mtime_d_below_old_mtime",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "mtime_register_is_zero_after_tick",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "counting_continues_after_wrap",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "big_step_wraps_mod_2_64",
+     "passed": true
+    },
+    {
+     "case": 1,
+     "name": "big_step_matches_independent_sum",
+     "passed": true
+    }
+   ],
+   "passed": 7,
+   "total": 7,
+   "cycles_shown": 4,
+   "png": true
+  },
+  {
+   "case": 2,
+   "title": "Big step skips the target across the wrap",
+   "gaps": "G19",
+   "what": "mtime = 0x...FE, compare = 0x...FF (top), step 3: mtime jumps over the target, wraps to 1, and no interrupt is ever raised.",
+   "checks": [
+    {
+     "case": 2,
+     "name": "before_tick_mtime_below_cmp",
+     "passed": true
+    },
+    {
+     "case": 2,
+     "name": "before_tick_no_interrupt",
+     "passed": true
+    },
+    {
+     "case": 2,
+     "name": "after_wrap_mtime_is_small",
+     "passed": true
+    },
+    {
+     "case": 2,
+     "name": "target_was_skipped_no_interrupt_in_any_cycle",
+     "passed": true
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "cycles_shown": 4,
+   "png": true
+  },
+  {
+   "case": 3,
+   "title": "Compare value already below the count fires at once",
+   "gaps": "G20",
+   "what": "Writing a compare value below mtime raises the interrupt in the same cycle (including top bit set vs small value, so the compare is unsigned); an inactive timer stays quiet.",
+   "checks": [
+    {
+     "case": 3,
+     "name": "cmp_above_mtime_no_interrupt",
+     "passed": true
+    },
+    {
+     "case": 3,
+     "name": "cmp_written_below_mtime_fires_same_cycle",
+     "passed": true
+    },
+    {
+     "case": 3,
+     "name": "top_bit_set_vs_small_cmp_fires_unsigned",
+     "passed": true
+    },
+    {
+     "case": 3,
+     "name": "inactive_timer_does_not_fire",
+     "passed": true
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "cycles_shown": 4,
+   "png": true
+  },
+  {
+   "case": 4,
+   "title": "Equal values fire",
+   "gaps": "X01",
+   "what": "mtime == compare raises the interrupt; one below does not; counting up, it rises exactly when mtime reaches the compare value and stays high.",
+   "checks": [
+    {
+     "case": 4,
+     "name": "equal_values_fire",
+     "passed": true
+    },
+    {
+     "case": 4,
+     "name": "one_below_target_does_not_fire",
+     "passed": true
+    },
+    {
+     "case": 4,
+     "name": "fires_exactly_when_mtime_reaches_cmp",
+     "passed": true
+    },
+    {
+     "case": 4,
+     "name": "stays_high_above_cmp",
+     "passed": true
+    }
+   ],
+   "passed": 4,
+   "total": 4,
+   "cycles_shown": 4,
+   "png": true
+  }
+ ],
+ "mutants": [
+  {
+   "mutant": "signed_compare",
+   "bug": "interrupt compare treats mtime and mtimecmp as signed numbers",
+   "build_ok": true,
+   "checks_failed": [
+    "case2:target_was_skipped_no_interrupt_in_any_cycle",
+    "case3:top_bit_set_vs_small_cmp_fires_unsigned"
+   ],
+   "caught": true,
+   "formal_caught": true
+  },
+  {
+   "mutant": "low32_compare",
+   "bug": "interrupt compare looks at the low 32 bits only",
+   "build_ok": true,
+   "checks_failed": [],
+   "caught": false,
+   "formal_caught": true
+  },
+  {
+   "mutant": "strict_compare",
+   "bug": "interrupt needs mtime > mtimecmp instead of >=",
+   "build_ok": true,
+   "checks_failed": [
+    "case4:equal_values_fire",
+    "case4:fires_exactly_when_mtime_reaches_cmp"
+   ],
+   "caught": true,
+   "formal_caught": true
+  },
+  {
+   "mutant": "compare_next_value",
+   "bug": "interrupt compares the NEXT counter value (mtime_d) instead of mtime",
+   "build_ok": true,
+   "checks_failed": [
+    "case4:one_below_target_does_not_fire"
+   ],
+   "caught": true,
+   "formal_caught": true
+  },
+  {
+   "mutant": "saturating_add",
+   "bug": "counter sticks at all-ones instead of wrapping",
+   "build_ok": true,
+   "checks_failed": [
+    "case1:mtime_d_wraps_to_zero",
+    "case1:mtime_d_below_old_mtime",
+    "case1:mtime_register_is_zero_after_tick",
+    "case1:counting_continues_after_wrap",
+    "case1:big_step_wraps_mod_2_64",
+    "case1:big_step_matches_independent_sum",
+    "case2:after_wrap_mtime_is_small",
+    "case2:target_was_skipped_no_interrupt_in_any_cycle"
+   ],
+   "caught": true,
+   "formal_caught": true
+  },
+  {
+   "mutant": "wrap_to_zero",
+   "bug": "counter wraps to exactly zero, losing the remainder",
+   "build_ok": true,
+   "checks_failed": [
+    "case1:big_step_wraps_mod_2_64",
+    "case1:big_step_matches_independent_sum"
+   ],
+   "caught": true,
+   "formal_caught": true
+  }
+ ],
+ "seconds": 18.7,
+ "vcd": "results/rv_timer/sim/tb_timer_core.vcd"
+}

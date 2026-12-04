@@ -88,7 +88,22 @@ A static check of the code, not of behavior. Run with `-Wall` and nothing suppre
 - The 8 generated harnesses: **170 warnings, 0 errors**. They are template warnings (start values for formal state, signals declared but unused by one property, a file-name style rule, and the reset being sampled both asynchronously and synchronously). None is a width or logic warning, so none points at an AI-written expression.
 - 224 more warnings come from OpenTitan's shared library files that the real `rv_timer` harnesses (G22, G23) compile. They are not in the RTL we verify and were not investigated.
 
-## 8. Known limitations
+## 8. Directed simulation of `timer_core.sv`
+
+**This complements the formal proofs; it is not the OpenTitan UVM testbench.** A small self-checking testbench runs four hand-picked cases from the gaps you sent to formal (details, every check and waveform tables: `results/rv_timer/sim/sim.md`).
+
+| Case | Gaps | Checks |
+|---|---|---|
+| 1. Counter wraps at the 64-bit top | G02, G18 | 7/7 |
+| 2. Big step skips the target across the wrap | G19 | 4/4 |
+| 3. Compare value already below the count fires at once | G20 | 4/4 |
+| 4. Equal values fire | X01 | 4/4 |
+
+- **19 of 19 checks pass** on the real RTL with Icarus Verilog; Verilator (independent second simulator) gives the same result for every check.
+- **Can the checks fail?** Run on the 6 planted `timer_core` bugs, the simulation catches 5 of 6 and misses **low32_compare**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can.
+- Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.
+
+## 9. Known limitations
 
 - **UVM tests were not run.** They need a commercial simulator. The evidence checker only searches the test code for the registers a rule is about; it never shows that a test checks the behavior.
 - **Formal coverage is narrow.** Properties are on `timer_core.sv` (6 of 8; `mtime` and `mtimecmp` are free inputs there, so they do not show that `rv_timer` loads `mtime_d` into the register) and on the interrupt-clear path of the real `rv_timer.sv` (2 of 8: G22, G23, checking the register one cycle after a write, not the output pin).

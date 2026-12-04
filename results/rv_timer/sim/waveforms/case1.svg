@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="336" font-family="Menlo,monospace" font-size="11">
+<rect width="100%" height="100%" fill="white"/>
+<text x="8" y="18" font-size="13" font-weight="bold">Case 1 (G02, G18): Counter wraps at the 64-bit top</text>
+<text x="94" y="34" fill="#666" font-size="9">50 ns</text>
+<line x1="90" y1="38" x2="90" y2="314" stroke="#ddd"/>
+<text x="212" y="34" fill="#666" font-size="9">60 ns</text>
+<line x1="208" y1="38" x2="208" y2="314" stroke="#ddd"/>
+<text x="330" y="34" fill="#666" font-size="9">70 ns</text>
+<line x1="326" y1="38" x2="326" y2="314" stroke="#ddd"/>
+<text x="448" y="34" fill="#666" font-size="9">90 ns</text>
+<line x1="444" y1="38" x2="444" y2="314" stroke="#ddd"/>
+<text x="6" y="57.0">active</text>
+<polyline points="90,43 208,43 208,43 326,43 326,43 444,43 444,43 562,43" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<text x="6" y="95.0">tick</text>
+<polyline points="90,81 208,81 208,81 326,81 326,81 444,81 444,81 562,81" fill="none" stroke="#2c3e50" stroke-width="2"/>
+<text x="6" y="133.0">intr</text>
+<polyline points="90,119 208,119 208,139 326,139 326,139 444,139 444,119 562,119" fill="none" stroke="#c0392b" stroke-width="2"/>
+<text x="6" y="171.0">step</text>
+<rect x="92" y="156" width="350" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="267.0" y="171.0" text-anchor="middle">1</text>
+<rect x="446" y="156" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="503.0" y="171.0" text-anchor="middle">255</text>
+<text x="6" y="209.0">mtime</text>
+<rect x="92" y="194" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="149.0" y="209.0" text-anchor="middle">FFFFFFFFFFFFFFFF</text>
+<rect x="210" y="194" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="267.0" y="209.0" text-anchor="middle">0000000000000000</text>
+<rect x="328" y="194" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="385.0" y="209.0" text-anchor="middle">0000000000000001</text>
+<rect x="446" y="194" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="503.0" y="209.0" text-anchor="middle">FFFFFFFFFFFFFFFE</text>
+<text x="6" y="247.0">mtimecmp0</text>
+<rect x="92" y="232" width="468" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="326.0" y="247.0" text-anchor="middle">0000000000000007</text>
+<text x="6" y="285.0">mtime_d</text>
+<rect x="92" y="270" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="149.0" y="285.0" text-anchor="middle">0000000000000000</text>
+<rect x="210" y="270" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="267.0" y="285.0" text-anchor="middle">0000000000000001</text>
+<rect x="328" y="270" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="385.0" y="285.0" text-anchor="middle">0000000000000002</text>
+<rect x="446" y="270" width="114" height="22" rx="4" fill="#eef3f8" stroke="#2c3e50"/>
+<text x="503.0" y="285.0" text-anchor="middle">00000000000000FD</text>
+<text x="8" y="328" font-size="10" fill="#666">Directed simulation of timer_core.sv, one sample per clock cycle. Complements formal; not the UVM testbench.</text>
+</svg>

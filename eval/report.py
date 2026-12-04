@@ -35,6 +35,24 @@ def extra_sections():
                 "a file-name style rule, and the reset being sampled both asynchronously and synchronously). None is a width or logic warning, so none points at an AI-written expression.",
                 f"- {ot} more warnings come from OpenTitan's shared library files that the real `rv_timer` harnesses (G22, G23) compile. They are not in the RTL we verify and were not investigated.", ""]
         n += 1
+    sim = R / "sim" / "sim.json"
+    if sim.exists():
+        d = json.loads(sim.read_text())
+        ms = d["mutants"]
+        caught = [m["mutant"] for m in ms if m["caught"]]
+        missed = [m["mutant"] for m in ms if not m["caught"]]
+        out += [f"## {n}. Directed simulation of `timer_core.sv`", "",
+                "**This complements the formal proofs; it is not the OpenTitan UVM testbench.** A small self-checking testbench runs four hand-picked cases from the gaps you sent to formal "
+                "(details, every check and waveform tables: `results/rv_timer/sim/sim.md`).", "",
+                "| Case | Gaps | Checks |", "|---|---|---|"]
+        out += [f"| {c['case']}. {c['title']} | {c['gaps']} | {c['passed']}/{c['total']} |" for c in d["cases"]]
+        v = d["verilator"]
+        out += ["", f"- **{d['checks_passed']} of {d['checks_total']} checks pass** on the real RTL with Icarus Verilog; "
+                + ("Verilator (independent second simulator) gives the same result for every check." if v and v["agrees_with_icarus"] else "the Verilator cross-check was not run or disagrees."),
+                f"- **Can the checks fail?** Run on the {len(ms)} planted `timer_core` bugs, the simulation catches {len(caught)} of {len(ms)}"
+                + (f" and misses **{', '.join(missed)}**, which the formal proofs do catch: a few directed examples cannot cover every operand value, a proof can." if missed else "."),
+                "- Waveforms for slides: `results/rv_timer/sim/waveforms/case1` to `case4` (`.png` and `.svg`), and the raw `tb_timer_core.vcd` for GTKWave.", ""]
+        n += 1
     return out, n
 
 

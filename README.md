@@ -45,6 +45,7 @@ speaks, and a human behind every judgment.
 | P–R | Failure taxonomy, scoring, results report | no |
 | S | Clickable graph of rules, tests, signals | no |
 | lint | Verilator `--lint-only -Wall` on `timer_core.sv` and every generated harness | no |
+| sim | Directed simulation of `timer_core.sv` (Icarus, cross-checked with Verilator): wrap, skipped target, fire-at-once, equal-fires; self-checking, with VCD and waveform pictures | no |
 
 ## Trust model
 
@@ -72,7 +73,7 @@ python -m atlas run --ip rv_timer
 
 I tested this in a fresh `git clone` of this repo (with `opentitan/` and `tools/` linked in): it ran all stages in about 23 seconds and reproduced the committed results. That run reuses the saved AI outputs; a `--refresh-ai` run was not tested.
 
-That runs steps C to S plus the extra checks (lint, and the simulation and change-impact checks once they are added), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
+That runs steps C to S plus the extra checks (lint and the directed simulation; the change-impact tracer is run on demand), prints a table of stages with timings, and writes `results/rv_timer/report.md`,
 `graph.html` and `run_summary.json`. Options: `--dry-run` (list the stages), `--skip-view`, `--refresh-ai`.
 
 - The **AI steps (I, J, N) reuse their saved outputs by default.** A fresh AI run produces different rules and so different gap
@@ -87,6 +88,7 @@ That runs steps C to S plus the extra checks (lint, and the simulation and chang
 - The repo's own `fpv/` files are empty `TODO` placeholders; no formal assertion observes any rule. Atlas added 8 machine-checked properties (6 AI-drafted, G22 AI-drafted then hand-strengthened, X01 hand-written).
 - The properties catch planted bugs: **9 of 9** (8 of 9 before two weaknesses were fixed; the mutants are mine).
 - Link precision against your labels 8/8, recall 8/28 on 36 labeled rows (a lenient bound is 26/28; see the report for why).
+- A short directed simulation of `timer_core.sv` passes 19 of 19 checks on two simulators (Icarus, Verilator) and catches 5 of the 6 planted `timer_core` bugs; it complements the proofs and is not the UVM testbench. Lint: 0 warnings on `timer_core.sv`.
 - Time: 16 AI calls, about 7 minutes. Your manual-trace estimate is not provided, so no time comparison is claimed.
 
 ## Known failure modes
@@ -98,7 +100,7 @@ Full list with evidence in [results/rv_timer/failures.md](results/rv_timer/failu
 - **Invented quotes happen** (1 of 8 property drafts) and are caught by the quote check.
 - **The AI is not exactly repeatable**, which is why saved outputs are reused by default.
 - **A proof is only as good as the property.** G22's AI draft was too weak to see one planted bug, and no property covered `>` versus `>=`, until mutation testing showed it.
-- **UVM tests are not run** (they need a commercial simulator), so "tested" always means "the code names it", never "a simulation passed".
+- **UVM tests are not run** (they need a commercial simulator), so "tested" always means "the code names it", never "the OpenTitan testbench passed". The small directed simulation of `timer_core` (4 cases, 19 checks) is mine, not OpenTitan's, and shows only the cases it runs; it misses one of the 6 planted bugs that the proofs catch.
 - **Formal is narrow:** the `timer_core` properties treat `mtime` and `mtimecmp` as free inputs; two properties cover the interrupt-clear path of the real `rv_timer`. Proofs are for that harness only.
 - **One IP, 36 labels.** Recall is measured on those rows only.
 
@@ -121,6 +123,7 @@ Full list with evidence in [results/rv_timer/failures.md](results/rv_timer/failu
 | `atlas/evidence/` | deterministic evidence checker |
 | `atlas/gaps/` | gap hunter |
 | `atlas/lint/` | Verilator lint runner |
+| `atlas/sim/`, `sim/rv_timer/` | directed simulation runner and its SystemVerilog testbench |
 | `atlas/formal/` | harness template, SymbiYosys runner, retry loop, mutation check |
 | `prompts/` | every AI prompt as a versioned file |
 | `formal/` | generated harnesses and SymbiYosys jobs, one folder per property |

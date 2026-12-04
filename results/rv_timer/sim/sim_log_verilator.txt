@@ -1,0 +1,24 @@
+CHECK case1 add_carries_out_of_64_bits PASS
+CHECK case1 mtime_d_wraps_to_zero PASS
+CHECK case1 mtime_d_below_old_mtime PASS
+CHECK case1 mtime_register_is_zero_after_tick PASS
+CHECK case1 counting_continues_after_wrap PASS
+CHECK case1 big_step_wraps_mod_2_64 PASS
+CHECK case1 big_step_matches_independent_sum PASS
+CHECK case2 before_tick_mtime_below_cmp PASS
+CHECK case2 before_tick_no_interrupt PASS
+CHECK case2 after_wrap_mtime_is_small PASS
+CHECK case2 target_was_skipped_no_interrupt_in_any_cycle PASS
+CHECK case3 cmp_above_mtime_no_interrupt PASS
+CHECK case3 cmp_written_below_mtime_fires_same_cycle PASS
+CHECK case3 top_bit_set_vs_small_cmp_fires_unsigned PASS
+CHECK case3 inactive_timer_does_not_fire PASS
+CHECK case4 equal_values_fire PASS
+CHECK case4 one_below_target_does_not_fire PASS
+CHECK case4 fires_exactly_when_mtime_reaches_cmp PASS
+CHECK case4 stays_high_above_cmp PASS
+SUMMARY checks=19 failures=0
+- /Users/janvi/chipagents-takehome/sim/rv_timer/tb_timer_core.sv:125: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.055 devel
+- Verilator: $finish at 320ns; walltime 0.001 s; speed 235.814 us/s
+- Verilator: cpu 0.001 s on 1 threads; allocated 3 MB

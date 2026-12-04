@@ -2,4 +2,3 @@ $ verilator --lint-only -Wall -Wno-fatal --top-module timer_core -Iopentitan/hw/
 
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-475-g098158e4a (mod)
 - Verilator: Built from 0.038 MB sources in 3 modules, into 0.025 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.031 s (elab=0.010, cvt=0.011, bld=0.000); cpu 0.008 s on 1 threads; allocated 10.766 MB

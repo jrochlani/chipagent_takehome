@@ -792,3 +792,31 @@ from aborting at the first warning so the whole log is written.
 `WIDTHTRUNC`), so it is not a step that cannot fail. I also fixed my first summary table, which attributed some OpenTitan warnings to the harness; it now counts every warning by code **and** origin.
 
 **Limits:** lint is Verilator's opinion only. Another lint tool would produce a different list.
+
+## Extra check 2: directed simulation of timer_core
+
+**What it is, and what it is not.** A small self-checking testbench (`sim/rv_timer/tb_timer_core.sv`) wrapped around the unmodified
+`timer_core.sv`. **It complements the formal proofs. It is not the OpenTitan UVM testbench**, which needs a commercial simulator and the full
+environment. The only thing I model outside `timer_core` is `rv_timer`'s register feedback (`mtime` loads `mtime_d` on a tick), because in `rv_timer` that register is
+what feeds `timer_core`. A simulation shows only the cases it runs; a proof covers all of them.
+
+**The four cases (19 automatic checks, each printed PASS or FAIL):**
+1. *G02 / G18, wrap at the top:* `mtime = 0xFFFF_FFFF_FFFF_FFFF`, step 1 gives 0 (not stuck, not saturated), counting continues 1, 2; a step of 255 from `0x...FE` gives `0xFD`; the sum is compared against an independent 65-bit addition.
+2. *G19, step skips the target across the wrap:* compare value `0x...FF`, `mtime = 0x...FE`, step 3: `mtime` jumps to 1 and the interrupt is never high in any cycle.
+3. *G20, compare below the count fires at once:* writing compare 500 under `mtime` 1000 raises the interrupt in the same cycle; top bit set against a small value still fires (so the compare is unsigned); an inactive timer stays quiet.
+4. *X01, equal fires:* equal values fire; one below does not; counting up it rises exactly when `mtime` reaches the compare value and stays high.
+
+**Result:** 19 of 19 checks pass with Icarus Verilog. I ran the same testbench with Verilator as an independent second simulator and every check agrees.
+The cycle-by-cycle waveform is in `results/rv_timer/sim/tb_timer_core.vcd` (open with GTKWave). For slides, each case has a table in `sim.md` and a picture
+(`waveforms/case1` to `case4`, `.png` and `.svg`), both generated from the VCD, not typed by hand. The PNGs come from headless Chrome and are skipped if Chrome is not installed (the SVGs are always written).
+
+**Can the checks fail? (negative control)** All 19 passing proves little unless a bug would make some fail. So the same testbench runs on the 6 planted `timer_core` bugs from the mutation check:
+- Caught by simulation: signed compare, strict `>` instead of `>=`, comparing the next value, saturating add, wrap to zero (5 of 6).
+- **Not caught: `low32_compare`** (compare uses only the low 32 bits). None of my directed examples has operands that differ only above bit 31 in the way that would expose it. The formal proofs do catch it. That is
+  a good, honest illustration of why a handful of examples cannot replace a proof, and I report it as a weakness of the simulation, not hide it.
+
+**What I fixed while building it:** my first waveform tables had leftover rows from the previous case at the top of each case, and case 3 showed the compare write and the interrupt in
+one row so you could not see "before". I added a clock cycle between them and dropped the setup rows.
+
+**Limits:** four hand-picked cases, not a regression suite; `timer_core` only (not `rv_timer`'s bus, register or interrupt-latch logic); the samples are one per clock cycle, so they show cycle-level behavior, not combinational glitches.
+The Verilator cross-check adds about 16 seconds (it compiles C++), which is why the full one-command run is now about 43 seconds.

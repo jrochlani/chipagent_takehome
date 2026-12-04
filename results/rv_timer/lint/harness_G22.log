@@ -2,7 +2,6 @@ $ verilator --lint-only -Wall -Wno-fatal --top-module atlas_harness -Iopentitan/
 
 - V e r i l a t i o n   R e p o r t: Verilator 5.055 devel rev v5.054-475-g098158e4a (mod)
 - Verilator: Built from 25.404 MB sources in 81 modules, into 0.112 MB in 3 C++ files needing 0.000 MB
-- Verilator: Walltime 0.080 s (elab=0.024, cvt=0.021, bld=0.000); cpu 0.078 s on 1 threads; allocated 35.906 MB
 %Warning-PINCONNECTEMPTY: opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:94:6: Instance pin connected by name with empty reference: 'level_o'
    94 |     .level_o  (             ),
       |      ^~~~~~~
