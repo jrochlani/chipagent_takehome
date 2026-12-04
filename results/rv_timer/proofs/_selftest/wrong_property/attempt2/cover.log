@@ -1,6 +1,6 @@
-SBY 20:57:21 [harness_cover] Removing directory '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_gp_k5m5q/wrong_property/harness_cover'.
-SBY 20:57:21 [harness_cover] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_gp_k5m5q/wrong_property/../../../../../../../../Users/janvi/chipagents-takehome/opentitan/hw/ip/rv_timer/rtl/timer_core.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_gp_k5m5q/wrong_property/harness_cover/src/timer_core.sv'.
-SBY 20:57:21 [harness_cover] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_gp_k5m5q/wrong_property/harness.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_gp_k5m5q/wrong_property/harness_cover/src/harness.sv'.
+SBY 20:57:21 [harness_cover] Removing directory '<tmp>/wrong_property/harness_cover'.
+SBY 20:57:21 [harness_cover] Copy 'opentitan/hw/ip/rv_timer/rtl/timer_core.sv' to '<tmp>/wrong_property/harness_cover/src/timer_core.sv'.
+SBY 20:57:21 [harness_cover] Copy '<tmp>/wrong_property/harness.sv' to '<tmp>/wrong_property/harness_cover/src/harness.sv'.
 SBY 20:57:21 [harness_cover] engine_0: smtbmc
 SBY 20:57:21 [harness_cover] base: starting process "cd harness_cover/src; yosys -ql ../model/design.log ../model/design.ys"
 SBY 20:57:22 [harness_cover] base: finished (returncode=0)

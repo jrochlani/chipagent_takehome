@@ -2,14 +2,14 @@
  "ip": "rv_timer",
  "refresh_ai": false,
  "stopped_at": null,
- "total_seconds": 45.3,
+ "total_seconds": 48.4,
  "seconds_by_kind": {
-  "det": 3.2,
+  "det": 3.4,
   "gate": 0.1,
   "ai": 0,
-  "formal": 22.0,
-  "sim": 19.6,
-  "view": 0.3
+  "formal": 23.7,
+  "sim": 21.0,
+  "view": 0
  },
  "stages": [
   {
@@ -134,7 +134,7 @@
    "name": "Verilator lint of timer_core.sv and every harness",
    "kind": "det",
    "status": "ok",
-   "seconds": 1.0,
+   "seconds": 1.2,
    "log": "results/rv_timer/run_logs/lint_run_lint.log"
   },
   {
@@ -142,7 +142,7 @@
    "name": "formal: mutation check on a copy of the RTL",
    "kind": "formal",
    "status": "ok",
-   "seconds": 17.9,
+   "seconds": 19.6,
    "log": "results/rv_timer/run_logs/O_mutation.log"
   },
   {
@@ -166,7 +166,7 @@
    "name": "directed simulation of timer_core.sv (Icarus + Verilator cross-check)",
    "kind": "sim",
    "status": "ok",
-   "seconds": 19.6,
+   "seconds": 21.0,
    "log": "results/rv_timer/run_logs/sim_run_sim.log"
   },
   {
@@ -205,9 +205,8 @@
    "step": "S",
    "name": "graph view (HTML)",
    "kind": "view",
-   "status": "ok",
-   "seconds": 0.3,
-   "log": "results/rv_timer/run_logs/S_view.log"
+   "status": "skipped",
+   "seconds": 0
   }
  ]
 }

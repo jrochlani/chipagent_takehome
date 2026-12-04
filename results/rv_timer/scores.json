@@ -244,13 +244,13 @@
  },
  "time": {
   "pipeline_last_run": {
-   "total_seconds": 44.5,
+   "total_seconds": 44.8,
    "seconds_by_kind": {
-    "det": 3.2,
+    "det": 3.7,
     "gate": 0.1,
     "ai": 0,
-    "formal": 21.5,
-    "sim": 19.5,
+    "formal": 21.2,
+    "sim": 19.6,
     "view": 0
    },
    "refresh_ai": false,

@@ -1,30 +1,30 @@
-SBY 21:22:58 [harness_cover] Removing directory '/Users/janvi/chipagents-takehome/formal/rv_timer/G20/harness_cover'.
-SBY 21:22:58 [harness_cover] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G20/../../../opentitan/hw/ip/rv_timer/rtl/timer_core.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G20/harness_cover/src/timer_core.sv'.
-SBY 21:22:58 [harness_cover] Copy '/Users/janvi/chipagents-takehome/formal/rv_timer/G20/harness.sv' to '/Users/janvi/chipagents-takehome/formal/rv_timer/G20/harness_cover/src/harness.sv'.
-SBY 21:22:58 [harness_cover] engine_0: smtbmc
-SBY 21:22:58 [harness_cover] base: starting process "cd harness_cover/src; yosys -ql ../model/design.log ../model/design.ys"
-SBY 21:22:58 [harness_cover] base: finished (returncode=0)
-SBY 21:22:58 [harness_cover] prep: starting process "cd harness_cover/model; yosys -ql design_prep.log design_prep.ys"
-SBY 21:22:58 [harness_cover] prep: finished (returncode=0)
-SBY 21:22:58 [harness_cover] smt2: starting process "cd harness_cover/model; yosys -ql design_smt2.log design_smt2.ys"
-SBY 21:22:58 [harness_cover] smt2: finished (returncode=0)
-SBY 21:22:58 [harness_cover] engine_0: starting process "cd harness_cover; yosys-smtbmc --presat --unroll -c --noprogress -t 16  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Solver: yices
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at atlas_harness: C_G20
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
-SBY 21:22:58 [harness_cover] engine_0: ##   0:00:00  Status: passed
-SBY 21:22:58 [harness_cover] engine_0: finished (returncode=0)
-SBY 21:22:58 [harness_cover] engine_0: Status returned by engine: pass
-SBY 21:22:58 [harness_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 21:22:58 [harness_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY 21:22:58 [harness_cover] summary: engine_0 (smtbmc) returned pass
-SBY 21:22:58 [harness_cover] summary: cover trace: harness_cover/engine_0/trace0.vcd
-SBY 21:22:58 [harness_cover] summary:   reached cover statement atlas_harness.C_G20 at harness.sv:42.5-42.139 step 3
-SBY 21:22:58 [harness_cover] DONE (PASS, rc=0)
+SBY 22:06:43 [harness_cover] Removing directory 'formal/rv_timer/G20/harness_cover'.
+SBY 22:06:43 [harness_cover] Copy 'opentitan/hw/ip/rv_timer/rtl/timer_core.sv' to 'formal/rv_timer/G20/harness_cover/src/timer_core.sv'.
+SBY 22:06:43 [harness_cover] Copy 'formal/rv_timer/G20/harness.sv' to 'formal/rv_timer/G20/harness_cover/src/harness.sv'.
+SBY 22:06:43 [harness_cover] engine_0: smtbmc
+SBY 22:06:43 [harness_cover] base: starting process "cd harness_cover/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 22:06:43 [harness_cover] base: finished (returncode=0)
+SBY 22:06:43 [harness_cover] prep: starting process "cd harness_cover/model; yosys -ql design_prep.log design_prep.ys"
+SBY 22:06:43 [harness_cover] prep: finished (returncode=0)
+SBY 22:06:43 [harness_cover] smt2: starting process "cd harness_cover/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 22:06:43 [harness_cover] smt2: finished (returncode=0)
+SBY 22:06:43 [harness_cover] engine_0: starting process "cd harness_cover; yosys-smtbmc --presat --unroll -c --noprogress -t 16  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Solver: yices
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Reached cover statement in step 3 at atlas_harness: C_G20
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 22:06:43 [harness_cover] engine_0: ##   0:00:00  Status: passed
+SBY 22:06:43 [harness_cover] engine_0: finished (returncode=0)
+SBY 22:06:43 [harness_cover] engine_0: Status returned by engine: pass
+SBY 22:06:43 [harness_cover] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:06:43 [harness_cover] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 22:06:43 [harness_cover] summary: engine_0 (smtbmc) returned pass
+SBY 22:06:43 [harness_cover] summary: cover trace: harness_cover/engine_0/trace0.vcd
+SBY 22:06:43 [harness_cover] summary:   reached cover statement atlas_harness.C_G20 at harness.sv:42.5-42.139 step 3
+SBY 22:06:43 [harness_cover] DONE (PASS, rc=0)

@@ -1,10 +1,32 @@
 """Small helpers shared by the ingest parsers."""
+import posixpath
 import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OPENTITAN = REPO_ROOT / "opentitan"
 IP_DIR = OPENTITAN / "hw" / "ip" / "rv_timer"
+
+
+def portable(text):
+    """Make text free of machine-specific paths, so saved results are identical wherever the repo lives.
+
+    Used on every log or script copied into results/ (solver logs, .sby files). Rewrites:
+      * the repo folder (and a symlinked opentitan/ target) to repo-relative paths;
+      * paths that climb out of a temp folder with `../../..` and back down into the repo (SymbiYosys writes these);
+      * system temp folders (macOS /var/folders/..., /tmp/...) to `<tmp>`;
+      * `a/c` to `a/c` where that is what the path means.
+    """
+    root = str(REPO_ROOT)
+    rel_root = re.escape(root.lstrip("/"))
+    for tmp in (r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T/[^/\s]+", r"(?:/private)?/tmp/[^/\s]+"):
+        text = re.sub(tmp + r"/(?:[^/\s]+/)*?(?:\.\./)+" + rel_root + "/", "", text)   # temp dir -> back up -> repo file
+        text = re.sub(tmp, "<tmp>", text)
+    text = re.sub(r"(?:\.\./)+" + rel_root + "/", "", text)
+    for base, name in ((root, ""), (str(OPENTITAN.resolve()), "opentitan")):
+        for pre in (base, "/private" + base):
+            text = text.replace(pre + "/", name + "/" if name else "").replace(pre, name or ".")
+    return re.sub(r"[\w./<>-]*/\.\./[\w./<>-]*", lambda m: posixpath.normpath(m.group(0)) if "<tmp>" not in m.group(0) else m.group(0), text)
 
 
 def rel(path):

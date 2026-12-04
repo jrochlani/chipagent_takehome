@@ -1,6 +1,6 @@
-SBY 20:58:22 [harness_prove] Removing directory '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove'.
-SBY 20:58:22 [harness_prove] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/m/timer_core.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove/src/timer_core.sv'.
-SBY 20:58:22 [harness_prove] Copy '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness.sv' to '/private/var/folders/7k/2mxn0ycx5x79svgmndh0gx4r0000gq/T/atlas_selftest_x_zy4vws/seeded_rtl_bug/harness_prove/src/harness.sv'.
+SBY 20:58:22 [harness_prove] Removing directory '<tmp>/seeded_rtl_bug/harness_prove'.
+SBY 20:58:22 [harness_prove] Copy '<tmp>/seeded_rtl_bug/m/timer_core.sv' to '<tmp>/seeded_rtl_bug/harness_prove/src/timer_core.sv'.
+SBY 20:58:22 [harness_prove] Copy '<tmp>/seeded_rtl_bug/harness.sv' to '<tmp>/seeded_rtl_bug/harness_prove/src/harness.sv'.
 SBY 20:58:22 [harness_prove] engine_0: smtbmc
 SBY 20:58:22 [harness_prove] base: starting process "cd harness_prove/src; yosys -ql ../model/design.log ../model/design.ys"
 SBY 20:58:22 [harness_prove] base: finished (returncode=0)

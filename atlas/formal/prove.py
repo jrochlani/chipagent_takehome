@@ -27,7 +27,7 @@ from atlas.agents.extract_rules import numbered
 from atlas.agents.write_sva import RTL, parse_object, validate
 from atlas.formal import harness as H
 from atlas.formal import run_sby as S
-from atlas.ingest.common import REPO_ROOT, rel
+from atlas.ingest.common import REPO_ROOT, portable, rel
 from atlas.llm import AI_LOGS, ask
 
 PROMPT_FILE = REPO_ROOT / "prompts" / "sva_retry.md"
@@ -133,9 +133,9 @@ def save_attempt(art_dir, n, work_dir, r, a):
     d = Path(art_dir) / f"attempt{n}"
     d.mkdir(parents=True, exist_ok=True)
     for f in ("harness.sv", "harness.sby"):
-        shutil.copy(Path(work_dir) / f, d / f)
-    (d / "prove.log").write_text(r["_logs"]["prove"])
-    (d / "cover.log").write_text(r["_logs"]["cover"])
+        (d / f).write_text(portable((Path(work_dir) / f).read_text()))      # no machine-specific paths in saved files
+    (d / "prove.log").write_text(portable(r["_logs"]["prove"]))
+    (d / "cover.log").write_text(portable(r["_logs"]["cover"]))
     for sub, pat in (("harness_prove", "trace*.vcd"), ("harness_cover", "trace*.vcd")):
         for v in sorted((Path(work_dir) / sub / "engine_0").glob(pat)):
             shutil.copy(v, d / f"{sub.split('_')[1]}_{v.name}")

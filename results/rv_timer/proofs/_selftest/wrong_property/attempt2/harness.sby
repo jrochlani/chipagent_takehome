@@ -17,5 +17,5 @@ read_slang --top atlas_harness timer_core.sv harness.sv
 prep -top atlas_harness
 
 [files]
-../../../../../../../../Users/janvi/chipagents-takehome/opentitan/hw/ip/rv_timer/rtl/timer_core.sv
+opentitan/hw/ip/rv_timer/rtl/timer_core.sv
 harness.sv
