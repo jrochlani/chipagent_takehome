@@ -1,0 +1,261 @@
+{
+ "links": {
+  "all": {
+   "TP": 8,
+   "FP": 0,
+   "FN": 20,
+   "TN": 8,
+   "precision": {
+    "num": 8,
+    "den": 8,
+    "value": 1.0
+   },
+   "recall": {
+    "num": 8,
+    "den": 28,
+    "value": 0.286
+   },
+   "rows": 36
+  },
+  "checked_by": {
+   "TP": 6,
+   "FP": 0,
+   "FN": 10,
+   "TN": 7,
+   "precision": {
+    "num": 6,
+    "den": 6,
+    "value": 1.0
+   },
+   "recall": {
+    "num": 6,
+    "den": 16,
+    "value": 0.375
+   },
+   "rows": 23
+  },
+  "realized_by": {
+   "TP": 2,
+   "FP": 0,
+   "FN": 10,
+   "TN": 1,
+   "precision": {
+    "num": 2,
+    "den": 2,
+    "value": 1.0
+   },
+   "recall": {
+    "num": 2,
+    "den": 12,
+    "value": 0.167
+   },
+   "rows": 13
+  },
+  "lenient_recall_any_rule": {
+   "num": 26,
+   "den": 28,
+   "value": 0.929
+  },
+  "unlabeled_ai_links_on_the_9_feature_rules": 21,
+  "missed_yes_rows": [
+   {
+    "row": "L03",
+    "feature": "RV_TIMER.COMPARE",
+    "type": "checked_by",
+    "candidate": "testpoint:cfg_update_on_fly"
+   },
+   {
+    "row": "L04",
+    "feature": "RV_TIMER.COMPARE",
+    "type": "checked_by",
+    "candidate": "testpoint:max_value"
+   },
+   {
+    "row": "L05",
+    "feature": "RV_TIMER.COMPARE",
+    "type": "checked_by",
+    "candidate": "testpoint:min_value"
+   },
+   {
+    "row": "L06",
+    "feature": "RV_TIMER.COMPARE",
+    "type": "realized_by",
+    "candidate": "signal:timer_core.intr"
+   },
+   {
+    "row": "L07",
+    "feature": "RV_TIMER.COMPARE",
+    "type": "realized_by",
+    "candidate": "signal:timer_core.mtime"
+   },
+   {
+    "row": "L10",
+    "feature": "RV_TIMER.CONFIG",
+    "type": "checked_by",
+    "candidate": "testpoint:max_value"
+   },
+   {
+    "row": "L11",
+    "feature": "RV_TIMER.CONFIG",
+    "type": "realized_by",
+    "candidate": "signal:rv_timer.reg2hw.cfg0.prescale.q"
+   },
+   {
+    "row": "L12",
+    "feature": "RV_TIMER.CONFIG",
+    "type": "realized_by",
+    "candidate": "signal:rv_timer.reg2hw.cfg0.step.q"
+   },
+   {
+    "row": "L15",
+    "feature": "RV_TIMER.COUNTER",
+    "type": "checked_by",
+    "candidate": "testpoint:max_value"
+   },
+   {
+    "row": "L16",
+    "feature": "RV_TIMER.COUNTER",
+    "type": "realized_by",
+    "candidate": "signal:timer_core.mtime"
+   },
+   {
+    "row": "L21",
+    "feature": "RV_TIMER.DISABLE",
+    "type": "realized_by",
+    "candidate": "signal:rv_timer.reg2hw.ctrl.q"
+   },
+   {
+    "row": "L25",
+    "feature": "RV_TIMER.ENABLE",
+    "type": "realized_by",
+    "candidate": "signal:rv_timer.reg2hw.ctrl.q"
+   },
+   {
+    "row": "L28",
+    "feature": "RV_TIMER.INTERRUPT",
+    "type": "checked_by",
+    "candidate": "testpoint:max_value"
+   },
+   {
+    "row": "L29",
+    "feature": "RV_TIMER.INTERRUPT",
+    "type": "checked_by",
+    "candidate": "testpoint:min_value"
+   },
+   {
+    "row": "L30",
+    "feature": "RV_TIMER.INTERRUPT",
+    "type": "realized_by",
+    "candidate": "signal:rv_timer.hw2reg.intr_state0.d"
+   },
+   {
+    "row": "L32",
+    "feature": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+    "type": "checked_by",
+    "candidate": "testpoint:cfg_update_on_fly"
+   },
+   {
+    "row": "L33",
+    "feature": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+    "type": "checked_by",
+    "candidate": "testpoint:max_value"
+   },
+   {
+    "row": "L34",
+    "feature": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+    "type": "checked_by",
+    "candidate": "testpoint:min_value"
+   },
+   {
+    "row": "L35",
+    "feature": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+    "type": "realized_by",
+    "candidate": "signal:timer_core.mtime"
+   },
+   {
+    "row": "L36",
+    "feature": "RV_TIMER.RISCV_CSRS_INTEGRATION",
+    "type": "realized_by",
+    "candidate": "signal:timer_core.mtime_d"
+   }
+  ]
+ },
+ "gaps": {
+  "flagged": 25,
+  "real": 0,
+  "false_alarm": 18,
+  "unsure": 7,
+  "confirmed_real_rate": {
+   "num": 0,
+   "den": 25,
+   "value": 0.0
+  },
+  "sent_to_formal_rate": {
+   "num": 7,
+   "den": 25,
+   "value": 0.28
+  },
+  "by_kind": {
+   "no_testpoint": {
+    "false_alarm": 16,
+    "unsure": 7
+   },
+   "unobserved": {
+    "false_alarm": 2
+   }
+  },
+  "flagged_by_kind": {
+   "no_testpoint": 23,
+   "unobserved": 2
+  }
+ },
+ "closure": {
+  "sent_to_formal": 7,
+  "verdicts_on_sent_gaps": {
+   "proven": 7
+  },
+  "closure_rate_on_sent_gaps": {
+   "num": 7,
+   "den": 7,
+   "value": 1.0
+  },
+  "all_properties": {
+   "proven": 8
+  },
+  "extra_properties_not_from_gaps": [
+   "X01"
+  ],
+  "needed_retry": [],
+  "hand_changed": [
+   [
+    "G22",
+    "hand_revised"
+   ],
+   [
+    "X01",
+    "hand_written"
+   ]
+  ],
+  "closed_of_all_flagged": {
+   "num": 7,
+   "den": 25,
+   "value": 0.28
+  }
+ },
+ "time": {
+  "ai_calls_real_run": {
+   "calls": 16,
+   "seconds": 402.2,
+   "cost_usd": 1.95
+  },
+  "ai_calls_selftest": {
+   "calls": 5,
+   "seconds": 69.5,
+   "cost_usd": 0.417
+  },
+  "solver_seconds_last_proof_run_logged": 0,
+  "manual_trace_hours_ESTIMATE": null,
+  "janvi_review_hours_ESTIMATE": null,
+  "estimates_provided": false
+ }
+}

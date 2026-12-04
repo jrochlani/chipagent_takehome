@@ -668,3 +668,28 @@ number is typed by hand. Entries that were **seeded** (planted by me to test a c
 
 **Limits:** only the final run's outputs are saved, so earlier development runs are not counted. "0 observed" means
 none were found among the cases I could check, not that the AI never fails.
+
+## Step Q: scoring
+
+**What it does.** `python -m eval.score` computes every figure from the saved results and your two CSVs and writes
+`results/rv_timer/scores.md` and `scores.json`. The only things not computed are your time estimates (see below).
+
+**Linker vs your 36 hand labels.** A label row counts as "proposed" when a rule from that feature's block in
+`rv_timer.hjson` linked that candidate (`eval/matching.py`).
+- Confusion matrix: TP 8, FP 0, FN 20, TN 8. **Precision 8/8 = 100%, recall 8/28 = 29%.**
+- **Do not read the 100% on its own:** it rests on 8 labeled proposals, and the AI made **21 more links on those same
+  rules that were never labeled**, so their quality is unknown.
+- **The low recall is mostly granularity.** Labels are per feature and the AI links per rule: if any of the 46 rules
+  linked a labeled candidate, recall would be **26/28 = 93%** (a deliberately lenient upper bound). It is not the headline.
+- **Recall is measured only on the 36 labeled rows.** I added no extra labeled candidates.
+
+**Gaps:** 25 flagged; you confirmed **0 real**, sent 7 to formal, called 18 false alarms. Honestly: the gap hunter's
+useful yield was 7 of 25 (28%).
+
+**Closure:** 7 of 7 gaps sent to formal are proven (100%), 0 refuted, 0 vacuous, 0 gave up. 7 of the 25 flagged gaps
+were closed by proof; the other 18 were dismissed by you. All 8 properties are proven; G22 (revised) and X01 are
+hand-made.
+
+**Time.** Measured: 16 AI calls in the real run took about 6.7 minutes (about $1.95); the solver runs each
+took under a second. **Your manual-trace estimate and review time are NOT provided**: they are blank in
+`eval/time_estimate.json`. I did not guess them. Fill them (hours) and re-run `python -m eval.score`.
