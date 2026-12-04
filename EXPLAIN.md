@@ -757,3 +757,17 @@ stages), `--skip-view`, `--refresh-ai`. Only `--ip rv_timer` is supported (the p
 **Limits:** the 22 seconds does not include AI time (the AI steps were reused). The measured AI time for those steps is
 in the score report (16 calls, about 6.7 minutes). A `--refresh-ai` run was **not** tested end to end here, because it would
 replace your rules and gap numbers.
+
+## Step U: README
+
+`README.md` now has the problem, the architecture (a diagram and a step table with which steps use the AI), the trust model (seven rules), how to run it in one command, the results summary, known failure modes, and where it goes next
+(more IPs, nightly runs, change-impact tracing from git diffs, moving the proven properties into `fpv/`).
+
+**How I checked it:** I cloned the committed repo into a scratch folder, linked in the two ignored folders (`opentitan/`, `tools/`), and ran the one
+command. That found **two real bugs**, both of the same kind: results depended on whether `opentitan/` was a symlink, because a path was compared in resolved
+and unresolved form. One broke the label matching (precision showed "n/a"), the other flipped the testpoint `scope` field. Both are fixed
+and the fresh clone now reproduces the committed results; only timing and solver-log timestamps differ. Every number in the README was
+cross-checked against the freshly generated `scores.json` and `run_summary.json`.
+
+**Limits stated in the README:** built and tested only on macOS arm64; the Anthropic API path is written but untested; `--refresh-ai` was not tested
+end to end; and the results are for one IP and 36 labeled rows. The time comparison against a manual trace is still **not provided** because it needs your estimate.
