@@ -444,3 +444,46 @@ at all, and the 8 features are still alone: nothing yet connects a feature to th
 **Known limits:** the AI sees only `rv_timer.sv` and `timer_core.sv`, not `reg_top`; the batch is per
 document, so the same rule from two documents may be linked slightly differently; replies vary run to run
 and `links.json` is overwritten on each run (the logs keep the evidence).
+
+## Step K: the evidence checker (no AI)
+
+**What it does, in plain words.** Step J let the AI say "this testpoint checks that rule". Step K asks the
+*code* whether that is believable. It never calls the AI. For each of the 40 `checked_by` links it does three
+things:
+
+1. **Find what the rule is about.** The rule's AI-chosen RTL signals are followed backwards through the parsed
+   wiring (`drives`, `connects`, `maps_to`) to the registers behind them (for example, "interrupt when
+   mtime >= mtimecmp" leads to `ctrl`, `timer_v_lower0/upper0`, `compare_lower0_0/upper0_0`).
+2. **Search the test's code.** Test, then sequence class, then its parent classes, plus the helper tasks those
+   actually call. Does any of it name those registers? Comments are stripped first. Names like
+   `"timer_v_lower%0d"` and `ral.cfg0.prescale` are understood.
+3. **Search the checkers.** The scoreboard, the covergroups, `dv/sva/` and `fpv/`. Only real
+   assert/assume/cover statements count in `sva/` and `fpv/`, not port lists or declarations.
+
+**Labels** (each with the file and line it found, in `results/rv_timer/evidence.json`):
+- `evidenced`: the test's reachable code names a register behind the rule.
+- `unevidenced`: it names none ("covered on paper, not in code").
+- `unchecked`: the search cannot decide, because the rule has no register behind it (`no_terms`), or the test
+  only runs the shared library `rv_timer_common_vseq`, whose stimulus lives outside rv_timer (`generic_shared_test`).
+
+**Result:** 30 evidenced, 0 unevidenced, 10 unchecked (2 no_terms, 8 generic_shared_test).
+
+**How I checked it:** I ran 8 controlled cases through the labeler (a register the test never touches gives
+`unevidenced`, a generic test gives `unchecked`, a mixed testpoint is `evidenced`, and so on). All 8 behaved as
+expected. I re-read the raw files for all 365 recorded hits: every one is on the stated line and is real code,
+not a comment.
+
+**What the result honestly means:**
+- **Zero `unevidenced` is not proof that everything is covered.** In rv_timer every sequence (`random`, `min`,
+  `max`, `disabled`, `cfg_update_on_fly`, `random_reset`, `stress_all`) goes through the same base-class
+  helpers, which touch almost every register. So "the test touches the register" is a weak filter here: it
+  can only fail for registers no sequence names (`alert_test`, `intr_test`), and no linked rule needed those.
+- **Evidenced means touched, not checked.** It does not show the test verifies the rule's behavior. Nothing is
+  simulated.
+- **No assertions exist.** The `sva/` bind file only instantiates the bus and CSR checkers, and the two
+  `fpv/vip/` files say `// TODO: populate me with FPV`. So every "observed" credit comes from the UVM
+  scoreboard and coverage, never a formal property. That is the actual verification gap Atlas is built to close.
+- **The terms depend on the AI's `realized_by` choice** (followed through parsed wiring), so a wrong AI signal
+  would move the search. Matching is by name, so a register reached only through a variable would be missed.
+- The 8 shared CSR and interrupt tests (`csr_rw`, `csr_bit_bash`, `csr_hw_reset`, `intr_test`) cannot be
+  judged from rv_timer's own files. They are reported as `unchecked`, not guessed.

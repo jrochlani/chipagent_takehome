@@ -1,0 +1,3817 @@
+{
+ "meta": {
+  "links": 40,
+  "labels": {
+   "evidenced": 30,
+   "unchecked": 10
+  },
+  "unchecked_reasons": {
+   "no_terms": 2,
+   "generic_shared_test": 8
+  },
+  "strength": {
+   "touched_and_observed": 30
+  },
+  "assertion_hits_total": 0,
+  "checker_files": [
+   "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+   "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+   "opentitan/hw/ip/rv_timer/dv/sva/rv_timer_bind.sv",
+   "opentitan/hw/ip/rv_timer/fpv/tb/rv_timer_bind_fpv.sv",
+   "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_core_assert_fpv.sv",
+   "opentitan/hw/ip/rv_timer/fpv/vip/rv_timer_interrupts_assert_fpv.sv"
+  ],
+  "limits": [
+   "matching is by register name, in reachable code only; nothing is simulated",
+   "terms come from the AI's realized_by choice, followed through parsed wiring",
+   "generic shared-library tests cannot be searched from rv_timer's own files"
+  ]
+ },
+ "links": [
+  {
+   "rule_id": "R01",
+   "testpoint": "random",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.mtime",
+    "rv_timer.mtimecmp"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 4,
+   "n_checker_hits": 7,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 102,
+     "term": "compare_lower0_0",
+     "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 123,
+     "term": "compare_upper0_0",
+     "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R02",
+   "testpoint": "random",
+   "ai_confidence": 0.75,
+   "realized_by": [
+    "rv_timer.active",
+    "timer_core.active"
+   ],
+   "terms": [
+    "ctrl"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 3,
+   "n_checker_hits": 2,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 171,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R03",
+   "testpoint": "disabled",
+   "ai_confidence": 0.9,
+   "realized_by": [
+    "rv_timer.active",
+    "timer_core.active"
+   ],
+   "terms": [
+    "ctrl"
+   ],
+   "tests": [
+    "rv_timer_disabled"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 4,
+   "n_checker_hits": 2,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_disabled"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_disabled_vseq.sv",
+     "line": 20,
+     "register": "ctrl",
+     "class": "rv_timer_disabled_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_disabled"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_disabled"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 171,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_disabled"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R04",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.7,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R04",
+   "testpoint": "no_interrupt_test",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R04",
+   "testpoint": "random",
+   "ai_confidence": 0.85,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R05",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "timer_core.tick",
+    "timer_core.tick_count"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 13,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 35,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_prescale = (1 << p_sequencer.cfg.ral.cfg0.prescale.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 36,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_step = (1 << p_sequencer.cfg.ral.cfg0.step.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_cfg_update_on_fly_vseq.sv",
+     "line": 43,
+     "register": "ctrl",
+     "class": "rv_timer_cfg_update_on_fly_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R09",
+   "testpoint": "sec_cm_bus_integrity",
+   "ai_confidence": 0.95,
+   "realized_by": [
+    "rv_timer.alert_tx_o",
+    "rv_timer.alerts",
+    "rv_timer.tl_i"
+   ],
+   "terms": [],
+   "label": "unchecked",
+   "reason": "no_terms",
+   "stimulus": [],
+   "checkers": []
+  },
+  {
+   "rule_id": "R09",
+   "testpoint": "tl_intg_err",
+   "ai_confidence": 0.9,
+   "realized_by": [
+    "rv_timer.alert_tx_o",
+    "rv_timer.alerts",
+    "rv_timer.tl_i"
+   ],
+   "terms": [],
+   "label": "unchecked",
+   "reason": "no_terms",
+   "stimulus": [],
+   "checkers": []
+  },
+  {
+   "rule_id": "R10",
+   "testpoint": "max_value",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.mtime",
+    "timer_core.mtime_d"
+   ],
+   "terms": [
+    "cfg0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 3,
+   "n_checker_hits": 16,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_max"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R11",
+   "testpoint": "max_value",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "rv_timer.reg2hw.cfg0.prescale.q",
+    "timer_core.prescaler"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 1,
+   "n_checker_hits": 11,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_max"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R12",
+   "testpoint": "max_value",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.reg2hw.cfg0.step.q",
+    "timer_core.step"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 1,
+   "n_checker_hits": 11,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_max"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R14",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.hw2reg.timer_v_lower0.de",
+    "rv_timer.hw2reg.timer_v_upper0.de",
+    "timer_core.mtime_d",
+    "timer_core.tick",
+    "timer_core.tick_count"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 11,
+   "n_checker_hits": 26,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 35,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_prescale = (1 << p_sequencer.cfg.ral.cfg0.prescale.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 36,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_step = (1 << p_sequencer.cfg.ral.cfg0.step.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R14",
+   "testpoint": "random",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.hw2reg.timer_v_lower0.de",
+    "rv_timer.hw2reg.timer_v_upper0.de",
+    "timer_core.mtime_d",
+    "timer_core.tick",
+    "timer_core.tick_count"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 6,
+   "n_checker_hits": 26,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 171,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R15",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R15",
+   "testpoint": "max_value",
+   "ai_confidence": 0.55,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_max"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R15",
+   "testpoint": "min_value",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_min"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_min"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_min"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_min"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_min"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_min"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_min"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R15",
+   "testpoint": "no_interrupt_test",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R15",
+   "testpoint": "random",
+   "ai_confidence": 0.85,
+   "realized_by": [
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R17",
+   "testpoint": "csr_rw",
+   "ai_confidence": 0.35,
+   "realized_by": [
+    "rv_timer.mtime",
+    "rv_timer.mtimecmp"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_csr_rw"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_rw"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 7,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 102,
+     "term": "compare_lower0_0",
+     "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 123,
+     "term": "compare_upper0_0",
+     "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R18",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "rv_timer.reg2hw.cfg0.prescale.q",
+    "timer_core.prescaler",
+    "timer_core.tick",
+    "timer_core.tick_count"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 13,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 35,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_prescale = (1 << p_sequencer.cfg.ral.cfg0.prescale.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 36,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_step = (1 << p_sequencer.cfg.ral.cfg0.step.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_cfg_update_on_fly_vseq.sv",
+     "line": 43,
+     "register": "ctrl",
+     "class": "rv_timer_cfg_update_on_fly_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R18",
+   "testpoint": "random",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "rv_timer.reg2hw.cfg0.prescale.q",
+    "timer_core.prescaler",
+    "timer_core.tick",
+    "timer_core.tick_count"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 4,
+   "n_checker_hits": 13,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 171,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R19",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.hw2reg.timer_v_lower0.d",
+    "rv_timer.hw2reg.timer_v_lower0.de",
+    "rv_timer.hw2reg.timer_v_upper0.d",
+    "rv_timer.hw2reg.timer_v_upper0.de",
+    "rv_timer.reg2hw.cfg0.step.q",
+    "timer_core.mtime_d",
+    "timer_core.step"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 11,
+   "n_checker_hits": 26,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 35,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_prescale = (1 << p_sequencer.cfg.ral.cfg0.prescale.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 36,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "max_step = (1 << p_sequencer.cfg.ral.cfg0.step.get_n_bits()) - 1;",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R19",
+   "testpoint": "random",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.hw2reg.timer_v_lower0.d",
+    "rv_timer.hw2reg.timer_v_lower0.de",
+    "rv_timer.hw2reg.timer_v_upper0.d",
+    "rv_timer.hw2reg.timer_v_upper0.de",
+    "rv_timer.reg2hw.cfg0.step.q",
+    "timer_core.mtime_d",
+    "timer_core.step"
+   ],
+   "terms": [
+    "cfg0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 6,
+   "n_checker_hits": 26,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 171,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R20",
+   "testpoint": "max_value",
+   "ai_confidence": 0.35,
+   "realized_by": [
+    "rv_timer.mtime",
+    "rv_timer.mtimecmp",
+    "timer_core.mtime",
+    "timer_core.mtimecmp"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_max"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 4,
+   "n_checker_hits": 7,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_max"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_max"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 102,
+     "term": "compare_lower0_0",
+     "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 123,
+     "term": "compare_upper0_0",
+     "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R20",
+   "testpoint": "random",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.mtime",
+    "rv_timer.mtimecmp",
+    "timer_core.mtime",
+    "timer_core.mtimecmp"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 4,
+   "n_checker_hits": 7,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 102,
+     "term": "compare_lower0_0",
+     "snippet": "(!uvm_re_match(\"compare_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 123,
+     "term": "compare_upper0_0",
+     "snippet": "(!uvm_re_match(\"compare_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R21",
+   "testpoint": "cfg_update_on_fly",
+   "ai_confidence": 0.55,
+   "realized_by": [
+    "rv_timer.intr_out",
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R21",
+   "testpoint": "no_interrupt_test",
+   "ai_confidence": 0.65,
+   "realized_by": [
+    "rv_timer.intr_out",
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_cfg_update_on_fly"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 10,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_cfg_update_on_fly"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_cfg_update_on_fly"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R21",
+   "testpoint": "random",
+   "ai_confidence": 0.85,
+   "realized_by": [
+    "rv_timer.intr_out",
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R21",
+   "testpoint": "stress",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.intr_out",
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_stress_all"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 17,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_stress_all"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_stress_all"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_stress_all"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_stress_all"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_stress_all"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 209,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_stress_all"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R27",
+   "testpoint": "intr_test",
+   "ai_confidence": 0.55,
+   "realized_by": [
+    "rv_timer.intr_out",
+    "rv_timer.intr_timer_en",
+    "rv_timer.intr_timer_state_q"
+   ],
+   "terms": [
+    "intr_enable0",
+    "intr_state0"
+   ],
+   "tests": [
+    "rv_timer_intr_test"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_intr_test"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 5,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 50,
+     "term": "intr_state0",
+     "snippet": "if (!uvm_re_match(\"intr_state*\", csr_name)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 52,
+     "term": "intr_state0",
+     "snippet": "if (csr_name == $sformatf(\"intr_state%0d\", i)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 144,
+     "term": "intr_enable0",
+     "snippet": "(!uvm_re_match(\"intr_enable*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 148,
+     "term": "intr_enable0",
+     "snippet": "ral, $sformatf(\"intr_enable%0d\", i), $sformatf(\"ie_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 152,
+     "term": "intr_state0",
+     "snippet": "(!uvm_re_match(\"intr_state*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R28",
+   "testpoint": "csr_bit_bash",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "rv_timer.reg2hw.cfg0.prescale.q"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_csr_bit_bash"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_bit_bash"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 11,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R28",
+   "testpoint": "csr_rw",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.prescaler",
+    "rv_timer.reg2hw.cfg0.prescale.q"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_csr_rw"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_rw"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 11,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 27,
+     "term": "cfg0.prescale",
+     "snippet": "cp_prescale: coverpoint prescale {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 29,
+     "term": "cfg0.prescale",
+     "snippet": "bins prescale[16] = {[1:max_prescaler-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 86,
+     "term": "cfg0.prescale",
+     "snippet": "rv_timer_prescale_values_cov_obj[timer][bit_num] = new($sformatf(\"rv_timer-%0d-prescale-%0d\",",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R29",
+   "testpoint": "csr_bit_bash",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.reg2hw.cfg0.step.q",
+    "timer_core.step"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_csr_bit_bash"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_bit_bash"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 11,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R29",
+   "testpoint": "csr_rw",
+   "ai_confidence": 0.45,
+   "realized_by": [
+    "rv_timer.reg2hw.cfg0.step.q",
+    "timer_core.step"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_csr_rw"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_rw"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 11,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R30",
+   "testpoint": "csr_hw_reset",
+   "ai_confidence": 0.7,
+   "realized_by": [
+    "rv_timer.reg2hw.cfg0.step.q"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_csr_hw_reset"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_csr_hw_reset"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 11,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R30",
+   "testpoint": "random_reset",
+   "ai_confidence": 0.4,
+   "realized_by": [
+    "rv_timer.reg2hw.cfg0.step.q"
+   ],
+   "terms": [
+    "cfg0"
+   ],
+   "tests": [
+    "rv_timer_random_reset"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 1,
+   "n_checker_hits": 11,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 63,
+     "register": "cfg0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "hart_cfg_rg = ral.get_reg_by_name($sformatf(\"cfg%0d\", hart));",
+     "test": "rv_timer_random_reset"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 22,
+     "term": "cfg0.step",
+     "snippet": "cp_step: coverpoint step {",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_env_cov.sv",
+     "line": 24,
+     "term": "cfg0.step",
+     "snippet": "bins step[16] = {[1:max_step-1]};",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 82,
+     "term": "cfg0",
+     "snippet": "(!uvm_re_match(\"cfg*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 84,
+     "term": "cfg0.step",
+     "snippet": "step[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"step\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 85,
+     "term": "cfg0",
+     "snippet": "prescale[i] = get_reg_fld_mirror_value(ral, $sformatf(\"cfg%0d\", i), \"prescale\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R38",
+   "testpoint": "random",
+   "ai_confidence": 0.8,
+   "realized_by": [
+    "rv_timer.hw2reg.intr_state0.de",
+    "rv_timer.intr_timer_expired_hart0_timer0_o",
+    "rv_timer.intr_timer_set"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "intr_state0",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 9,
+   "n_checker_hits": 12,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 129,
+     "register": "intr_state0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "intr_state_rg = ral.get_reg_by_name($sformatf(\"intr_state%0d\", hart));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 50,
+     "term": "intr_state0",
+     "snippet": "if (!uvm_re_match(\"intr_state*\", csr_name)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 52,
+     "term": "intr_state0",
+     "snippet": "if (csr_name == $sformatf(\"intr_state%0d\", i)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R43",
+   "testpoint": "random",
+   "ai_confidence": 0.75,
+   "realized_by": [
+    "rv_timer.intr_timer_set",
+    "timer_core.intr"
+   ],
+   "terms": [
+    "compare_lower0_0",
+    "compare_upper0_0",
+    "ctrl",
+    "timer_v_lower0",
+    "timer_v_upper0"
+   ],
+   "tests": [
+    "rv_timer_random"
+   ],
+   "label": "evidenced",
+   "strength": "touched_and_observed",
+   "generic_tests": [],
+   "n_stimulus_hits": 7,
+   "n_checker_hits": 9,
+   "stimulus": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 49,
+     "register": "ctrl",
+     "class": "rv_timer_base_vseq",
+     "snippet": "ctrl_rg = ral.get_reg_by_name($sformatf(\"ctrl\"));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 75,
+     "register": "timer_v_lower0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_l_rg = ral.get_reg_by_name($sformatf(\"timer_v_lower%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 76,
+     "register": "timer_v_upper0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "timer_val_u_rg = ral.get_reg_by_name($sformatf(\"timer_v_upper%0d\", hart));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 91,
+     "register": "compare_lower0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_l_rg = ral.get_reg_by_name($sformatf(\"compare_lower%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_base_vseq.sv",
+     "line": 92,
+     "register": "compare_upper0_0",
+     "class": "rv_timer_base_vseq",
+     "snippet": "compare_val_u_rg = ral.get_reg_by_name($sformatf(\"compare_upper%0d_%0d\", hart, timer));",
+     "test": "rv_timer_random"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/seq_lib/rv_timer_random_vseq.sv",
+     "line": 148,
+     "register": "ctrl",
+     "class": "rv_timer_random_vseq",
+     "snippet": "csr_wr(.ptr(ral.ctrl[0]), .value(ral.ctrl[0].get_reset()));",
+     "test": "rv_timer_random"
+    }
+   ],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 73,
+     "term": "ctrl",
+     "snippet": "(!uvm_re_match(\"ctrl*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 76,
+     "term": "ctrl",
+     "snippet": "en_timers[i][j] = get_reg_fld_mirror_value(ral, \"ctrl\", $sformatf(\"active_%0d\", j));",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 88,
+     "term": "timer_v_lower0",
+     "snippet": "(!uvm_re_match(\"timer_v_lower*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 91,
+     "term": "timer_v_lower0",
+     "snippet": "ral, $sformatf(\"timer_v_lower%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 95,
+     "term": "timer_v_upper0",
+     "snippet": "(!uvm_re_match(\"timer_v_upper*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 98,
+     "term": "timer_v_upper0",
+     "snippet": "ral, $sformatf(\"timer_v_upper%0d\", i), \"v\");",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  },
+  {
+   "rule_id": "R44",
+   "testpoint": "intr_test",
+   "ai_confidence": 0.5,
+   "realized_by": [
+    "rv_timer.intr_timer_state_d",
+    "rv_timer.intr_timer_state_q"
+   ],
+   "terms": [
+    "intr_state0"
+   ],
+   "tests": [
+    "rv_timer_intr_test"
+   ],
+   "label": "unchecked",
+   "reason": "generic_shared_test",
+   "generic_tests": [
+    "rv_timer_intr_test"
+   ],
+   "n_stimulus_hits": 0,
+   "n_checker_hits": 3,
+   "stimulus": [],
+   "checkers": [
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 50,
+     "term": "intr_state0",
+     "snippet": "if (!uvm_re_match(\"intr_state*\", csr_name)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 52,
+     "term": "intr_state0",
+     "snippet": "if (csr_name == $sformatf(\"intr_state%0d\", i)) begin",
+     "kind": "scoreboard_or_coverage"
+    },
+    {
+     "file": "opentitan/hw/ip/rv_timer/dv/env/rv_timer_scoreboard.sv",
+     "line": 152,
+     "term": "intr_state0",
+     "snippet": "(!uvm_re_match(\"intr_state*\", csr_name)): begin",
+     "kind": "scoreboard_or_coverage"
+    }
+   ]
+  }
+ ]
+}
