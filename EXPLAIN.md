@@ -715,3 +715,19 @@ checking a quote, not through a dedicated check, so it is reported as incidental
 induction step passing and no assumptions, for that harness only; the properties are not yet reviewed by you; the
 mutants are mine; link recall is measured on 36 labeled rows only; and **the manual-trace time comparison is not
 provided** because you have not filled `eval/time_estimate.json`.
+
+## Step S: graph view (optional)
+
+`python -m atlas.graph.view` writes `results/rv_timer/graph.html`, one self-contained page that opens in any browser
+(no internet needed). Signals sit on the left, rules in the middle, testpoints and tests on the right. **Pick a rule in the menu, click it, or
+open `graph.html#R21`** and the page dims everything except that rule's path. The side panel then shows the rule quote and
+source line, each AI link with its confidence and the evidence checker's label, your gap verdict and reason, and the formal
+result with the property text. Rule colors: green = gap sent to formal and proven, grey = false alarm, blue = linked with no gap.
+
+Everything shown is read from the saved result files. The AI links are labeled as suggestions.
+
+**How I checked it:** I loaded the page in headless Chrome, caught a real JavaScript error (a name clash with pyvis, fixed) and a
+bad layout (everything squeezed into a strip, fixed with explicit positions), then screenshot-checked R21 (4 evidenced
+testpoints), R41 (the proven G20), and R06 (no testpoint, false alarm). **Limit:** I did not test it by hand in an interactive
+browser, only through headless screenshots opened at `#R21`, `#R41` and `#R06`; the 14 testpoints, 13 tests and 35 signals shown are
+only those that some AI link reaches.
