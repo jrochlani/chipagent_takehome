@@ -190,3 +190,52 @@ an invented one were both caught.
 `cip_base_vseq`, which `rv_timer_base_vseq` builds on) are not followed. We only
 look for classes under rv_timer's own `dv/` folder. Nothing is simulated; UVM tests
 need a commercial simulator, so this step says a test is *defined*, not that it passes.
+
+## Step F: Parse the RTL
+
+**What was built:** `atlas/ingest/rtl.py` reads the chip's actual hardware code with
+`pyslang` (a SystemVerilog parser) and lists what is in it: modules, their ports and
+internal signals, which module contains which, how signals are wired together, and
+which register field feeds which RTL signal. No AI; every edge is `source="parsed"`.
+
+**Why:** the linker (step J) will say things like "this rule is implemented by signal
+`prescaler`". To check that claim we need a trustworthy list of real signals and how
+they connect. Without it the AI could name a signal that does not exist, or a similar
+name from the wrong module (a failure the plan lists by name).
+
+**What it produces (run `python -m atlas.ingest.rtl`):**
+- 5 `module` nodes: `rv_timer`, `timer_core`, `rv_timer_reg_top`, plus 2 OpenTitan
+  library modules it uses (`prim_intr_hw`, `prim_alert_sender`), marked `external` because we do
+  not look inside them.
+- 70 `signal` nodes: 28 ports, 21 internal signals, and 21 "register-interface leaves"
+  such as `reg2hw.cfg0.step.q` (the wire from a register bit into the logic).
+  Widths are kept as the source text (`[11:0]`), not computed.
+- Edges: 49 `has_signal`, 4 `instantiates` (which module sits inside which, with its
+  instance name and generate block), 19 `connects` (a wire into an instance port),
+  32 `drives` (one signal feeds another through an `assign`), 21 `maps_to`.
+
+**The register-to-RTL mapping (the useful part).** The generated `rv_timer_reg_top.sv`
+wires each register cell to the logic, e.g. `.q (reg2hw.cfg0.step.q)`. We read those
+connections directly, so the mapping comes from the RTL, not from guessing names. Chaining
+the edges gives a real path, for example:
+`CFG0.prescale` -> `reg2hw.cfg0.prescale.q` -> `rv_timer.prescaler` -> `timer_core.prescaler`
+and `COMPARE_UPPER0_0.v` -> ... -> `timer_core.mtimecmp` -> `timer_core.intr`.
+Each edge carries the file and line it came from.
+
+**Guards against our own mistakes:**
+- Every register-interface leaf is checked against the struct in the generated
+  `rv_timer_reg_pkg.sv`. A path that does not exist is reported, not added. (This caught
+  a real bug in my first version, which flagged every path until I fixed it.)
+- Port counts match a separate count of the source: 9 for `rv_timer`, 10 for `timer_core`, 9
+  for `rv_timer_reg_top`. The 21 `maps_to` edges match the 21 lines in `reg_top`
+  that touch `reg2hw`/`hw2reg`, at the same line numbers.
+
+**Known limits:**
+- `drives` only follows `assign` statements. Signals changed inside `always_ff` blocks
+  (for example `tick_count` and the counter update) have no incoming edges yet.
+- Array indexes are dropped in leaf names (`ctrl[0].q` is `ctrl.q`); rv_timer has one hart
+  and one timer, so nothing is lost.
+- The generated `ALERT_TEST` register is mapped at register level, because its second
+  field (`regwen`) is not in the hjson (see step C).
+- We parse syntax, not a full elaboration, so parameters such as `N_HARTS` are not
+  evaluated and library modules are not entered.
